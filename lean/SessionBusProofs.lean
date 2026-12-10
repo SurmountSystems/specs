@@ -194,9 +194,54 @@ theorem ring_budget_is_message_times_events :
 
 theorem subscriber_cap_is_8 : maxSubscribersPerSession = 8 := rfl
 
-theorem toon_is_not_the_wire_format : toonIsWireFormat = false := rfl
+theorem toon_is_the_wire_format : toonIsWireFormat = true := rfl
 
-theorem wire_schema_not_chosen : wireSchemaChosen = false := rfl
+theorem wire_schema_is_toon : wireSchemaChosen = true := rfl
+
+theorem frame_prefix_width_is_4 : framePrefixWidthBytes = 4 := rfl
+
+theorem frame_length_is_big_endian : frameLengthIsBigEndian = true := rfl
+
+theorem payload_cap_is_65536 : payloadCapBytes = 65536 := rfl
+
+theorem payload_cap_matches_max_message :
+    payloadCapBytes = maxMessageBytes :=
+  rfl
+
+theorem reject_oversize_before_payload :
+    rejectOversizeBeforePayload = true :=
+  rfl
+
+theorem payload_must_be_utf8 : payloadMustBeUtf8 = true := rfl
+
+theorem bad_frame_closes_connection :
+    badFrameClosesConnection = true :=
+  rfl
+
+theorem bad_frame_not_unknown_kind :
+    badFrameTreatedAsUnknownKind = false :=
+  rfl
+
+theorem payload_version_equals_one :
+    payloadVersionEqualsOne = true :=
+  rfl
+
+theorem payload_version_field_is_1 : payloadVersionField = 1 := rfl
+
+theorem payload_version_one_accepted :
+    payloadVersionAccepted 1 = true := by
+  decide
+
+theorem payload_version_not_one_rejected :
+    payloadVersionAccepted 0 = false ∧ payloadVersionAccepted 2 = false := by
+  decide
+
+theorem oversize_frame_not_accepted :
+    oversizeFrameAccepted 65536 = false ∧
+      oversizeFrameAccepted 65537 = false := by
+  decide
+
+theorem stdio_uses_same_frame : stdioUsesSameFrame = true := rfl
 
 theorem transcript_is_deltas_from_a_turn_id :
     transcriptCursorIsSinceTurnId = true ∧

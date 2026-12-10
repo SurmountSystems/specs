@@ -1,5 +1,5 @@
 /-
-  SPEC ENCODINGS for numbered specification 0016 Hierarchical Subagents.
+  SPEC ENCODINGS for numbered specification 0016 Structured Hierarchical Subagents.
 
   This module states what must be true. It is not a proof module.
   Proofs of these propositions live in HierarchicalSubagentsProofs.lean.
@@ -37,9 +37,9 @@ def hierarchicalSubagentsSpecNumber : Nat := 16
 
 def specNumber : Nat := 16
 
-def specFileName : String := "0016_Hierarchical_Subagents.md"
+def specFileName : String := "0016_Structured_Hierarchical_Subagents.md"
 
-def productName : String := "Hierarchical Subagents"
+def productName : String := "Structured Hierarchical Subagents"
 
 def specVersion : String := "0.1.0"
 
@@ -60,7 +60,18 @@ def productsClaimedNeverStarted : Bool := false
 
 def earlierShippedVersionClaimed : Bool := false
 
-def companionFilesClaimedAlreadyPresent : Bool := false
+/-- Clause 6.5. The named companion files are present in this repository. -/
+def companionFilesClaimedAlreadyPresent : Bool := true
+
+def companionFilesPresent : Bool := true
+
+/--
+  Clause 4.1 item 12. `Flock of Shepherds` is an informal name for
+  L0 through L3 only. It does not replace L1, L2, or L3.
+-/
+def flockOfShepherdsIsInformalName : Bool := true
+
+def flockOfShepherdsReplacesL1L2OrL3 : Bool := false
 
 /--
   Clause 4.1. Four layers. There is no fifth constructor.
@@ -678,10 +689,10 @@ def requiredFacts : Prop :=
   hierarchicalSubagentsSpecNumber = 16 ∧
     specNumber = 16 ∧
     hierarchicalSubagentsSpecNumber = specNumber ∧
-    specFileName = "0016_Hierarchical_Subagents.md" ∧
+    specFileName = "0016_Structured_Hierarchical_Subagents.md" ∧
     specVersion = "0.1.0" ∧
     specVersionDate = "20261026" ∧
-    productName = "Hierarchical Subagents" ∧
+    productName = "Structured Hierarchical Subagents" ∧
     crateNameL0 = "surmount-coordinator-gui" ∧
     callNameL0 = "grok-oss gui" ∧
     l0Role = "laptop coordinator" ∧
@@ -807,7 +818,10 @@ def requiredFacts : Prop :=
     productsClaimedReadyForUse = false ∧
     productsClaimedNeverStarted = false ∧
     earlierShippedVersionClaimed = false ∧
-    companionFilesClaimedAlreadyPresent = false ∧
+    companionFilesClaimedAlreadyPresent = true ∧
+    companionFilesPresent = true ∧
+    flockOfShepherdsIsInformalName = true ∧
+    flockOfShepherdsReplacesL1L2OrL3 = false ∧
     markdownIsNotTheProgram = true ∧
     liveContainsSpecEncodings = true ∧
     liveContainsProofsOfThoseEncodings = false ∧
@@ -841,10 +855,10 @@ def requiredConformanceHolds : Bool :=
   hierarchicalSubagentsSpecNumber == 16 &&
     specNumber == 16 &&
     hierarchicalSubagentsSpecNumber == specNumber &&
-    specFileName == "0016_Hierarchical_Subagents.md" &&
+    specFileName == "0016_Structured_Hierarchical_Subagents.md" &&
     specVersion == "0.1.0" &&
     specVersionDate == "20261026" &&
-    productName == "Hierarchical Subagents" &&
+    productName == "Structured Hierarchical Subagents" &&
     crateNameL0 == "surmount-coordinator-gui" &&
     callNameL0 == "grok-oss gui" &&
     l0QueuesPrompts &&
@@ -965,7 +979,10 @@ def requiredConformanceHolds : Bool :=
     !productsClaimedReadyForUse &&
     !productsClaimedNeverStarted &&
     !earlierShippedVersionClaimed &&
-    !companionFilesClaimedAlreadyPresent &&
+    companionFilesClaimedAlreadyPresent &&
+    companionFilesPresent &&
+    flockOfShepherdsIsInformalName &&
+    !flockOfShepherdsReplacesL1L2OrL3 &&
     markdownIsNotTheProgram &&
     liveContainsSpecEncodings &&
     !liveContainsProofsOfThoseEncodings &&

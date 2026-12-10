@@ -16,7 +16,7 @@ Versioning of this document SHALL follow [0000_spec.md](0000_spec.md) and Semant
 
 A conforming Schedula is not claimed.
 
-This document does not claim a conforming session bus (specification 0015, [0015_Session_Bus.md](0015_Session_Bus.md)) or a conforming hierarchical subagent program (specification 0016, [0016_Hierarchical_Subagents.md](0016_Hierarchical_Subagents.md)).
+This document does not claim a conforming session bus (specification 0015, [0015_Session_Bus.md](0015_Session_Bus.md)) or a conforming hierarchical subagent program (specification 0016, [0016_Structured_Hierarchical_Subagents.md](0016_Structured_Hierarchical_Subagents.md)).
 
 fargo has no assigned number. The Carbonado Network Protocol has no assigned number. This document does not assign number 0017 to fargo or to Carbonado, and this document does not create a file for either.
 
@@ -50,7 +50,7 @@ The following documents are indispensable for the application of this specificat
 4. Surmount specification [0008_Formal_Vibefication.md](0008_Formal_Vibefication.md).
 5. Surmount specification [0011_Surmount_Systems_Tech_Tree.md](0011_Surmount_Systems_Tech_Tree.md).
 6. Surmount specification [0015_Session_Bus.md](0015_Session_Bus.md).
-7. Surmount specification [0016_Hierarchical_Subagents.md](0016_Hierarchical_Subagents.md).
+7. Surmount specification [0016_Structured_Hierarchical_Subagents.md](0016_Structured_Hierarchical_Subagents.md).
 
 ## 3. Terms
 

@@ -321,7 +321,7 @@
 						pname = "hierarchical_subagents_tests";
 						lakeTarget = "hierarchical_subagents_tests";
 						binName = "hierarchical_subagents_tests";
-						description = "Lean tests for Hierarchical Subagents spec encodings, assignment as specification 0016, and separate proofs (spec 0016)";
+						description = "Lean tests for Structured Hierarchical Subagents spec encodings, assignment as specification 0016, and separate proofs (spec 0016)";
 					};
 
 					schedula_tests = mkLeanBin {

@@ -452,12 +452,45 @@ def listenBacklog : Nat := 16
 
 def systemdSocketActivationRequired : Bool := false
 
-/-- Clause 4.9. The wire schema is not selected. TOON is not the wire format. -/
-def wireSchemaChosen : Bool := false
+/-- Clause 4.9. The socket wire schema is TOON. -/
+def wireSchemaChosen : Bool := true
 
-def toonIsWireFormat : Bool := false
+def toonIsWireFormat : Bool := true
 
 def toonAtModelBoundary : Bool := true
+
+/-- Clause 4.9. Frame is 4 bytes of unsigned big endian length, then payload. -/
+def framePrefixWidthBytes : Nat := 4
+
+def frameLengthIsBigEndian : Bool := true
+
+/-- Clause 4.9. Payload cap is 65536 bytes. Prefix sits outside that cap. -/
+def payloadCapBytes : Nat := 65536
+
+def rejectOversizeBeforePayload : Bool := true
+
+def payloadMustBeUtf8 : Bool := true
+
+def badFrameClosesConnection : Bool := true
+
+def badFrameTreatedAsUnknownKind : Bool := false
+
+/-- Clause 4.9 item 9. Each payload object carries integer field v equal to 1. -/
+def payloadVersionField : Nat := 1
+
+def payloadVersionEqualsOne : Bool := true
+
+def payloadVersionAccepted (v : Nat) : Bool :=
+  v == payloadVersionField
+
+def lengthExceedsPayloadCap (length : Nat) : Bool :=
+  decide (length > payloadCapBytes)
+
+def oversizeFrameAccepted (length : Nat) : Bool :=
+  lengthExceedsPayloadCap length && !rejectOversizeBeforePayload
+
+/-- Clause 4.9 item 11. stdio for grok-oss bus uses this same frame. -/
+def stdioUsesSameFrame : Bool := true
 
 def validatorChecksFrameFirst : Bool := true
 
@@ -833,9 +866,25 @@ def requiredConformanceHolds : Bool :=
     maxMessageBytes * ringEventCount == ringByteBudget &&
     listenBacklog == 16 &&
     !systemdSocketActivationRequired &&
-    !wireSchemaChosen &&
-    !toonIsWireFormat &&
+    wireSchemaChosen &&
+    toonIsWireFormat &&
     toonAtModelBoundary &&
+    framePrefixWidthBytes == 4 &&
+    frameLengthIsBigEndian &&
+    payloadCapBytes == 65536 &&
+    payloadCapBytes == maxMessageBytes &&
+    rejectOversizeBeforePayload &&
+    payloadMustBeUtf8 &&
+    badFrameClosesConnection &&
+    !badFrameTreatedAsUnknownKind &&
+    payloadVersionField == 1 &&
+    payloadVersionEqualsOne &&
+    payloadVersionAccepted 1 &&
+    payloadVersionAccepted 0 == false &&
+    payloadVersionAccepted 2 == false &&
+    oversizeFrameAccepted 65536 == false &&
+    oversizeFrameAccepted 65537 == false &&
+    stdioUsesSameFrame &&
     validatorChecksFrameFirst &&
     !fieldIdsReused &&
     unknownEventKindsSkipped &&

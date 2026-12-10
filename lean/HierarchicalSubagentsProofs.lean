@@ -1,5 +1,5 @@
 /-
-  PROOFS for numbered specification 0016 Hierarchical Subagents.
+  PROOFS for numbered specification 0016 Structured Hierarchical Subagents.
 
   This module is not the specification. It imports HierarchicalSubagentsSpec
   and establishes the propositions that module states.
@@ -22,11 +22,11 @@ theorem spec_number_matches :
   rfl
 
 theorem spec_file_is_0016 :
-    specFileName = "0016_Hierarchical_Subagents.md" :=
+    specFileName = "0016_Structured_Hierarchical_Subagents.md" :=
   rfl
 
-theorem product_name_is_hierarchical_subagents :
-    productName = "Hierarchical Subagents" :=
+theorem product_name_is_structured_hierarchical_subagents :
+    productName = "Structured Hierarchical Subagents" :=
   rfl
 
 theorem spec_version_is_0_1_0 : specVersion = "0.1.0" := rfl
@@ -569,8 +569,17 @@ theorem products_not_claimed_never_started :
 theorem no_earlier_shipped_version : earlierShippedVersionClaimed = false :=
   rfl
 
-theorem companion_files_not_claimed_already_present :
-    companionFilesClaimedAlreadyPresent = false :=
+theorem companion_files_are_present :
+    companionFilesClaimedAlreadyPresent = true ∧
+      companionFilesPresent = true :=
+  And.intro rfl rfl
+
+theorem flock_of_shepherds_is_informal_name :
+    flockOfShepherdsIsInformalName = true :=
+  rfl
+
+theorem flock_of_shepherds_does_not_replace_layer_names :
+    flockOfShepherdsReplacesL1L2OrL3 = false :=
   rfl
 
 theorem live_encodings_without_proofs :
@@ -637,6 +646,7 @@ theorem required_predicates_hold : requiredPredicates :=
     (And.intro depth_model_holds
       (And.intro tool_model_holds finished_model_holds))
 
+set_option maxRecDepth 10000 in
 theorem required_conformance_holds : requiredConformanceHolds = true := rfl
 
 theorem layer_set_is_l0_l1_l2_l3_with_no_l4 :

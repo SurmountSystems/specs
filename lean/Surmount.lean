@@ -34,7 +34,7 @@
   0009_VOCABULARY.md MUST NOT exist. Number 0011 is Surmount Systems
   Tech Tree. Number 0012 is Majestic Memex. Number 0013 is Lean
   Machine. Number 0014 is Anunnaki Encoding. Number 0015 is the
-  session bus. Number 0016 is Hierarchical Subagents. A conforming
+  session bus. Number 0016 is Structured Hierarchical Subagents. A conforming
   hierarchical subagent program is not claimed. Number 0017 is Schedula.
   A conforming Schedula is not claimed. This sentence does not claim
   that the gate passed.
@@ -84,7 +84,7 @@ import «0012_Majestic_Memex»
 import «0013_Lean_Machine»
 import «0014_Anunnaki_Encoding»
 import «0015_Session_Bus»
-import «0016_Hierarchical_Subagents»
+import «0016_Structured_Hierarchical_Subagents»
 import «0017_Schedula»
 import «0002_Systems_Lean»
 import «0007_CI»
@@ -265,8 +265,8 @@ theorem hierarchical_subagents_agrees_encoding :
   rfl
 
 theorem sibling_encoding_file_is_spec_0016 :
-    «0016_Hierarchical_Subagents».siblingEncodingFileName =
-      "0016_Hierarchical_Subagents.lean" :=
+    «0016_Structured_Hierarchical_Subagents».siblingEncodingFileName =
+      "0016_Structured_Hierarchical_Subagents.lean" :=
   rfl
 
 theorem hierarchical_subagents_is_not_0015 :
@@ -567,7 +567,7 @@ theorem number_fifteen_assignment_matches_published_file :
       numberFifteenPublishedFileExists = true :=
   And.intro rfl rfl
 
-/-- The Operator assigned number 0016 to Hierarchical Subagents. -/
+/-- The Operator assigned number 0016 to Structured Hierarchical Subagents. -/
 def numberSixteenAssignedToHierarchicalSubagents : Bool := true
 
 theorem number_sixteen_assigned_to_hierarchical_subagents :
@@ -576,18 +576,18 @@ theorem number_sixteen_assigned_to_hierarchical_subagents :
 
 /--
   True because the sibling line encoding names
-  `0016_Hierarchical_Subagents.md` and that encoding's specification
+  `0016_Structured_Hierarchical_Subagents.md` and that encoding's specification
   number is 16, and because `SpecRegistry.hierarchicalSubagentsFileName`
   names the same file. This is not a constant false while that file is
   in the tree. A conforming hierarchical subagent program is not claimed.
   This sentence does not claim that the gate passed.
 -/
 def numberSixteenPublishedFileExists : Bool :=
-  «0016_Hierarchical_Subagents».specFileName ==
-      "0016_Hierarchical_Subagents.md" &&
-    «0016_Hierarchical_Subagents».specNumber == 16 &&
+  «0016_Structured_Hierarchical_Subagents».specFileName ==
+      "0016_Structured_Hierarchical_Subagents.md" &&
+    «0016_Structured_Hierarchical_Subagents».specNumber == 16 &&
     SpecRegistry.hierarchicalSubagentsFileName ==
-      "0016_Hierarchical_Subagents.md"
+      "0016_Structured_Hierarchical_Subagents.md"
 
 theorem number_sixteen_published_file_exists :
     numberSixteenPublishedFileExists = true :=
@@ -1149,11 +1149,11 @@ def stackIntegrates : Bool :=
     SessionBusSpec.markedAsSpecEncoding &&
     !SessionBusSpec.markedAsProof &&
     SessionBusSpec.requiredConformanceHolds &&
-    «0016_Hierarchical_Subagents».specFileName ==
-      "0016_Hierarchical_Subagents.md" &&
-    «0016_Hierarchical_Subagents».siblingEncodingFileName ==
-      "0016_Hierarchical_Subagents.lean" &&
-    !«0016_Hierarchical_Subagents».markedAsProof &&
+    «0016_Structured_Hierarchical_Subagents».specFileName ==
+      "0016_Structured_Hierarchical_Subagents.md" &&
+    «0016_Structured_Hierarchical_Subagents».siblingEncodingFileName ==
+      "0016_Structured_Hierarchical_Subagents.lean" &&
+    !«0016_Structured_Hierarchical_Subagents».markedAsProof &&
     HierarchicalSubagentsSpec.specNumber == 16 &&
     !HierarchicalSubagentsSpec.conformingProgramClaimed &&
     !HierarchicalSubagentsSpec.productsClaimedReadyForUse &&

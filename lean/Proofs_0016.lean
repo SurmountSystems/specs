@@ -1,14 +1,14 @@
 /-
   PROOFS for the sibling line encoding of
-  `0016_Hierarchical_Subagents.md`.
+  `0016_Structured_Hierarchical_Subagents.md`.
 
   This module is not the specification. It imports
-  «0016_Hierarchical_Subagents» and establishes identities of that
+  «0016_Structured_Hierarchical_Subagents» and establishes identities of that
   encoding. Meaning proofs live in HierarchicalSubagentsProofs.lean.
   Numbered markdown remains the contract humans read.
 -/
 
-import «0016_Hierarchical_Subagents»
+import «0016_Structured_Hierarchical_Subagents»
 import FormalVibeficationSpec
 
 set_option maxRecDepth 10000
@@ -16,7 +16,7 @@ set_option maxHeartbeats 800000
 
 namespace Proofs_0016
 
-open «0016_Hierarchical_Subagents»
+open «0016_Structured_Hierarchical_Subagents»
 
 theorem encoding_is_not_proof :
     markedAsSpecEncoding = true ∧ markedAsProof = false :=
@@ -24,11 +24,11 @@ theorem encoding_is_not_proof :
 
 theorem spec_number : specNumber = 16 := rfl
 
-theorem spec_file : specFileName = "0016_Hierarchical_Subagents.md" :=
+theorem spec_file : specFileName = "0016_Structured_Hierarchical_Subagents.md" :=
   rfl
 
 theorem sibling_name :
-    siblingEncodingFileName = "0016_Hierarchical_Subagents.lean" :=
+    siblingEncodingFileName = "0016_Structured_Hierarchical_Subagents.lean" :=
   rfl
 
 theorem proof_module_name : proofModuleName = "Proofs_0016" := rfl
@@ -55,15 +55,15 @@ theorem mash_encoding_and_proofs_nonconforming :
         markedAsProof := true } = false :=
   rfl
 
-theorem encoded_size : encodedLines.size = 302 := by native_decide
+theorem encoded_size : encodedLines.size = 305 := by native_decide
 
-theorem line_count : lineCount = 302 := by native_decide
+theorem line_count : lineCount = 305 := by native_decide
 
 theorem line_count_matches_array : lineCount = encodedLines.size := rfl
 
 theorem first_line :
     encodedLines[0]? =
-      some { number := 1, text := "# Hierarchical Subagents" } := by
+      some { number := 1, text := "# Structured Hierarchical Subagents" } := by
   native_decide
 
 /-- True when some encoded line text contains `needle` as a contiguous substring. -/
@@ -73,7 +73,7 @@ def mentions (needle : String) : Bool :=
 theorem contains_hierarchical_subagents : mentions "Hierarchical Subagents" = true := by
   native_decide
 
-theorem mentions_file : mentions "0016_Hierarchical_Subagents.md" = true := by
+theorem mentions_file : mentions "0016_Structured_Hierarchical_Subagents.md" = true := by
   native_decide
 
 theorem mentions_grok_oss : mentions "grok-oss" = true := by
@@ -89,8 +89,12 @@ theorem mentions_not_session_bus :
     mentions "Number 0016 is not the session bus" = true := by
   native_decide
 
-theorem mentions_files_not_claimed_present :
-    mentions "does not claim those files are already present" = true := by
+theorem mentions_companion_files_present :
+    mentions "Those named companion files are present in this repository" = true := by
+  native_decide
+
+theorem mentions_flock_of_shepherds :
+    mentions "Flock of Shepherds" = true := by
   native_decide
 
 theorem mentions_no_l4 : mentions "There SHALL be no `L4`" = true := by

@@ -1,9 +1,10 @@
-personal_ws-1.1 en 291
+personal_ws-1.1 en 294
 ABI
 Abkhazia
 AbsInt
 ACID
 Acknowledgments
+ACP
 affine
 Aland
 ANSI
@@ -152,6 +153,7 @@ Markdown
 markdown
 McBride
 McLelland
+MCP
 md
 memex
 Mermaid
@@ -257,6 +259,7 @@ tokenized
 tokenizer
 tokenizes
 TOML
+TOON
 Transnistria
 trie
 tries

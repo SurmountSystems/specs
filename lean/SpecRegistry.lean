@@ -19,10 +19,10 @@
   Machine (`0013_Lean_Machine.md`). Number 0014 is Anunnaki
   Encoding (`0014_Anunnaki_Encoding.md`). Number 0015 is the
   session bus (`0015_Session_Bus.md`). It is not Anunnaki Encoding.
-  Number 0016 is Hierarchical Subagents
-  (`0016_Hierarchical_Subagents.md`). It is not the session bus.
+  Number 0016 is Structured Hierarchical Subagents
+  (`0016_Structured_Hierarchical_Subagents.md`). It is not the session bus.
   Number 0017 is Schedula (`0017_Schedula.md`). It is not
-  Hierarchical Subagents. A conforming Schedula is not claimed.
+  Structured Hierarchical Subagents. A conforming Schedula is not claimed.
   fargo and SSSP have no assigned numbers. Existing
   `ref/` pins remain; new pins are added when present.
 
@@ -65,7 +65,7 @@ def anunnakiFileName : String := "0014_Anunnaki_Encoding.md"
 def sessionBusSpecNumber : Nat := 15
 def sessionBusFileName : String := "0015_Session_Bus.md"
 def hierarchicalSubagentsSpecNumber : Nat := 16
-def hierarchicalSubagentsFileName : String := "0016_Hierarchical_Subagents.md"
+def hierarchicalSubagentsFileName : String := "0016_Structured_Hierarchical_Subagents.md"
 def schedulaSpecNumber : Nat := 17
 def schedulaFileName : String := "0017_Schedula.md"
 def unlicenseSpecNumber : Nat := 9
@@ -139,8 +139,8 @@ def publishedEntries : List RegistryEntry :=
         productName := "Session Bus"
         published := true }
     , { number := 16
-        fileName := "0016_Hierarchical_Subagents.md"
-        productName := "Hierarchical Subagents"
+        fileName := "0016_Structured_Hierarchical_Subagents.md"
+        productName := "Structured Hierarchical Subagents"
         published := true }
     , { number := 17
         fileName := "0017_Schedula.md"
@@ -183,7 +183,7 @@ def sessionBusAssigned : Bool := true
 
 def sessionBusAssignedNumber : Option Nat := some 15
 
-/-- Hierarchical Subagents is numbered specification 0016. -/
+/-- Structured Hierarchical Subagents is numbered specification 0016. -/
 def hierarchicalSubagentsAssigned : Bool := true
 
 def hierarchicalSubagentsAssignedNumber : Option Nat := some 16
@@ -368,7 +368,7 @@ theorem hierarchical_subagents_is_0016 :
     hierarchicalSubagentsSpecNumber = 16 := rfl
 
 theorem hierarchical_subagents_file :
-    hierarchicalSubagentsFileName = "0016_Hierarchical_Subagents.md" :=
+    hierarchicalSubagentsFileName = "0016_Structured_Hierarchical_Subagents.md" :=
   rfl
 
 theorem hierarchical_subagents_is_not_0015 :
@@ -517,7 +517,7 @@ theorem published_filenames :
         "0013_Lean_Machine.md",
         "0014_Anunnaki_Encoding.md",
         "0015_Session_Bus.md",
-        "0016_Hierarchical_Subagents.md",
+        "0016_Structured_Hierarchical_Subagents.md",
         "0017_Schedula.md"] :=
   rfl
 
@@ -704,13 +704,13 @@ theorem hierarchical_subagents_entry_published :
 
 theorem hierarchical_subagents_entry_filename :
     (allEntries.filter (fun e => e.number == 16)).map (fun e => e.fileName) =
-      ["0016_Hierarchical_Subagents.md"] :=
+      ["0016_Structured_Hierarchical_Subagents.md"] :=
   rfl
 
 theorem hierarchical_subagents_product_name :
     (publishedEntries.filter (fun e => e.number == 16)).map
         (fun e => e.productName) =
-      ["Hierarchical Subagents"] :=
+      ["Structured Hierarchical Subagents"] :=
   rfl
 
 theorem schedula_entry_published :

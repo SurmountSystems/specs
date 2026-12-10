@@ -92,7 +92,7 @@ name = "MdLine"
 [[lean_lib]]
 name = "SpecEncodings"
 srcDir = ".."
-roots = ["«0000_spec»", "«0001_DOGE»", "«0002_Systems_Lean»", "«0003_beastdb»", "«0004_SSSSS»", "«0005_CATE»", "«0006_RSI»", "«0007_CI»", "«0008_Formal_Vibefication»", "«0009_PDOSS»", "«0010_Surmount_Systems»", "«0011_Surmount_Systems_Tech_Tree»", "«0012_Majestic_Memex»", "«0013_Lean_Machine»", "«0014_Anunnaki_Encoding»", "«0015_Session_Bus»", "«0016_Hierarchical_Subagents»", "«0017_Schedula»", "lean.SpecEncodings"]
+roots = ["«0000_spec»", "«0001_DOGE»", "«0002_Systems_Lean»", "«0003_beastdb»", "«0004_SSSSS»", "«0005_CATE»", "«0006_RSI»", "«0007_CI»", "«0008_Formal_Vibefication»", "«0009_PDOSS»", "«0010_Surmount_Systems»", "«0011_Surmount_Systems_Tech_Tree»", "«0012_Majestic_Memex»", "«0013_Lean_Machine»", "«0014_Anunnaki_Encoding»", "«0015_Session_Bus»", "«0016_Structured_Hierarchical_Subagents»", "«0017_Schedula»", "lean.SpecEncodings"]
 
 [[lean_lib]]
 name = "LineEncodings"

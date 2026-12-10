@@ -39,7 +39,7 @@ import «0012_Majestic_Memex»
 import «0013_Lean_Machine»
 import «0014_Anunnaki_Encoding»
 import «0015_Session_Bus»
-import «0016_Hierarchical_Subagents»
+import «0016_Structured_Hierarchical_Subagents»
 import «0017_Schedula»
 
 namespace SpecProofs
@@ -62,7 +62,7 @@ theorem encodings_are_not_proofs :
       «0013_Lean_Machine».markedAsProof = false ∧
       «0014_Anunnaki_Encoding».markedAsProof = false ∧
       «0015_Session_Bus».markedAsProof = false ∧
-      «0016_Hierarchical_Subagents».markedAsProof = false ∧
+      «0016_Structured_Hierarchical_Subagents».markedAsProof = false ∧
       «0017_Schedula».markedAsProof = false :=
   And.intro Proofs_0000.encoding_is_not_proof.2
     (And.intro Proofs_0001.encoding_is_not_proof.2
@@ -116,8 +116,8 @@ def encodingsNotMashed : Bool :=
     «0014_Anunnaki_Encoding».markedAsSpecEncoding &&
     !«0015_Session_Bus».markedAsProof &&
     «0015_Session_Bus».markedAsSpecEncoding &&
-    !«0016_Hierarchical_Subagents».markedAsProof &&
-    «0016_Hierarchical_Subagents».markedAsSpecEncoding &&
+    !«0016_Structured_Hierarchical_Subagents».markedAsProof &&
+    «0016_Structured_Hierarchical_Subagents».markedAsSpecEncoding &&
     !«0017_Schedula».markedAsProof &&
     «0017_Schedula».markedAsSpecEncoding
 
@@ -140,7 +140,7 @@ theorem seventeen_published_encodings :
       «0013_Lean_Machine».specNumber = 13 ∧
       «0014_Anunnaki_Encoding».specNumber = 14 ∧
       «0015_Session_Bus».specNumber = 15 ∧
-      «0016_Hierarchical_Subagents».specNumber = 16 :=
+      «0016_Structured_Hierarchical_Subagents».specNumber = 16 :=
   And.intro Proofs_0000.spec_number
     (And.intro Proofs_0001.spec_number
       (And.intro Proofs_0002.spec_number
@@ -177,7 +177,7 @@ theorem eighteen_published_encodings :
       «0013_Lean_Machine».specNumber = 13 ∧
       «0014_Anunnaki_Encoding».specNumber = 14 ∧
       «0015_Session_Bus».specNumber = 15 ∧
-      «0016_Hierarchical_Subagents».specNumber = 16 ∧
+      «0016_Structured_Hierarchical_Subagents».specNumber = 16 ∧
       «0017_Schedula».specNumber = 17 :=
   And.intro Proofs_0000.spec_number
     (And.intro Proofs_0001.spec_number

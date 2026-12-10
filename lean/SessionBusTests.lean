@@ -21,6 +21,15 @@
       replace ACP, and does not let an attached agent change permissions
       or configuration. When bus.readonly is true, the act tier is
       rejected and look, transcript, sessions, owns, and subscribe are not.
+  11. TOON is the socket wire format. FAIL if toonIsWireFormat is false.
+  12. The wire schema is chosen. FAIL if wireSchemaChosen is false.
+  13. The length prefix is 4 bytes. FAIL if framePrefixWidthBytes is not 4.
+  14. Oversize is rejected before the payload. FAIL if
+      oversizeFrameAccepted 65537 is true.
+  15. A bad frame is not an unknown event kind. FAIL if
+      badFrameTreatedAsUnknownKind is true.
+  16. A payload with v not equal to 1 is not accepted. FAIL if
+      payloadVersionAccepted 0 or payloadVersionAccepted 2 is true.
 
   This file does not import SpecRegistry or a sibling line encoding.
   Lake and flake wiring are not edited here.
@@ -389,7 +398,34 @@ def runCases : List Case :=
       mashSpecCheckIsMeaningChecker
       mashSpecCheckIsMeaningCheckerIsFalse
       rfl
-      mash_spec_check_is_meaning_checker_is_false
+      mash_spec_check_is_meaning_checker_is_false,
+    -- Intended FAIL if toonIsWireFormat is false.
+    expectTrue "TOON is the socket wire format" toonIsWireFormat,
+    -- Intended FAIL if wireSchemaChosen is false.
+    expectTrue "the wire schema is chosen as TOON" wireSchemaChosen,
+    -- Intended FAIL if the prefix is not 4 bytes.
+    expectEqNat "the length prefix is 4 bytes" framePrefixWidthBytes 4,
+    expectTrue "the length is unsigned big endian" frameLengthIsBigEndian,
+    expectEqNat "the payload cap is 65536 bytes" payloadCapBytes 65536,
+    expectTrue "oversize is rejected before the payload"
+      rejectOversizeBeforePayload,
+    -- Intended FAIL if oversize is accepted.
+    expectFalse "a 65536 byte payload is not oversize"
+      (oversizeFrameAccepted 65536),
+    expectFalse "a length greater than 65536 is not accepted"
+      (oversizeFrameAccepted 65537),
+    expectTrue "the payload must be UTF-8" payloadMustBeUtf8,
+    expectTrue "a bad frame closes that connection" badFrameClosesConnection,
+    -- Intended FAIL if a bad frame is treated as an unknown kind.
+    expectFalse "a bad frame is not an unknown event kind"
+      badFrameTreatedAsUnknownKind,
+    expectTrue "payload field v equals 1" payloadVersionEqualsOne,
+    expectEqNat "payload version field is 1" payloadVersionField 1,
+    expectTrue "payload version 1 is accepted" (payloadVersionAccepted 1),
+    -- Intended FAIL if a frame with v not equal to 1 is accepted.
+    expectFalse "payload version 0 is not accepted" (payloadVersionAccepted 0),
+    expectFalse "payload version 2 is not accepted" (payloadVersionAccepted 2),
+    expectTrue "stdio uses the same frame as the socket" stdioUsesSameFrame
   ]
 
 def main (_args : List String) : IO UInt32 := do

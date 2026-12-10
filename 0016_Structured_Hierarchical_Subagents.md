@@ -1,4 +1,4 @@
-# Hierarchical Subagents
+# Structured Hierarchical Subagents
 
 > v0.1.0 - 20261026
 >
@@ -8,9 +8,9 @@
 
 This document specifies hierarchical subagents. It names the layers, what each layer does, and what each layer does not do.
 
-This specification is number 0016. The file name is `0016_Hierarchical_Subagents.md`.
+This specification is number 0016. The file name is `0016_Structured_Hierarchical_Subagents.md`.
 
-This document is the contract that humans read. It does not contain Lean theorem statements. Selected checkable claims are encoded in Lean under `lean/HierarchicalSubagentsSpec.lean` (see Clause 1.2). Proofs of those encodings live under `lean/HierarchicalSubagentsProofs.lean`. The sibling line encoding this specification uses is `0016_Hierarchical_Subagents.lean` at the repository root, with proofs in `lean/Proofs_0016.lean`. This document does not claim those Lean files are already present. Those encodings are not this specification.
+This document is the contract that humans read. It does not contain Lean theorem statements. Selected checkable claims are encoded in Lean under `lean/HierarchicalSubagentsSpec.lean` (see Clause 1.2). Proofs of those encodings live under `lean/HierarchicalSubagentsProofs.lean`. The sibling line encoding this specification uses is `0016_Structured_Hierarchical_Subagents.lean` at the repository root, with proofs in `lean/Proofs_0016.lean`. Those encodings are not this specification.
 
 `L0` is a client of the session bus server, as [0015_Session_Bus.md](0015_Session_Bus.md) Clause 4.15 states. This document does not restate that protocol and does not restate that reason.
 
@@ -20,7 +20,7 @@ A conforming hierarchical subagent program is not claimed. This document does no
 
 1. This document is normative for the layer names, the duties in Clause 4, the fast path of four acts, the report rules, the plan gate, parallelism without a numeric cap, the long build rule, finished work, test order where a change is a behavior change, and process repair when an instruction is repeated. Clause 4.11 is informative.
 2. Versioning of this document SHALL follow [0000_spec.md](0000_spec.md) (the Surmount spec spec) and Semantic Versioning 2.0.0 (SemVer). Local path for SemVer: `ref/semver`.
-3. This specification is number 0016. The file name is `0016_Hierarchical_Subagents.md`. The version line is 0.1.0 dated 20261026. No earlier shipped version of this specification is claimed.
+3. This specification is number 0016. The file name is `0016_Structured_Hierarchical_Subagents.md`. The version line is 0.1.0 dated 20261026. No earlier shipped version of this specification is claimed.
 4. Concise American Technical English (CATE) is specified in [0005_CATE.md](0005_CATE.md). CATE is specification 0005. CATE is not this specification.
 5. Recursive Self Improvement is specified in [0006_RSI.md](0006_RSI.md). That document is specification 0006. That document is not this specification. This document cites it because a chat reminder is not a durable tool. That citation is not a claim that specification 0006 states the repetition rule in Clause 4.14.
 6. Formal Vibefication is specified in [0008_Formal_Vibefication.md](0008_Formal_Vibefication.md). That document is specification 0008. That document is not this specification.
@@ -38,7 +38,7 @@ In languages with dependent types, a specification (what has to be true) and a p
 1. The numbered markdown at the repository root is the contract implementers and reviewers read.
 2. Companion Lean modules under `lean/HierarchicalSubagentsSpec.lean` encode selected claims from this document.
 3. Proofs of those encodings live in `lean/HierarchicalSubagentsProofs.lean`.
-4. The sibling line encoding of this markdown is `0016_Hierarchical_Subagents.lean`. Proofs of that line encoding live in `lean/Proofs_0016.lean`. This document does not claim those files are already present.
+4. The sibling line encoding of this markdown is `0016_Structured_Hierarchical_Subagents.lean`. Proofs of that line encoding live in `lean/Proofs_0016.lean`. Those companion files are present in this repository.
 5. A Lean module SHALL NOT mix those encodings with their proofs. A module that mixes them does not conform, as [0008_Formal_Vibefication.md](0008_Formal_Vibefication.md) requires for a mash that hides the split. This document does not paste theorems.
 6. Mechanical form of this file (ASCII, tabs, RFC 2119 citation, spelling, leftover unstack phrases, Residual heading, and related rules in [0000_spec.md](0000_spec.md)) remains the job of Lean `spec_check`. Spec encodings of meaning MUST NOT be treated as a second markdown form checker. `spec_check` is form, not meaning.
 
@@ -98,6 +98,7 @@ The keywords MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, REC
 9. Socket ownership, and the `sessions`, `look`, and `subagents` tree, are [0015_Session_Bus.md](0015_Session_Bus.md) Clause 4.2 and Clause 4.3. This specification does not restate that field list.
 10. [Issue 224](https://github.com/SurmountSystems/grok-oss/issues/224) calls `L0` the dashboard, one level above `L1`.
 11. Layers can talk to the layer above and the layer below.
+12. `Flock of Shepherds` is an informal name for the set `L0`, `L1`, `L2`, and `L3` only. That name SHALL NOT replace `L1`, `L2`, or `L3`.
 
 ### 4.2 Naming
 
@@ -208,8 +209,8 @@ This subsection is informative. It records sampling windows from the product not
 
 Required conformance to this specification holds if and only if every item in this list holds.
 
-1. This specification is number 0016 and the file name is `0016_Hierarchical_Subagents.md` (Clause 1).
-2. The layers are `L0`, `L1`, `L2`, and `L3`, with no `L4`. The call name `grok-oss gui` is informative. An attached client is not a layer (Clause 4.1).
+1. This specification is number 0016 and the file name is `0016_Structured_Hierarchical_Subagents.md` (Clause 1).
+2. The layers are `L0`, `L1`, `L2`, and `L3`, with no `L4`. The call name `grok-oss gui` is informative. An attached client is not a layer. `Flock of Shepherds` is an informal name for that set only and SHALL NOT replace `L1`, `L2`, or `L3` (Clause 4.1).
 3. The naming bans and the report name in Clause 4.2 hold.
 4. Work that needs tools, as Clause 4.3 describes, runs three layers deep, including implement loops (Clause 4.3).
 5. `L1` keeps the duties in Clause 4.4. Aside from the one already named edit of a single line on the fast path, `L1` does not edit product code or docs. The fast path is the four acts in that clause and is absent from the task description given to an `L2` (Clause 4.4).
@@ -242,7 +243,7 @@ This section is normative for residual honesty of this document. Silence about a
 
 1. fargo has no numbered specification and no assigned number. This document does not create a numbered file for fargo.
 2. The Carbonado Network Protocol has no numbered specification and no assigned number. This document does not create a Carbonado file.
-3. Number 0016 is Hierarchical Subagents. This document does not steal numbers [0005](0005_CATE.md) through [0015](0015_Session_Bus.md). It does not assign 0016 to fargo or to Carbonado.
+3. Number 0016 is Structured Hierarchical Subagents. This document does not steal numbers [0005](0005_CATE.md) through [0015](0015_Session_Bus.md). It does not assign 0016 to fargo or to Carbonado.
 4. The stack list in `AGENTS.md` and the registry in `lean/SpecRegistry.lean` name this file as specification 0016. That naming is not a second specification. This document does not edit that list. Lake and flake wiring for a tests executable is not claimed.
 5. This document does not invent a specification number after 0016.
 
@@ -271,7 +272,7 @@ This section is normative for residual honesty of this document. Silence about a
 
 ### 6.5 Companion modules and product readiness
 
-1. `lean/HierarchicalSubagentsSpec.lean`, `lean/HierarchicalSubagentsProofs.lean`, `0016_Hierarchical_Subagents.lean`, and `lean/Proofs_0016.lean` are the companion modules this specification names. This document does not claim those files are already present. This document does not paste theorems. A module that mixes the encodings with their proofs does not conform.
+1. `lean/HierarchicalSubagentsSpec.lean`, `lean/HierarchicalSubagentsProofs.lean`, `0016_Structured_Hierarchical_Subagents.lean`, and `lean/Proofs_0016.lean` are the companion modules this specification names. Those named companion files are present in this repository. This document does not paste theorems. A mash of encodings with proofs does not conform.
 2. This document does not say that a hierarchical subagent program is ready. It does not say that a named product never started.
 
 ### 6.6 Issue 224 record
@@ -286,7 +287,7 @@ This section is normative for residual honesty of this document. Silence about a
 This document does not edit those files. Each quote is the live sentence. Not stale means this document does not treat the sentence as withdrawn.
 
 1. [0017_Schedula.md](0017_Schedula.md) says: "Relation to specification 0016: the service MAY attribute a ledger row to work that specification calls a coordinator or a specialist, and it does not claim a conforming hierarchical subagent program." That sentence does not define the layer set and does not call the session bus server `L0`. It is not stale.
-2. [0017_Schedula.md](0017_Schedula.md) says: "This document does not claim a conforming session bus (specification 0015, [0015_Session_Bus.md](0015_Session_Bus.md)) or a conforming hierarchical subagent program (specification 0016, [0016_Hierarchical_Subagents.md](0016_Hierarchical_Subagents.md))." That sentence is not stale.
+2. [0017_Schedula.md](0017_Schedula.md) says: "This document does not claim a conforming session bus (specification 0015, [0015_Session_Bus.md](0015_Session_Bus.md)) or a conforming hierarchical subagent program (specification 0016, [0016_Structured_Hierarchical_Subagents.md](0016_Structured_Hierarchical_Subagents.md))." That sentence is not stale.
 3. [0002_Systems_Lean.md](0002_Systems_Lean.md), [0010_Surmount_Systems.md](0010_Surmount_Systems.md), and [0014_Anunnaki_Encoding.md](0014_Anunnaki_Encoding.md) do not state `L0`, `L1`, `L2`, or `L3` duties. Session bus sentences in those files are quoted in [0015_Session_Bus.md](0015_Session_Bus.md) Clause 6.7. This document does not copy those quotes. Whether [0010_Surmount_Systems.md](0010_Surmount_Systems.md) names hierarchical subagents outside the lines searched for this clause is unverified. The search recorded here is the lines that mention the session bus or a hierarchical layer claim, and no hierarchical layer claim was in those hits.
 
 ## 7. Changelog
@@ -294,6 +295,8 @@ This document does not edit those files. Each quote is the live sentence. Not st
 ### 0.1.0 - 20261026
 
 Records hierarchical subagents as numbered specification 0016 with file name `0016_Hierarchical_Subagents.md`. The version line is 0.1.0 dated 20261026. No earlier shipped version of this specification is claimed. Records the layers `L0`, `L1`, `L2`, and `L3`, with no `L4`, and that an attached client is not a layer. Records a fast path of four acts, reports under `~/.agents/reports/` on the host with the four parts in Clause 4.7, the plan gate, parallel coordinators without a numeric cap, one long job at nice 19, informative sampling figures, finished work checked against files on disk, red then green where a change is a behavior change, and process repair when an instruction is repeated. Records that an `L2` token total is at least the sum of its `L3` token totals, and that an `L2` that exits without a report is not finished. Records the capture of [issue 224](https://github.com/SurmountSystems/grok-oss/issues/224). Records that a conforming hierarchical subagent program is not claimed. No new shipped version is claimed for that capture.
+
+On 2026-12-09 (America/Denver) this document records the title Structured Hierarchical Subagents, file name `0016_Structured_Hierarchical_Subagents.md`, and sibling `0016_Structured_Hierarchical_Subagents.lean`. Records that `Flock of Shepherds` is an informal name for the `L0` through `L3` set only and never replaces `L1`, `L2`, or `L3`. Records that the companion Lean files named in Clause 1.2 are present. A conforming hierarchical subagent program is not claimed.
 
 No prior public release of this specification exists.
 
