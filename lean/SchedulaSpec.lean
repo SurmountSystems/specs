@@ -304,7 +304,7 @@ def structuralCost (m : LeanMeasure) : Rat :=
 def schedulaMeasure : LeanMeasure where
   clauseCount := 11
   conformanceCount := 11
-  encodedLineCount := 309
+  encodedLineCount := 318
   proofObligationCount := 1
 
 /-- The ledger host named in Clause 4.6. -/
@@ -846,7 +846,7 @@ def sixthContrib : Dimension → Rat := fun _ => (1 : Rat) / 42
 
 def prereqNode : PlanNode where
   id := ⟨0⟩
-  costEstimate := 321
+  costEstimate := 330
   valueEstimate := 1
   status := Status.done
   owner := "a"
@@ -854,7 +854,7 @@ def prereqNode : PlanNode where
 
 def leftNode : PlanNode where
   id := ⟨1⟩
-  costEstimate := 321
+  costEstimate := 330
   valueEstimate := 1
   status := Status.opened
   owner := "b"
@@ -862,7 +862,7 @@ def leftNode : PlanNode where
 
 def rightNode : PlanNode where
   id := ⟨2⟩
-  costEstimate := 321
+  costEstimate := 330
   valueEstimate := 1
   status := Status.opened
   owner := "c"
@@ -885,5 +885,359 @@ def rightDepends : PlanEdge where
 def sharedPrereqGraph : WorkGraph where
   nodes := [prereqNode, leftNode, rightNode]
   edges := [leftDepends, rightDepends]
+
+/-
+  Terms item 8 and Terms item 9, Clause 4.8 items 4 through 6, and
+  Residual 6.1 items 10 and 11. The ledger row in Clause 4.6 item 1
+  does not change. The with and without comparison has not been run.
+  A conforming Schedula is not claimed. The model lives in this
+  module. The theory is the new Terms. The proof of those sibling
+  lines lives in Proofs_0017. Corollary experiments live in
+  schedula_tests.
+-/
+
+/--
+  Term 8. Actions the symbolic interface completed with no neural path
+  call, and the count of all actions for that node.
+-/
+structure ActionTally where
+  completedBySymbolicNoNeural : Nat
+  allActions : Nat
+  deriving DecidableEq, Repr
+
+/--
+  Term 8 and Clause 4.8 item 3. When the denominator is zero the
+  value is undefined, same constructor as errorRatioOf.
+-/
+def passRateOf (passing runs : Nat) : ErrorValue :=
+  if runs = 0 then
+    ErrorValue.undefined
+  else
+    ErrorValue.ratio ((passing : Rat) / (runs : Rat))
+
+def symbolicCompletionShareOf (completedNoNeural allActions : Nat) : ErrorValue :=
+  if allActions = 0 then
+    ErrorValue.undefined
+  else
+    ErrorValue.ratio ((completedNoNeural : Rat) / (allActions : Rat))
+
+def shareFromTally (t : ActionTally) : ErrorValue :=
+  symbolicCompletionShareOf t.completedBySymbolicNoNeural t.allActions
+
+def term8IsSymbolicCompletionShare : Bool := true
+
+def term8UsesSameUndefinedPatternAsPassRate : Bool := true
+
+/-- Term 8. When the action count is zero, the share is undefined. -/
+def term8UndefinedAtZero : Prop :=
+  ∀ n : Nat, symbolicCompletionShareOf n 0 = ErrorValue.undefined
+
+/-- Clause 4.8 item 3. When the count of runs is zero, the pass rate is undefined. -/
+def passRateUndefinedAtZero : Prop :=
+  ∀ n : Nat, passRateOf n 0 = ErrorValue.undefined
+
+def term8MatchesPassRateUndefinedPattern : Prop :=
+  ∀ n : Nat,
+    symbolicCompletionShareOf n 0 = passRateOf n 0 ∧
+      symbolicCompletionShareOf n 0 = ErrorValue.undefined
+
+def term8ShareTwoOfFour : Prop :=
+  symbolicCompletionShareOf 2 4 = ErrorValue.ratio ((2 : Rat) / 4)
+
+/-- Term 9. One encode then decode pair against the original surface. -/
+structure RoundTripCase where
+  originalSurface : String
+  decodedSurface : String
+  deriving DecidableEq, Repr
+
+def roundTripCaseMismatches (c : RoundTripCase) : Bool :=
+  c.originalSurface != c.decodedSurface
+
+/--
+  Term 9. Count of encode then decode results that differ from the
+  original surface, per specification 0014 Clause 4.7 item 1.
+-/
+def roundTripMismatchCount : List RoundTripCase → Nat
+  | [] => 0
+  | c :: rest =>
+    (if roundTripCaseMismatches c then 1 else 0) + roundTripMismatchCount rest
+
+def term9IsRoundTripMismatch : Bool := true
+
+def term9CitesAnunnakiClause47Item1 : Bool := true
+
+def term9CitesAnunnakiSpecNumber : Nat := 14
+
+def term9CountsDecodeSurfaceDifference : Bool := true
+
+def fixtureMatchedSurface : RoundTripCase :=
+  { originalSurface := "color"
+    decodedSurface := "color" }
+
+def fixtureMismatchedSurface : RoundTripCase :=
+  { originalSurface := "surface"
+    decodedSurface := "other" }
+
+def fixtureRoundTripCases : List RoundTripCase :=
+  [fixtureMatchedSurface, fixtureMismatchedSurface]
+
+def term9CountsOneMismatch : Prop :=
+  roundTripMismatchCount fixtureRoundTripCases = 1
+
+def term9EmptyIsZero : Prop :=
+  roundTripMismatchCount [] = 0
+
+/--
+  Clause 4.8 items 4 through 6. A report that claims the with and
+  without comparison, or a report that does not.
+-/
+structure WithWithoutReport where
+  claimsComparison : Bool
+  comparableNodes : Bool
+  symbolicLayerNamedAsConfigSetting : Bool
+  showsSymbolicCompletionShare : Bool
+  showsRoundTripMismatch : Bool
+  measuredFromEvidence : Bool
+  claimsSaving : Bool
+  deriving DecidableEq, Repr
+
+/--
+  Item 4 applies only to that comparison. Item 5 allows it only for
+  comparable nodes with the symbolic layer named as a setting of the
+  model configuration (Terms item 6). Item 6 states a measured result
+  only from evidence and claims no saving otherwise.
+-/
+def withWithoutReportConforms (r : WithWithoutReport) : Bool :=
+  if !r.claimsComparison then
+    true
+  else
+    r.comparableNodes &&
+      r.symbolicLayerNamedAsConfigSetting &&
+      r.showsSymbolicCompletionShare &&
+      r.showsRoundTripMismatch &&
+      r.measuredFromEvidence &&
+      !r.claimsSaving
+
+/-- Previously conforming 4.8 report that omitted those two measures. -/
+def omittedMeasuresReport : WithWithoutReport :=
+  { claimsComparison := false
+    comparableNodes := true
+    symbolicLayerNamedAsConfigSetting := false
+    showsSymbolicCompletionShare := false
+    showsRoundTripMismatch := false
+    measuredFromEvidence := false
+    claimsSaving := false }
+
+def claimedComparisonWithoutMeasures : WithWithoutReport :=
+  { claimsComparison := true
+    comparableNodes := true
+    symbolicLayerNamedAsConfigSetting := true
+    showsSymbolicCompletionShare := false
+    showsRoundTripMismatch := false
+    measuredFromEvidence := true
+    claimsSaving := false }
+
+def claimedComparisonComplete : WithWithoutReport :=
+  { claimsComparison := true
+    comparableNodes := true
+    symbolicLayerNamedAsConfigSetting := true
+    showsSymbolicCompletionShare := true
+    showsRoundTripMismatch := true
+    measuredFromEvidence := true
+    claimsSaving := false }
+
+def claimedComparisonWithSaving : WithWithoutReport :=
+  { claimsComparison := true
+    comparableNodes := true
+    symbolicLayerNamedAsConfigSetting := true
+    showsSymbolicCompletionShare := true
+    showsRoundTripMismatch := true
+    measuredFromEvidence := true
+    claimsSaving := true }
+
+def claimedComparisonNotComparable : WithWithoutReport :=
+  { claimsComparison := true
+    comparableNodes := false
+    symbolicLayerNamedAsConfigSetting := true
+    showsSymbolicCompletionShare := true
+    showsRoundTripMismatch := true
+    measuredFromEvidence := true
+    claimsSaving := false }
+
+/-- Clause 4.8 item 4. -/
+def withWithoutReportShallShowTwoMeasures : Bool := true
+
+def thoseTwoMeasuresAreShareAndMismatch : Bool := true
+
+def item4AppliesOnlyToWithWithoutComparison : Bool := true
+
+def theoryIsTheNewTerms : Bool := true
+
+def reportWithoutWithWithoutComparisonStaysConforming : Bool := true
+
+def previouslyConformingOmittedMeasuresStaysConforming : Bool := true
+
+/-- Clause 4.8 item 5. -/
+def comparisonOnlyForComparableNodes : Bool := true
+
+def symbolicLayerIsModelConfigurationSetting : Bool := true
+
+def hypothesisWithWithoutIsConfigurationSetting : Bool := true
+
+def scienceModelIsSchedulaSpec : Bool := true
+
+/-- Clause 4.8 item 6. -/
+def measuredResultOnlyFromEvidence : Bool := true
+
+def claimsSavingOtherwise : Bool := false
+
+def scienceProofIsProofs0017 : Bool := true
+
+def scienceCorollaryExperimentsAreSchedulaTests : Bool := true
+
+/-- Named fact: the with and without comparison has not been run. -/
+def withWithoutComparisonHasBeenRun : Bool := false
+
+/-- Named fact: a report that does not claim that comparison stays conforming. -/
+def omittedMeasuresReportConforms : Bool :=
+  withWithoutReportConforms omittedMeasuresReport
+
+def claimedComparisonWithoutMeasuresConforms : Bool :=
+  withWithoutReportConforms claimedComparisonWithoutMeasures
+
+def claimedComparisonCompleteConforms : Bool :=
+  withWithoutReportConforms claimedComparisonComplete
+
+def claimedComparisonWithSavingConforms : Bool :=
+  withWithoutReportConforms claimedComparisonWithSaving
+
+def claimedComparisonNotComparableConforms : Bool :=
+  withWithoutReportConforms claimedComparisonNotComparable
+
+/--
+  Science cycle for Clause 4.8 items 4 through 6. Distinct constructors.
+  This does not claim the comparison ran.
+-/
+inductive WithWithoutSciencePart where
+  | hypothesis
+  | model
+  | theory
+  | proof
+  | corollaryExperiments
+  deriving DecidableEq, Repr, BEq
+
+def withWithoutRequiredParts : List WithWithoutSciencePart :=
+  [.hypothesis, .model, .theory, .proof, .corollaryExperiments]
+
+def hypothesisText : String :=
+  "with and without is a configuration setting"
+
+def modelText : String := "SchedulaSpec"
+
+def theoryText : String := "Terms 8 and 9"
+
+def proofText : String := "Proofs_0017"
+
+def corollaryExperimentsText : String := "schedula_tests"
+
+def scienceModelModule : String := "SchedulaSpec"
+
+def scienceProofModule : String := "Proofs_0017"
+
+def scienceCorollaryExperiments : String := "schedula_tests"
+
+def scienceCycleClaimsComparisonRan : Bool := false
+
+def clause48Item4Encoded : Bool :=
+  withWithoutReportShallShowTwoMeasures &&
+    thoseTwoMeasuresAreShareAndMismatch &&
+    item4AppliesOnlyToWithWithoutComparison &&
+    theoryIsTheNewTerms &&
+    reportWithoutWithWithoutComparisonStaysConforming &&
+    previouslyConformingOmittedMeasuresStaysConforming &&
+    omittedMeasuresReportConforms &&
+    !claimedComparisonWithoutMeasuresConforms
+
+def clause48Item5Encoded : Bool :=
+  comparisonOnlyForComparableNodes &&
+    symbolicLayerIsModelConfigurationSetting &&
+    hypothesisWithWithoutIsConfigurationSetting &&
+    scienceModelIsSchedulaSpec &&
+    !claimedComparisonNotComparableConforms &&
+    claimedComparisonCompleteConforms
+
+def clause48Item6Encoded : Bool :=
+  measuredResultOnlyFromEvidence &&
+    !claimsSavingOtherwise &&
+    scienceProofIsProofs0017 &&
+    scienceCorollaryExperimentsAreSchedulaTests &&
+    !withWithoutComparisonHasBeenRun &&
+    !scienceCycleClaimsComparisonRan &&
+    !claimedComparisonWithSavingConforms
+
+def clause48Items4Through6Encoded : Bool :=
+  clause48Item4Encoded && clause48Item5Encoded && clause48Item6Encoded
+
+/-- Residual 6.1 item 10. -/
+def residual61Item10 : Bool :=
+  !withWithoutComparisonHasBeenRun &&
+    reportWithoutWithWithoutComparisonStaysConforming &&
+    previouslyConformingOmittedMeasuresStaysConforming &&
+    item4AppliesOnlyToWithWithoutComparison &&
+    omittedMeasuresReportConforms
+
+/-- Residual 6.1 item 11. The source of action counts is not pinned. -/
+def actionCountSourcePinned : Bool := false
+
+def residual61Item11 : Bool :=
+  !actionCountSourcePinned
+
+/-- Clause 4.6 item 1 ledger row does not gain those two measures. -/
+def ledgerRowFieldsUnchanged : Bool := true
+
+def ledgerRecordsSymbolicCompletionShare : Bool := false
+
+def ledgerRecordsRoundTripMismatch : Bool := false
+
+def comparisonHasNotBeenRun : Prop :=
+  withWithoutComparisonHasBeenRun = false
+
+def reportWithoutComparisonStaysConforming : Prop :=
+  reportWithoutWithWithoutComparisonStaysConforming = true ∧
+    omittedMeasuresReportConforms = true
+
+def clause48Item4Science : Prop :=
+  clause48Item4Encoded = true ∧ theoryIsTheNewTerms = true
+
+def clause48Item5Science : Prop :=
+  clause48Item5Encoded = true ∧
+    hypothesisWithWithoutIsConfigurationSetting = true ∧
+    scienceModelModule = "SchedulaSpec"
+
+def clause48Item6Science : Prop :=
+  clause48Item6Encoded = true ∧
+    scienceProofModule = "Proofs_0017" ∧
+    scienceCorollaryExperiments = "schedula_tests" ∧
+    withWithoutComparisonHasBeenRun = false
+
+def residual61Item10Fact : Prop :=
+  residual61Item10 = true
+
+def residual61Item11Fact : Prop :=
+  residual61Item11 = true ∧ actionCountSourcePinned = false
+
+def conformingSchedulaRemainsUnclaimed : Prop :=
+  conformingSchedulaClaimed = false
+
+/-- Live encoded line count of specification 0017. Not a historical count. -/
+def encodedLineCountIsLive : Prop :=
+  schedulaMeasure.encodedLineCount = 318
+
+/-- Live structural cost is 11 + 318 + 1. Not the old 321. -/
+def structuralCostIsLive : Prop :=
+  structuralCost schedulaMeasure = (330 : Rat) ∧
+    prereqNode.costEstimate = (330 : Rat) ∧
+    leftNode.costEstimate = (330 : Rat) ∧
+    rightNode.costEstimate = (330 : Rat)
 
 end SchedulaSpec

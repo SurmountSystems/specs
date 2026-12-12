@@ -1,4 +1,4 @@
-personal_ws-1.1 en 294
+personal_ws-1.1 en 296
 ABI
 Abkhazia
 AbsInt
@@ -126,6 +126,7 @@ IR
 ISO
 isomorphism
 ITU
+jargon
 JSON
 kanban
 Keagan
@@ -289,6 +290,7 @@ whitespace
 WordID
 WordIDs
 wordlist
+WordNet
 WPP
 YAML
 YouTube

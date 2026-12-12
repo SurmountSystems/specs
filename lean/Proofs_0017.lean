@@ -42,65 +42,65 @@ private theorem length_eq_take_drop {α : Type} (xs : List α) (n k : Nat)
     xs.length = n + k := by
   rw [length_take_add_drop xs n, ht, hd]
 
-theorem encoded_size : «0017_Schedula».encodedLines.size = 309 := by
-  -- One `decide` on all 309 lines recurses past the limit. Each step
+theorem encoded_size : «0017_Schedula».encodedLines.size = 318 := by
+  -- One `decide` on all 318 lines recurses past the limit. Each step
   -- decides a take of 32 lines, then simplifies one `drop` so the next
   -- step does not nest another walk.
   rw [show «0017_Schedula».encodedLines.size =
       «0017_Schedula».encodedLines.toList.length from rfl]
-  have hnum : (309 : Nat) = 32 + 277 := by decide
+  have hnum : (318 : Nat) = 32 + 286 := by decide
   rw [hnum]
-  apply length_eq_take_drop (n := 32) (k := 277)
+  apply length_eq_take_drop (n := 32) (k := 286)
   · decide
   · unfold «0017_Schedula».encodedLines
     dsimp only [List.toArray]
     repeat rw [List.drop_succ_cons]
     rw [List.drop_zero]
-    have hnum : (277 : Nat) = 32 + 245 := by decide
+    have hnum : (286 : Nat) = 32 + 254 := by decide
     rw [hnum]
-    apply length_eq_take_drop (n := 32) (k := 245)
+    apply length_eq_take_drop (n := 32) (k := 254)
     · decide
     · repeat rw [List.drop_succ_cons]
       rw [List.drop_zero]
-      have hnum : (245 : Nat) = 32 + 213 := by decide
+      have hnum : (254 : Nat) = 32 + 222 := by decide
       rw [hnum]
-      apply length_eq_take_drop (n := 32) (k := 213)
+      apply length_eq_take_drop (n := 32) (k := 222)
       · decide
       · repeat rw [List.drop_succ_cons]
         rw [List.drop_zero]
-        have hnum : (213 : Nat) = 32 + 181 := by decide
+        have hnum : (222 : Nat) = 32 + 190 := by decide
         rw [hnum]
-        apply length_eq_take_drop (n := 32) (k := 181)
+        apply length_eq_take_drop (n := 32) (k := 190)
         · decide
         · repeat rw [List.drop_succ_cons]
           rw [List.drop_zero]
-          have hnum : (181 : Nat) = 32 + 149 := by decide
+          have hnum : (190 : Nat) = 32 + 158 := by decide
           rw [hnum]
-          apply length_eq_take_drop (n := 32) (k := 149)
+          apply length_eq_take_drop (n := 32) (k := 158)
           · decide
           · repeat rw [List.drop_succ_cons]
             rw [List.drop_zero]
-            have hnum : (149 : Nat) = 32 + 117 := by decide
+            have hnum : (158 : Nat) = 32 + 126 := by decide
             rw [hnum]
-            apply length_eq_take_drop (n := 32) (k := 117)
+            apply length_eq_take_drop (n := 32) (k := 126)
             · decide
             · repeat rw [List.drop_succ_cons]
               rw [List.drop_zero]
-              have hnum : (117 : Nat) = 32 + 85 := by decide
+              have hnum : (126 : Nat) = 32 + 94 := by decide
               rw [hnum]
-              apply length_eq_take_drop (n := 32) (k := 85)
+              apply length_eq_take_drop (n := 32) (k := 94)
               · decide
               · repeat rw [List.drop_succ_cons]
                 rw [List.drop_zero]
-                have hnum : (85 : Nat) = 32 + 53 := by decide
+                have hnum : (94 : Nat) = 32 + 62 := by decide
                 rw [hnum]
-                apply length_eq_take_drop (n := 32) (k := 53)
+                apply length_eq_take_drop (n := 32) (k := 62)
                 · decide
                 · repeat rw [List.drop_succ_cons]
                   rw [List.drop_zero]
-                  have hnum : (53 : Nat) = 32 + 21 := by decide
+                  have hnum : (62 : Nat) = 32 + 30 := by decide
                   rw [hnum]
-                  apply length_eq_take_drop (n := 32) (k := 21)
+                  apply length_eq_take_drop (n := 32) (k := 30)
                   · decide
                   · repeat rw [List.drop_succ_cons]
                     rw [List.drop_zero]
@@ -1597,10 +1597,10 @@ theorem good_benchmarks : benchmarkClause goodState := by
     · unfold liveBench honestRow
       rfl
 
-theorem structural_cost_num : structuralCost schedulaMeasure = (321 : Rat) := by
+theorem structural_cost_num : structuralCost schedulaMeasure = (330 : Rat) := by
   unfold structuralCost schedulaMeasure
-  show ((11 + 309 + 1 : Nat) : Rat) = 321
-  have h : (11 + 309 + 1 : Nat) = 321 := by decide
+  show ((11 + 318 + 1 : Nat) : Rat) = 330
+  have h : (11 + 318 + 1 : Nat) = 330 := by decide
   rw [h]
   rfl
 

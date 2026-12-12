@@ -21,6 +21,10 @@
   12. Page 0 has 256 slots and a page 0 index is one payload byte, the arm `0`. Page 1 has 65536 slots and a page 1 index is two little endian payload bytes, the arm `10`. FAIL if those widths drift.
   13. Width arms `0`, `10`, `110`, and `1110` mean 1, 2, 3, and 4 payload bytes. The same rule continues through 8 payload bytes. Seven ones then a zero is accepted. Eight ones then a zero is a finished arm of 9 payload bytes and is rejected. FAIL if that 9 payload byte arm is accepted.
   14. No instruction listing for the stack program is published. FAIL if that flag is true. Assuming the flag is true is Cons False.
+  15. CATE owns the term WordID as defined in W_5. Sequential assignment is specified in 0004 Clause 3.4. FAIL if CATE is encoded as owning sequential assignment.
+  16. Clause 4.11 jargon identifiers are specified as negative integers assigned -1, then -2, then -3. The table is not implemented. Payload addressing remains Residual. FAIL if jargonIdAt 0 is not -1.
+  17. Required Conformance items 12, 13, and 14 hold. Item 14 is that a conforming encoder is not claimed. FAIL if requiredConformanceHolds is false.
+  18. Residual 6.2 items 9 through 18 and Residual 6.3 item 7 stay unspecified or not claimed. Number 0015 is Session Bus. This document does not steal 0015, 0016, or 0017. FAIL if nextUnassignedNumberIs0015 is true. FAIL if page2LiveSizeSpecified is true.
 
   Lake roots for AnunnakiSpec, AnunnakiProofs, and anunnaki_tests
   exist in lean/lakefile.toml. This file does not import SpecRegistry
@@ -125,6 +129,21 @@ def runCases : List Case :=
     expectEqNat "CATE is specification 0005" cateSpecNumber 5,
     expectFalse "this specification does not replace SSSSS" replacesSssss,
     expectEqNat "SSSSS is specification 0004" sssssSpecNumber 4,
+    expectTrue "CATE owns LanguageID" cateOwnsLanguageId,
+    expectTrue "CATE owns the term WordID" cateOwnsWordId,
+    expectTrue "WordID term is defined in CATE W_5" wordIdTermDefinedInCateW5,
+    expectFalse "CATE does not own sequential WordID assignment"
+      cateOwnsSequentialWordIdAssignment,
+    expectTrue "WordID assignment is specified in SSSSS Clause 3.4"
+      wordIdAssignedAsSpecifiedInSssssClause34,
+    expectTrue "CATE owns the word catalog" cateOwnsWordCatalog,
+    expectTrue "SSSSS owns language runs" sssssOwnsLanguageRuns,
+    expectTrue "SSSSS owns sequential WordID as primary identity"
+      sssssOwnsSequentialWordIdAsPrimaryIdentity,
+    expectTrue "WordID MUST stay catalog identity"
+      wordIdMustStayCatalogIdentity,
+    expectTrue "WordID to rank join existence is locked"
+      wordIdToRankJoinExistenceLocked,
     expectFalse "this specification does not replace Majestic Memex"
       replacesMemex,
     expectEqNat "Majestic Memex is specification 0012" memexSpecNumber 12,
@@ -217,6 +236,40 @@ def runCases : List Case :=
     expectEqNat "page 1 has 65536 slots" page1Slots 65536,
     expectEqNat "page 1 index is two bytes" page1IndexBytes 2,
     expectTrue "page 1 index is little endian" page1LittleEndian,
+    expectTrue "first jargon id is -1" (jargonIdAt 0 == (-1 : Int)),
+    expectTrue "second jargon id is -2" (jargonIdAt 1 == (-2 : Int)),
+    expectTrue "third jargon id is -3" (jargonIdAt 2 == (-3 : Int)),
+    expectTrue "a jargon id is a negative integer" jargonIdIsNegativeInteger,
+    expectTrue "jargon ids are assigned -1, then -2, then -3"
+      jargonIdAssignedMinusOneThenMinusTwoThenMinusThree,
+    expectTrue "a jargon id MUST NOT be reused" jargonIdMustNotBeReused,
+    expectFalse "the jargon table is not implemented" jargonTableImplemented,
+    expectTrue "existence of jargon identifiers is specified"
+      jargonIdExistenceSpecified,
+    expectFalse "a jargon id is not a WordID" jargonIdIsWordId,
+    expectFalse "a jargon id does not change SSSSS WordID assignment"
+      jargonIdChangesSssssWordIdAssignment,
+    expectTrue "a jargon id definition is a list of WordIDs"
+      jargonIdDefinitionIsListOfWordIds,
+    expectTrue "this version lists WordIDs only"
+      jargonIdDefinitionListsWordIdsOnly,
+    expectTrue "jargon expansion is symbolic" jargonIdExpansionIsSymbolic,
+    expectFalse "jargon expansion does not require the neural path"
+      jargonIdExpansionRequiresNeuralPath,
+    expectTrue "adding a jargon id is an Anunnaki migration"
+      addingJargonIdIsAnunnakiMigration,
+    expectFalse "adding a jargon id does not renumber a WordID"
+      addingJargonIdRenumbersWordId,
+    expectFalse "adding a jargon id does not renumber a rank"
+      addingJargonIdRenumbersRank,
+    expectFalse "adding a jargon id does not renumber a jargon id"
+      addingJargonIdRenumbersJargonId,
+    expectFalse "jargon payload addressing is Residual"
+      jargonIdPayloadAddressingSpecified,
+    expectFalse "jargon on disk table shape is Residual"
+      jargonIdOnDiskTableShapeSpecified,
+    expectFalse "jargon frequency threshold is Residual"
+      jargonIdFrequencyThresholdSpecified,
     expectTrue "payload is bytes" payloadIsBytes,
     expectTrue "repeat character residual is a plane"
       repeatCharacterIsResidualPlane,
@@ -284,6 +337,13 @@ def runCases : List Case :=
     expectFalse "number 0015 is not assigned here" number0015Assigned,
     expectFalse "number 0015 is not this specification"
       number0015IsThisSpecification,
+    expectEqNat "Session Bus is specification 0015" sessionBusSpecNumber 15,
+    expectTrue "number 0015 is Session Bus" number0015IsSessionBus,
+    expectFalse "this document does not steal 0015" steals0015,
+    expectFalse "this document does not steal 0016" steals0016,
+    expectFalse "this document does not steal 0017" steals0017,
+    expectFalse "the next unassigned number is not 0015"
+      nextUnassignedNumberIs0015,
     expectFalse "this specification does not create an ENKI numbered file"
       createsEnkiNumberedFile,
     expectFalse "fargo is not assigned a number here" fargoAssignedNumber,
@@ -306,6 +366,38 @@ def runCases : List Case :=
       whoEmitsStackProgramSpecified,
     expectFalse "Huffman versus pages length is not measured here"
       huffmanVersusPagesMeasured,
+    expectFalse "nested jargon definitions are not specified"
+      jargonIdDefinitionMayIncludeOtherJargonIdsSpecified,
+    expectFalse "jargon identifiers do not share page 0" jargonIdsSharePage0,
+    expectFalse "jargon identifiers do not share page 1" jargonIdsSharePage1,
+    expectFalse "jargon rank pages are not specified"
+      jargonIdRankPagesSpecified,
+    expectFalse "case styles are Residual" caseStylesSpecified,
+    expectFalse "a case operation is Residual" caseOperationSpecified,
+    expectFalse "length aware page assignment is Residual"
+      lengthAwarePageAssignmentSpecified,
+    expectFalse "abbreviations as a spelling table are Residual"
+      abbreviationsAsSpellingTableSpecified,
+    expectFalse "an L_n heading is not a WordID" cateLnHeadingIsWordId,
+    expectFalse "encode of an absent word is Residual"
+      encodeOfAbsentWordSpecified,
+    expectFalse "no literal path for an absent word"
+      encodeAbsentLiteralPathSpecified,
+    expectFalse "no escape path for an absent word"
+      encodeAbsentEscapePathSpecified,
+    expectFalse "Clause 4.7 item 2 is undefined for an absent word"
+      clause47Item2DefinedForAbsentWord,
+    expectFalse "page 2 live size is Residual" page2LiveSizeSpecified,
+    expectFalse "decode of page 2 or wider is not claimed"
+      decodeOfPage2OrWiderClaimed,
+    expectFalse "WordNet rewrite is Residual" wordNetRewriteSpecified,
+    expectFalse "WordNet is not imported" wordNetImported,
+    expectFalse "WordNet is not pinned in ref" wordNetPinnedInRef,
+    expectFalse "WordNet has no assigned number" wordNetAssignedNumber,
+    expectFalse "WordNet is not the whole vocabulary"
+      wordNetIsWholeVocabulary,
+    expectFalse "no zstd length comparison is recorded"
+      zstdLengthComparisonRecorded,
     expectConsFalse "treating ENKI and Anunnaki as one object is Cons False"
       enkiAndAnunnakiAreOneObject
       mashEnkiAndAnunnakiAreOneObject

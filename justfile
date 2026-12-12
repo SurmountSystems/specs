@@ -22,11 +22,17 @@ check:
 check-local:
 	nix flake check "path:{{justfile_directory()}}" --print-build-logs --builders ''
 
-# Same flake check, remote builders only (this machine's Nix builders list).
-# Fails if no remote builder is configured or the remote builder cannot start.
-# --max-jobs 0 keeps derivations off this laptop.
+# Evaluate on this machine (--eval-store auto).
+# Build every checks.x86_64-linux output on surmount-1 in its own store so nothing builds on this laptop.
+# Names come from nix eval of checks.x86_64-linux so a new check is picked up without editing the list.
 check-remote:
-	nix flake check "path:{{justfile_directory()}}" --print-build-logs --max-jobs 0
+	#!/usr/bin/env bash
+	set -euo pipefail
+	while IFS= read -r name || [ -n "$name" ]; do
+		echo "$name"
+		nix build "path:{{justfile_directory()}}#checks.x86_64-linux.${name}" --print-build-logs --eval-store auto --store 'ssh-ng://surmount-1?remote-program=/etc/surmount/niced-nix-daemon-stdio'
+	done < <(nix eval --raw "path:{{justfile_directory()}}#checks.x86_64-linux" --apply 'x: builtins.concatStringsSep "\n" (builtins.attrNames x)')
+	echo "all checks passed"
 
 # Enter the development shell (lean4, just, git, spec_check, aspellWithDicts).
 dev:

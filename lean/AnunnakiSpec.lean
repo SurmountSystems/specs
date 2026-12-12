@@ -65,7 +65,15 @@ def cateSpecNumber : Nat := 5
 
 def cateOwnsLanguageId : Bool := true
 
+/-- CATE owns the term WordID as defined in 0005_CATE.md W_5. -/
 def cateOwnsWordId : Bool := true
+
+def wordIdTermDefinedInCateW5 : Bool := true
+
+/-- Sequential assignment of WordID values is specified in 0004_SSSSS.md Clause 3.4. -/
+def cateOwnsSequentialWordIdAssignment : Bool := false
+
+def wordIdAssignedAsSpecifiedInSssssClause34 : Bool := true
 
 def cateOwnsWordCatalog : Bool := true
 
@@ -74,6 +82,15 @@ def replacesSssss : Bool := false
 def sssssSpecNumber : Nat := 4
 
 def sssssOwnsLanguageRuns : Bool := true
+
+/-- Clause 1 item 2. SSSSS owns sequential WordID as primary identity. -/
+def sssssOwnsSequentialWordIdAsPrimaryIdentity : Bool := true
+
+/-- Clause 4.1 item 1 MUST stays in force. -/
+def wordIdMustStayCatalogIdentity : Bool := true
+
+/-- Clause 6.2 item 4. Existence of the WordID to rank join is locked. -/
+def wordIdToRankJoinExistenceLocked : Bool := true
 
 def replacesMemex : Bool := false
 
@@ -193,6 +210,53 @@ def page1IndexBytes : Nat := 2
 
 def page1LittleEndian : Bool := true
 
+/--
+  Clause 4.11 item 1. A jargon id is a negative integer assigned -1, then -2,
+  then -3, and so on. Int.negSucc n is -(n + 1).
+-/
+def jargonIdAt (n : Nat) : Int := Int.negSucc n
+
+def jargonIdIsNegativeInteger : Bool := true
+
+def jargonIdAssignedMinusOneThenMinusTwoThenMinusThree : Bool := true
+
+def jargonIdMustNotBeReused : Bool := true
+
+def jargonTableImplemented : Bool := false
+
+def jargonIdExistenceSpecified : Bool := true
+
+/-- Clause 4.11 item 2. A jargon id is not a WordID. -/
+def jargonIdIsWordId : Bool := false
+
+def jargonIdChangesSssssWordIdAssignment : Bool := false
+
+/-- Clause 4.11 item 3. Each jargon id carries a definition that is a list of WordIDs. -/
+def jargonIdDefinitionIsListOfWordIds : Bool := true
+
+def jargonIdDefinitionListsWordIdsOnly : Bool := true
+
+/-- Clause 4.11 item 4. Expansion is symbolic. The neural path is not required. -/
+def jargonIdExpansionIsSymbolic : Bool := true
+
+def jargonIdExpansionRequiresNeuralPath : Bool := false
+
+/-- Clause 4.11 item 5. Adding a jargon id is an Anunnaki migration. -/
+def addingJargonIdIsAnunnakiMigration : Bool := true
+
+def addingJargonIdRenumbersWordId : Bool := false
+
+def addingJargonIdRenumbersRank : Bool := false
+
+def addingJargonIdRenumbersJargonId : Bool := false
+
+/-- Clause 4.11 item 6 and Clause 6.2 item 9. Payload addressing and on disk table shape remain Residual. -/
+def jargonIdPayloadAddressingSpecified : Bool := false
+
+def jargonIdOnDiskTableShapeSpecified : Bool := false
+
+def jargonIdFrequencyThresholdSpecified : Bool := false
+
 /-- Repeat character residual is a plane of (character, count). Symbol residual is separate. -/
 def repeatCharacterIsResidualPlane : Bool := true
 
@@ -289,13 +353,13 @@ def cppFixturePinned : Bool := false
 
 /--
   Clause 6 leftover residual facts. All of these are false.
-  RDPS, FilterScript, Carbonado, number 0015, ENKI as a numbered file,
-  and fargo stay unassigned here. A stack program instruction set,
-  nested language, on disk join shape, spelling table byte layout,
-  compound word rules, default Majestic use, who emits the stack
-  program, and Huffman versus pages length on a real corpus remain
-  unspecified or unmeasured here. A dialect does not need its own
-  LanguageID.
+  RDPS, FilterScript, Carbonado, ENKI as a numbered file, and fargo
+  stay unassigned here. This document does not assign number 0015.
+  A stack program instruction set, nested language, on disk join
+  shape, spelling table byte layout, compound word rules, default
+  Majestic use, who emits the stack program, and Huffman versus pages
+  length on a real corpus remain unspecified or unmeasured here. A
+  dialect does not need its own LanguageID.
 -/
 def rdpsAssignedNumber : Bool := false
 
@@ -306,6 +370,19 @@ def carbonadoAssignedNumber : Bool := false
 def number0015Assigned : Bool := false
 
 def number0015IsThisSpecification : Bool := false
+
+/-- Clause 6.1 item 4. Number 0015 is Session Bus and is not this specification. -/
+def sessionBusSpecNumber : Nat := 15
+
+def number0015IsSessionBus : Bool := true
+
+def steals0015 : Bool := false
+
+def steals0016 : Bool := false
+
+def steals0017 : Bool := false
+
+def nextUnassignedNumberIs0015 : Bool := false
 
 def createsEnkiNumberedFile : Bool := false
 
@@ -331,6 +408,58 @@ def anunnakiDefaultMajesticSpecified : Bool := false
 def whoEmitsStackProgramSpecified : Bool := false
 
 def huffmanVersusPagesMeasured : Bool := false
+
+/-- Clause 6.2 item 10. Nesting of jargon definitions is not specified. -/
+def jargonIdDefinitionMayIncludeOtherJargonIdsSpecified : Bool := false
+
+/-- Clause 6.2 item 11. Jargon identifiers do not share page 0 or page 1. Rank pages for them are not specified. -/
+def jargonIdsSharePage0 : Bool := false
+
+def jargonIdsSharePage1 : Bool := false
+
+def jargonIdRankPagesSpecified : Bool := false
+
+/-- Clause 6.2 item 12. Case styles are an idea and are not specified. No instruction listing. -/
+def caseStylesSpecified : Bool := false
+
+def caseOperationSpecified : Bool := false
+
+/-- Clause 6.2 item 13. Length aware page assignment is an idea and is not specified. -/
+def lengthAwarePageAssignmentSpecified : Bool := false
+
+/-- Clause 6.2 item 14. Abbreviations as a spelling table are an idea and are not specified. -/
+def abbreviationsAsSpellingTableSpecified : Bool := false
+
+/-- Clause 6.2 item 15. An L_n heading is not a WordID. -/
+def cateLnHeadingIsWordId : Bool := false
+
+/-- Clause 6.2 item 16. Encode of a word absent from the catalog or from every rank page is not specified. -/
+def encodeOfAbsentWordSpecified : Bool := false
+
+def encodeAbsentLiteralPathSpecified : Bool := false
+
+def encodeAbsentEscapePathSpecified : Bool := false
+
+def clause47Item2DefinedForAbsentWord : Bool := false
+
+/-- Clause 6.2 item 17. Live size of page 2 and of wider pages is not specified. No decode of page 2 is claimed. -/
+def page2LiveSizeSpecified : Bool := false
+
+def decodeOfPage2OrWiderClaimed : Bool := false
+
+/-- Clause 6.2 item 18. WordNet as a vocabulary seed is Residual. Not specified as a product. -/
+def wordNetRewriteSpecified : Bool := false
+
+def wordNetImported : Bool := false
+
+def wordNetPinnedInRef : Bool := false
+
+def wordNetAssignedNumber : Bool := false
+
+def wordNetIsWholeVocabulary : Bool := false
+
+/-- Clause 6.3 item 7. No zstd length comparison is recorded here. -/
+def zstdLengthComparisonRecorded : Bool := false
 
 def siblingLineEncodingsRequired : Bool := true
 
@@ -471,8 +600,18 @@ def requiredConformanceHolds : Bool :=
     !enkiHasNumberedSpecification &&
     !replacesCate &&
     cateSpecNumber == 5 &&
+    cateOwnsLanguageId &&
+    cateOwnsWordId &&
+    wordIdTermDefinedInCateW5 &&
+    !cateOwnsSequentialWordIdAssignment &&
+    wordIdAssignedAsSpecifiedInSssssClause34 &&
+    cateOwnsWordCatalog &&
     !replacesSssss &&
     sssssSpecNumber == 4 &&
+    sssssOwnsLanguageRuns &&
+    sssssOwnsSequentialWordIdAsPrimaryIdentity &&
+    wordIdMustStayCatalogIdentity &&
+    wordIdToRankJoinExistenceLocked &&
     !replacesMemex &&
     memexSpecNumber == 12 &&
     memexKeepsMajesticPlus01 &&
@@ -538,6 +677,12 @@ def requiredConformanceHolds : Bool :=
     !carbonadoAssignedNumber &&
     !number0015Assigned &&
     !number0015IsThisSpecification &&
+    sessionBusSpecNumber == 15 &&
+    number0015IsSessionBus &&
+    !steals0015 &&
+    !steals0016 &&
+    !steals0017 &&
+    !nextUnassignedNumberIs0015 &&
     !createsEnkiNumberedFile &&
     !fargoAssignedNumber &&
     !stackProgramInstructionSetSpecified &&
@@ -547,7 +692,49 @@ def requiredConformanceHolds : Bool :=
     !compoundWordRulesSpecified &&
     !anunnakiDefaultMajesticSpecified &&
     !whoEmitsStackProgramSpecified &&
-    !huffmanVersusPagesMeasured
+    !huffmanVersusPagesMeasured &&
+    jargonIdAt 0 == (-1 : Int) &&
+    jargonIdAt 1 == (-2 : Int) &&
+    jargonIdAt 2 == (-3 : Int) &&
+    jargonIdIsNegativeInteger &&
+    jargonIdAssignedMinusOneThenMinusTwoThenMinusThree &&
+    jargonIdMustNotBeReused &&
+    !jargonTableImplemented &&
+    jargonIdExistenceSpecified &&
+    !jargonIdIsWordId &&
+    !jargonIdChangesSssssWordIdAssignment &&
+    jargonIdDefinitionIsListOfWordIds &&
+    jargonIdDefinitionListsWordIdsOnly &&
+    jargonIdExpansionIsSymbolic &&
+    !jargonIdExpansionRequiresNeuralPath &&
+    addingJargonIdIsAnunnakiMigration &&
+    !addingJargonIdRenumbersWordId &&
+    !addingJargonIdRenumbersRank &&
+    !addingJargonIdRenumbersJargonId &&
+    !jargonIdPayloadAddressingSpecified &&
+    !jargonIdOnDiskTableShapeSpecified &&
+    !jargonIdFrequencyThresholdSpecified &&
+    !jargonIdDefinitionMayIncludeOtherJargonIdsSpecified &&
+    !jargonIdsSharePage0 &&
+    !jargonIdsSharePage1 &&
+    !jargonIdRankPagesSpecified &&
+    !caseStylesSpecified &&
+    !caseOperationSpecified &&
+    !lengthAwarePageAssignmentSpecified &&
+    !abbreviationsAsSpellingTableSpecified &&
+    !cateLnHeadingIsWordId &&
+    !encodeOfAbsentWordSpecified &&
+    !encodeAbsentLiteralPathSpecified &&
+    !encodeAbsentEscapePathSpecified &&
+    !clause47Item2DefinedForAbsentWord &&
+    !page2LiveSizeSpecified &&
+    !decodeOfPage2OrWiderClaimed &&
+    !wordNetRewriteSpecified &&
+    !wordNetImported &&
+    !wordNetPinnedInRef &&
+    !wordNetAssignedNumber &&
+    !wordNetIsWholeVocabulary &&
+    !zstdLengthComparisonRecorded
 
 def formalVibeficationUrl : String :=
   "https://proofofkeags.com/research/2026-05-12-formal-vibefication.html"

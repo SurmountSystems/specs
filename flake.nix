@@ -3,8 +3,6 @@
 
 	inputs = {
 		nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-		# Pinned nixpkgs that packages lean4 4.35.0. Main nixpkgs stays put.
-		nixpkgs-lean.url = "github:NixOS/nixpkgs/02c087f3fe673c9e317f206a627cb6b910336dbe";
 		git-hooks = {
 			url = "github:cachix/git-hooks.nix";
 			inputs.nixpkgs.follows = "nixpkgs";
@@ -15,7 +13,6 @@
 		{
 			self,
 			nixpkgs,
-			nixpkgs-lean,
 			git-hooks,
 		}:
 		let
@@ -27,12 +24,328 @@
 			];
 			forAllSystems = nixpkgs.lib.genAttrs systems;
 
-			# Replace only lean4. Its closure stays on nixpkgs-lean.
+			# Lean 4.36.0 tag v4.36.0 commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9.
+			# Mathlib v4.36.0 rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842 is its own derivation.
+			# Companion hashes are github archive NAR hashes for those revs.
+			# The lean4 hash was checked this turn with nix flake prefetch.
+			leanBitsFor =
+				system:
+				let
+					pkgs = nixpkgs.legacyPackages.${system};
+					lib = pkgs.lib;
+					fetchGh =
+						{
+							owner,
+							repo,
+							rev,
+							hash,
+						}:
+						pkgs.fetchFromGitHub {
+							inherit
+								owner
+								repo
+								rev
+								hash
+								;
+						};
+
+					lean4Src = fetchGh {
+						owner = "leanprover";
+						repo = "lean4";
+						rev = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9";
+						hash = "sha256-9SOI50OuqCknfsJGGpIyzaDRDGADqsJza+5iWbeFmzc=";
+					};
+					mathlibSrc = fetchGh {
+						owner = "leanprover-community";
+						repo = "mathlib4";
+						rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842";
+						hash = "sha256-t46meINvDzXsgZehrFNrjvxXuM+G/YC9/gVe5IMPjik=";
+					};
+					plausibleSrc = fetchGh {
+						owner = "leanprover-community";
+						repo = "plausible";
+						rev = "054b228ce0ac61d767c6e71ba73a24728f191b72";
+						hash = "sha256-YMDN+GQ8Smv3NuEt73ihj/k/M9jxuZf5A9RoMZMa8yI=";
+					};
+					leanSearchClientSrc = fetchGh {
+						owner = "leanprover-community";
+						repo = "LeanSearchClient";
+						rev = "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9";
+						hash = "sha256-ubo1aO48YAkqnj5unV/ioxtQzUoAQsCkRwCrpnfWxNw=";
+					};
+					importGraphSrc = fetchGh {
+						owner = "leanprover-community";
+						repo = "import-graph";
+						rev = "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0";
+						hash = "sha256-4Wb7qnIbs1OJ1yI5km3kNKFXfVfWPwDP+H/UmaOFzto=";
+					};
+					proofwidgetsSrc = fetchGh {
+						owner = "leanprover-community";
+						repo = "ProofWidgets4";
+						rev = "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203";
+						hash = "sha256-+BPCDJTZwPz+8p6mKy0c+W2QUErgGQF2RmQxcimxFCs=";
+					};
+					aesopSrc = fetchGh {
+						owner = "leanprover-community";
+						repo = "aesop";
+						rev = "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a";
+						hash = "sha256-OU4rVvG7AzmhKco8hICBeOiec8I0VNHZnViIORNw/64=";
+					};
+					quote4Src = fetchGh {
+						owner = "leanprover-community";
+						repo = "quote4";
+						rev = "ff055a2fcc835935e0ae607339b455a5f5896b4b";
+						hash = "sha256-MiTFGuLXQ9boUPtOCrFR/xpT77RlgC1uIeYXweFrCc0=";
+					};
+					batteriesSrc = fetchGh {
+						owner = "leanprover-community";
+						repo = "batteries";
+						rev = "b4b25a3886a16daacaf6615c2eea7170a6e8f458";
+						hash = "sha256-Czw3jHwhL81zQl4r6Dd3o6no2BzDKSHahzEr7TjMMYo=";
+					};
+					cliSrc = fetchGh {
+						owner = "leanprover";
+						repo = "lean4-cli";
+						rev = "50810f72af7618bee62fe9800dc26e806c188703";
+						hash = "sha256-xXLnVWP8/6iGa1E4Zen/VI//yTAvzA5cqWgmPuvqe+Y=";
+					};
+					mimallocSrc = fetchGh {
+						owner = "microsoft";
+						repo = "mimalloc";
+						rev = "acf2fdd329f9dc2a7ffe3f12a133fe7175e39378";
+						hash = "sha256-vNVZw2YsDkf0GcdFTNb/fXMQLQYvoc8P425LupPShpo=";
+					};
+					cadicalSrc = fetchGh {
+						owner = "arminbiere";
+						repo = "cadical";
+						rev = "3ff42f04384489916f017acd6d5e7cbfa7257be7";
+						hash = "sha256-fhvQd/f8eaw7OA2/XoOTVOnQxSSxUvugu6VWo2nmpQ0=";
+					};
+
+					# Mathlib v4.36.0 lake-manifest.json packages, plus mathlib itself.
+					lakeGitPackages = [
+						{
+							name = "mathlib";
+							src = mathlibSrc;
+							inherited = false;
+							configFile = "lakefile.lean";
+						}
+						{
+							name = "plausible";
+							src = plausibleSrc;
+							inherited = false;
+							configFile = "lakefile.toml";
+						}
+						{
+							name = "LeanSearchClient";
+							src = leanSearchClientSrc;
+							inherited = false;
+							configFile = "lakefile.toml";
+						}
+						{
+							name = "importGraph";
+							src = importGraphSrc;
+							inherited = false;
+							configFile = "lakefile.toml";
+						}
+						{
+							name = "proofwidgets";
+							src = proofwidgetsSrc;
+							inherited = false;
+							configFile = "lakefile.lean";
+						}
+						{
+							name = "aesop";
+							src = aesopSrc;
+							inherited = false;
+							configFile = "lakefile.toml";
+						}
+						{
+							name = "Qq";
+							src = quote4Src;
+							inherited = false;
+							configFile = "lakefile.toml";
+						}
+						{
+							name = "batteries";
+							src = batteriesSrc;
+							inherited = false;
+							configFile = "lakefile.toml";
+						}
+						{
+							name = "Cli";
+							src = cliSrc;
+							inherited = true;
+							configFile = "lakefile.toml";
+						}
+					];
+					companions = builtins.filter (p: p.name != "mathlib") lakeGitPackages;
+
+					pathManifest =
+						{
+							name,
+							packages,
+						}:
+						pkgs.writeText "lake-manifest.json" (builtins.toJSON {
+							version = "1.3.0";
+							packagesDir = ".lake/packages";
+							packages = map (p: {
+								inherit (p) name inherited configFile;
+								type = "path";
+								dir = ".lake/packages/${p.name}";
+								manifestFile = "lake-manifest.json";
+							}) packages;
+							inherit name;
+							lakeDir = ".lake";
+						});
+
+					copyPkg = p: ''
+						rm -rf .lake/packages/${p.name}
+						cp -R --no-preserve=mode ${p.src} .lake/packages/${p.name}
+						chmod -R u+w .lake/packages/${p.name}
+					'';
+
+					cadicalForLean = pkgs.stdenv.mkDerivation {
+						pname = "cadical-for-lean4";
+						version = "2.1.2";
+						src = cadicalSrc;
+						dontConfigure = true;
+						enableParallelBuilding = true;
+						buildPhase = ''
+							runHook preBuild
+							export CXXFLAGS="-fPIC -fvisibility=hidden -DNCLOSEFROM $CXXFLAGS"
+							./configure
+							make -j$NIX_BUILD_CORES
+							runHook postBuild
+						'';
+						installPhase = ''
+							runHook preInstall
+							mkdir -p $out/bin $out/lib $out/include
+							cp build/cadical $out/bin/
+							cp build/libcadical.a $out/lib/
+							cp src/cadical.hpp $out/include/
+							runHook postInstall
+						'';
+					};
+
+					lean4 = pkgs.stdenv.mkDerivation {
+						pname = "lean4";
+						version = "4.36.0";
+						src = lean4Src;
+						outputs = [
+							"out"
+							"leanc"
+							"lean"
+							"leanAll"
+						];
+
+						nativeBuildInputs = [
+							pkgs.cmake
+							pkgs.pkg-config
+							pkgs.makeWrapper
+							pkgs.leangz
+							pkgs.gitMinimal
+							cadicalForLean
+						];
+						buildInputs = [
+							pkgs.gmp
+							pkgs.libuv
+							pkgs.openssl
+						];
+
+						dontUseCmakeBuildDir = false;
+						doCheck = false;
+
+						cmakeFlags = [
+							"-DUSE_GITHASH=OFF"
+							"-DINSTALL_LICENSE=OFF"
+							"-DINSTALL_CADICAL=OFF"
+							"-DINSTALL_LEANTAR=OFF"
+							"-DUSE_MIMALLOC=ON"
+							"-DCCACHE=OFF"
+							"-DCADICAL=${cadicalForLean}/bin/cadical"
+							"-DCADICAL_LIB=${cadicalForLean}/lib/libcadical.a"
+							"-DCADICAL_INCLUDE_DIR=${cadicalForLean}/include"
+							"-DFETCHCONTENT_FULLY_DISCONNECTED=ON"
+						];
+
+						preConfigure = ''
+							patchShebangs stage0/src/bin/ src/bin/ || true
+							rm -rf src/lake/examples/git/
+							mkdir -p build/mimalloc/src
+							cp -R --no-preserve=mode ${mimallocSrc} build/mimalloc/src/mimalloc
+							chmod -R u+w build/mimalloc/src/mimalloc
+							cmakeFlagsArray+=(
+								"-DFETCHCONTENT_SOURCE_DIR_MIMALLOC=$PWD/build/mimalloc/src/mimalloc"
+							)
+						'';
+
+						postInstall = ''
+							wrapProgram $out/bin/lean --prefix PATH : ${cadicalForLean}/bin
+							mkdir -p "$leanc/bin" "$lean/bin"
+							cp -a "$out/bin/leanc" "$leanc/bin/"
+							cp -a "$out/bin/lean" "$lean/bin/"
+							leanAll="$(printenv leanAll)"
+							# Seed leanAll without include/ or lib/. A full copy of $out here
+							# makes stdenv multiple-outputs fixupPhase try to move
+							# $leanAll/include onto $out/include.
+							mkdir -p "$leanAll"
+						'';
+
+						postFixup = ''
+							cp -a "$out/." "$leanAll/"
+							cp -a "$leanc/." "$leanAll/"
+							cp -a "$lean/." "$leanAll/"
+						'';
+
+						meta = {
+							description = "Lean 4.36.0 (tag v4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)";
+							homepage = "https://github.com/leanprover/lean4";
+							license = lib.licenses.asl20;
+							mainProgram = "lean";
+						};
+					};
+
+					# Own derivation. Not mashed into the Lean compiler.
+					# Installs Mathlib plus lake-manifest packages as Nix sources.
+					# Does not run lake. Does not run npm. Does not run lake exe cache get.
+					mathlib = pkgs.stdenv.mkDerivation {
+						pname = "mathlib";
+						version = "4.36.0";
+						src = mathlibSrc;
+						dontConfigure = true;
+						dontBuild = true;
+						installPhase = ''
+							runHook preInstall
+							mkdir -p $out
+							cp -a . $out/
+							cd $out
+							chmod -R u+w .
+							mkdir -p .lake/packages
+							${lib.concatMapStrings copyPkg companions}
+							cp ${pathManifest {
+								name = "mathlib";
+								packages = companions;
+							}} lake-manifest.json
+							runHook postInstall
+						'';
+						meta = {
+							description = "Mathlib v4.36.0 sources with lake-manifest packages pinned as Nix sources";
+							homepage = "https://github.com/leanprover-community/mathlib4";
+							license = lib.licenses.asl20;
+						};
+					};
+				in
+				{
+					inherit lean4 mathlib;
+				};
+
+			# Replace only lean4. Mathlib stays packages.mathlib, not pkgs.mathlib.
 			pkgsFor =
 				system:
 				nixpkgs.legacyPackages.${system}.extend (
 					final: prev: {
-						lean4 = nixpkgs-lean.legacyPackages.${system}.lean4;
+						lean4 = (leanBitsFor system).lean4;
 					}
 				);
 
@@ -65,7 +378,6 @@
 							|| nixpkgs.lib.hasPrefix "lean/.lake/" rel
 							|| base == "result"
 							|| nixpkgs.lib.hasPrefix "result-" base
-							|| base == "lake-manifest.json"
 							|| base == ".pre-commit-config.yaml"
 							|| nixpkgs.lib.hasSuffix ".olean" base
 							|| nixpkgs.lib.hasSuffix ".ilean" base;
@@ -121,7 +433,6 @@
 									base == ".lake"
 									|| rel == "lean/.lake"
 									|| pkgs.lib.hasPrefix "lean/.lake/" rel
-									|| base == "lake-manifest.json"
 									|| pkgs.lib.hasSuffix ".olean" base
 									|| pkgs.lib.hasSuffix ".ilean" base;
 								isRootSpecLean = builtins.match "[0-9][0-9][0-9][0-9]_[A-Za-z0-9_]+\\.lean" rel != null;
@@ -135,14 +446,12 @@
 					};
 
 					# Shared Lean build env (sandbox-clean leanSrc; no host .lake).
-					# libleanrt.a from lean4 4.35.0 references std::__detail::__wait_impl
-					# at GLIBCXX_3.4.35. That libstdc++ is nixpkgs-lean gcc 16, not the
-					# main nixpkgs stdenv. Link with the nixpkgs-lean stdenv. gmp and
-					# libuv come from that same pin so the link does not mix glibc.
-					leanLinkPkgs = nixpkgs-lean.legacyPackages.${system};
+					# Lean 4.36.0 is built from source against this nixpkgs stdenv.
+					# Link spec binaries with the same gmp and libuv.
+					leanLinkPkgs = pkgs;
 					leanBuildInputs = [
-						leanLinkPkgs.gmp
-						leanLinkPkgs.libuv
+						pkgs.gmp
+						pkgs.libuv
 					];
 					mkLeanBin =
 						{
@@ -502,9 +811,10 @@
 					};
 
 					lean4 = pkgs.lean4;
+					mathlib = (leanBitsFor system).mathlib;
 				in
 				{
-					inherit spec_check spec_check_tests systems_lean_tests beastdb_tests sssss_tests cate_tests rsi_tests ci_tests vocab_aspell_tests surmount_tests formal_vibefication_tests unlicense_tests tech_tree_tests memex_tests lean_machine_tests anunnaki_tests session_bus_tests hierarchical_subagents_tests schedula_tests spec_interactions_tests sstt_tests sstt_write repo_links_tests repo_links_check line_encodings_tests line_encodings_check word_stats_tests word_stats inconsistency_report_tests inconsistency_report inventory_rank_tests inventory_rank residual_claims_tests simd_evidence_tests lean4;
+					inherit spec_check spec_check_tests systems_lean_tests beastdb_tests sssss_tests cate_tests rsi_tests ci_tests vocab_aspell_tests surmount_tests formal_vibefication_tests unlicense_tests tech_tree_tests memex_tests lean_machine_tests anunnaki_tests session_bus_tests hierarchical_subagents_tests schedula_tests spec_interactions_tests sstt_tests sstt_write repo_links_tests repo_links_check line_encodings_tests line_encodings_check word_stats_tests word_stats inconsistency_report_tests inconsistency_report inventory_rank_tests inventory_rank residual_claims_tests simd_evidence_tests lean4 mathlib;
 					default = spec_check;
 				}
 			);

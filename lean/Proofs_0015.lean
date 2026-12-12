@@ -55,9 +55,9 @@ theorem mash_encoding_and_proofs_nonconforming :
         markedAsProof := true } = false :=
   rfl
 
-theorem encoded_size : encodedLines.size = 376 := by native_decide
+theorem encoded_size : encodedLines.size = 378 := by native_decide
 
-theorem line_count : lineCount = 376 := by native_decide
+theorem line_count : lineCount = 378 := by native_decide
 
 theorem line_count_matches_array : lineCount = encodedLines.size := rfl
 

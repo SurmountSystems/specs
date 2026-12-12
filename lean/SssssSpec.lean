@@ -658,6 +658,76 @@ def productCanonicalIntegration : ClaimedProduct :=
     integration := some canonicalIntegration }
 
 /-!
+  Clause 4.7.2: WordID values and later case operation. This subsection
+  is informative. It points at Clause 4.7 item 4 and Clause 4.7 item 6 by
+  those clause numbers. Those items remain the requirements of Clause 4.7.
+  This subsection does not add a requirement. WordID values plus a later
+  case operation, identifier translation across naming styles, concept
+  search across case styles, and compact code views are goals. They are
+  not results. A later case operation is not specified. This document does
+  not claim that a harness already does this work. This document does not
+  claim a shipped harness result. These flags are not conjuncts of
+  IntegrationClaim.conformingIntegration or ClaimedProduct.conforms.
+  This module has no theorems.
+-/
+
+/-- Clause 4.7.2 is informative. -/
+def clause472IsInformative : Bool := true
+
+/-- Clause 4.7.2 does not add a requirement. -/
+def clause472AddsRequirement : Bool := false
+
+def mashClause472Required : Prop :=
+  clause472AddsRequirement = true
+
+def mashClause472RequiredIsFalse : Prop :=
+  mashClause472Required → False
+
+/-- Clause 4.7.2 points at Clause 4.7 item 4 by that clause number. -/
+def clause472PointsAtClause47Item4 : Bool := true
+
+/-- Clause 4.7.2 points at Clause 4.7 item 6 by that clause number. -/
+def clause472PointsAtClause47Item6 : Bool := true
+
+/-- Clause 4.7 item 4 remains a requirement of Clause 4.7. -/
+def clause47Item4RemainsRequirement : Bool := true
+
+/-- Clause 4.7 item 6 remains a requirement of Clause 4.7. -/
+def clause47Item6RemainsRequirement : Bool := true
+
+/-- WordID values plus a later case operation is a goal, not a result. -/
+def wordIdPlusLaterCaseIsGoal : Bool := true
+
+def wordIdPlusLaterCaseIsResult : Bool := false
+
+def identifierTranslationAcrossNamingStylesIsGoal : Bool := true
+
+def identifierTranslationAcrossNamingStylesIsResult : Bool := false
+
+def conceptSearchAcrossCaseStylesIsGoal : Bool := true
+
+def conceptSearchAcrossCaseStylesIsResult : Bool := false
+
+def compactCodeViewsAreGoal : Bool := true
+
+def compactCodeViewsAreResult : Bool := false
+
+/-- A later case operation is not specified. -/
+def laterCaseOperationSpecified : Bool := false
+
+/-- Clause 4.7.2 does not claim a harness already does this work. -/
+def clause472ClaimsHarnessAlreadyDoesThisWork : Bool := false
+
+/-- Clause 4.7.2 does not claim a shipped harness result. -/
+def clause472ClaimsShippedHarnessResult : Bool := false
+
+/-- Clause 4.7.2 is not a conjunct of IntegrationClaim.conformingIntegration. -/
+def clause472IsConjunctOfConformingIntegration : Bool := false
+
+/-- Clause 4.7.2 is not a conjunct of ClaimedProduct.conforms. -/
+def clause472IsConjunctOfClaimedProductConforms : Bool := false
+
+/-!
   Formal Vibefication science cycle (specification 0008). This meaning
   model requires hypothesis, model, theory, proof, tests, and corollary
   experiments. Tests are necessary and are not sufficient.

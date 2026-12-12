@@ -52,6 +52,18 @@ theorem cate_owns_language_id : cateOwnsLanguageId = true := rfl
 
 theorem cate_owns_word_id : cateOwnsWordId = true := rfl
 
+theorem word_id_term_defined_in_cate_w5 :
+    wordIdTermDefinedInCateW5 = true :=
+  rfl
+
+theorem cate_does_not_own_sequential_word_id_assignment :
+    cateOwnsSequentialWordIdAssignment = false :=
+  rfl
+
+theorem word_id_assigned_as_specified_in_sssss_clause_34 :
+    wordIdAssignedAsSpecifiedInSssssClause34 = true :=
+  rfl
+
 theorem cate_owns_word_catalog : cateOwnsWordCatalog = true := rfl
 
 theorem does_not_replace_sssss : replacesSssss = false := rfl
@@ -59,6 +71,18 @@ theorem does_not_replace_sssss : replacesSssss = false := rfl
 theorem sssss_is_0004 : sssssSpecNumber = 4 := rfl
 
 theorem sssss_owns_language_runs : sssssOwnsLanguageRuns = true := rfl
+
+theorem sssss_owns_sequential_word_id_as_primary_identity :
+    sssssOwnsSequentialWordIdAsPrimaryIdentity = true :=
+  rfl
+
+theorem word_id_must_stay_catalog_identity :
+    wordIdMustStayCatalogIdentity = true :=
+  rfl
+
+theorem word_id_to_rank_join_existence_locked :
+    wordIdToRankJoinExistenceLocked = true :=
+  rfl
 
 theorem does_not_replace_memex : replacesMemex = false := rfl
 
@@ -300,6 +324,82 @@ theorem page1_index_is_two_bytes : page1IndexBytes = 2 := rfl
 
 theorem page1_is_little_endian : page1LittleEndian = true := rfl
 
+theorem jargon_id_at_zero : jargonIdAt 0 = -1 := rfl
+
+theorem jargon_id_at_one : jargonIdAt 1 = -2 := rfl
+
+theorem jargon_id_at_two : jargonIdAt 2 = -3 := rfl
+
+theorem jargon_id_is_negative_integer :
+    jargonIdIsNegativeInteger = true :=
+  rfl
+
+theorem jargon_id_assigned_minus_one_then_minus_two_then_minus_three :
+    jargonIdAssignedMinusOneThenMinusTwoThenMinusThree = true :=
+  rfl
+
+theorem jargon_id_must_not_be_reused :
+    jargonIdMustNotBeReused = true :=
+  rfl
+
+theorem jargon_table_not_implemented :
+    jargonTableImplemented = false :=
+  rfl
+
+theorem jargon_id_existence_specified :
+    jargonIdExistenceSpecified = true :=
+  rfl
+
+theorem jargon_id_is_not_a_word_id : jargonIdIsWordId = false := rfl
+
+theorem jargon_id_does_not_change_sssss_word_id_assignment :
+    jargonIdChangesSssssWordIdAssignment = false :=
+  rfl
+
+theorem jargon_id_definition_is_list_of_word_ids :
+    jargonIdDefinitionIsListOfWordIds = true :=
+  rfl
+
+theorem jargon_id_definition_lists_word_ids_only :
+    jargonIdDefinitionListsWordIdsOnly = true :=
+  rfl
+
+theorem jargon_id_expansion_is_symbolic :
+    jargonIdExpansionIsSymbolic = true :=
+  rfl
+
+theorem jargon_id_expansion_does_not_require_neural_path :
+    jargonIdExpansionRequiresNeuralPath = false :=
+  rfl
+
+theorem adding_jargon_id_is_anunnaki_migration :
+    addingJargonIdIsAnunnakiMigration = true :=
+  rfl
+
+theorem adding_jargon_id_does_not_renumber_word_id :
+    addingJargonIdRenumbersWordId = false :=
+  rfl
+
+theorem adding_jargon_id_does_not_renumber_rank :
+    addingJargonIdRenumbersRank = false :=
+  rfl
+
+theorem adding_jargon_id_does_not_renumber_jargon_id :
+    addingJargonIdRenumbersJargonId = false :=
+  rfl
+
+theorem jargon_id_payload_addressing_not_specified :
+    jargonIdPayloadAddressingSpecified = false :=
+  rfl
+
+theorem jargon_id_on_disk_table_shape_not_specified :
+    jargonIdOnDiskTableShapeSpecified = false :=
+  rfl
+
+theorem jargon_id_frequency_threshold_not_specified :
+    jargonIdFrequencyThresholdSpecified = false :=
+  rfl
+
 theorem repeat_character_is_residual_plane :
     repeatCharacterIsResidualPlane = true :=
   rfl
@@ -436,6 +536,20 @@ theorem number_0015_is_this_specification :
     number0015IsThisSpecification = false :=
   rfl
 
+theorem session_bus_is_0015 : sessionBusSpecNumber = 15 := rfl
+
+theorem number_0015_is_session_bus : number0015IsSessionBus = true := rfl
+
+theorem does_not_steal_0015 : steals0015 = false := rfl
+
+theorem does_not_steal_0016 : steals0016 = false := rfl
+
+theorem does_not_steal_0017 : steals0017 = false := rfl
+
+theorem next_unassigned_number_is_not_0015 :
+    nextUnassignedNumberIs0015 = false :=
+  rfl
+
 theorem creates_enki_numbered_file : createsEnkiNumberedFile = false :=
   rfl
 
@@ -475,6 +589,78 @@ theorem who_emits_stack_program_specified :
 
 theorem huffman_versus_pages_measured :
     huffmanVersusPagesMeasured = false :=
+  rfl
+
+theorem jargon_id_definition_may_include_other_jargon_ids_not_specified :
+    jargonIdDefinitionMayIncludeOtherJargonIdsSpecified = false :=
+  rfl
+
+theorem jargon_ids_do_not_share_page0 : jargonIdsSharePage0 = false := rfl
+
+theorem jargon_ids_do_not_share_page1 : jargonIdsSharePage1 = false := rfl
+
+theorem jargon_id_rank_pages_not_specified :
+    jargonIdRankPagesSpecified = false :=
+  rfl
+
+theorem case_styles_not_specified : caseStylesSpecified = false := rfl
+
+theorem case_operation_not_specified : caseOperationSpecified = false :=
+  rfl
+
+theorem length_aware_page_assignment_not_specified :
+    lengthAwarePageAssignmentSpecified = false :=
+  rfl
+
+theorem abbreviations_as_spelling_table_not_specified :
+    abbreviationsAsSpellingTableSpecified = false :=
+  rfl
+
+theorem cate_ln_heading_is_not_a_word_id :
+    cateLnHeadingIsWordId = false :=
+  rfl
+
+theorem encode_of_absent_word_not_specified :
+    encodeOfAbsentWordSpecified = false :=
+  rfl
+
+theorem encode_absent_literal_path_not_specified :
+    encodeAbsentLiteralPathSpecified = false :=
+  rfl
+
+theorem encode_absent_escape_path_not_specified :
+    encodeAbsentEscapePathSpecified = false :=
+  rfl
+
+theorem clause_47_item_2_not_defined_for_absent_word :
+    clause47Item2DefinedForAbsentWord = false :=
+  rfl
+
+theorem page2_live_size_not_specified :
+    page2LiveSizeSpecified = false :=
+  rfl
+
+theorem decode_of_page2_or_wider_not_claimed :
+    decodeOfPage2OrWiderClaimed = false :=
+  rfl
+
+theorem word_net_rewrite_not_specified :
+    wordNetRewriteSpecified = false :=
+  rfl
+
+theorem word_net_not_imported : wordNetImported = false := rfl
+
+theorem word_net_not_pinned_in_ref : wordNetPinnedInRef = false := rfl
+
+theorem word_net_not_assigned_number : wordNetAssignedNumber = false :=
+  rfl
+
+theorem word_net_is_not_whole_vocabulary :
+    wordNetIsWholeVocabulary = false :=
+  rfl
+
+theorem zstd_length_comparison_not_recorded :
+    zstdLengthComparisonRecorded = false :=
   rfl
 
 /-- Clause 6.5 leftover clashes are Cons False. -/
@@ -529,6 +715,7 @@ theorem mash_instruction_listing_published_is_false :
   intro h
   exact Bool.noConfusion h
 
+set_option maxRecDepth 10000 in
 theorem required_conformance_iff :
     requiredConformanceHolds = true :=
   rfl

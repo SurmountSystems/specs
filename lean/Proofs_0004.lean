@@ -38,9 +38,9 @@ theorem mash_hidden_split_is_false :
         markedAsProof := markedAsProof } = false :=
   rfl
 
-theorem encoded_size : encodedLines.size = 406 := by native_decide
+theorem encoded_size : encodedLines.size = 413 := by native_decide
 
-theorem line_count : lineCount = 406 := by native_decide
+theorem line_count : lineCount = 413 := by native_decide
 
 theorem line_count_matches_array : lineCount = encodedLines.size := rfl
 

@@ -273,6 +273,10 @@ This document does not claim that a neurosymbolic harness is implemented. The in
 
 This subsection is informative. Model Context Protocol and Agent Client Protocol MAY be named as other wires that a product uses next to this interface. This specification does not forbid those wires. This specification does not require those wires.
 
+#### 4.7.2 WordID values and later case operation (informative)
+
+This subsection is informative. It points at Clause 4.7 item 4 and Clause 4.7 item 6 by those clause numbers. Those items remain the requirements of Clause 4.7. This subsection does not add a requirement. A goal of this document is that WordID values plus a later case operation could let a harness rename and search across naming styles with no model call. Identifier translation across naming styles, concept search across case styles, and compact code views are goals of that same kind. Those sentences are goals. They are not results. This subsection does not claim that a harness already does this work. A later case operation is not specified. This subsection does not claim a shipped harness result.
+
 ### 4.8 Delta reconciliation
 
 The Supercompiler is a symbolic set of rules. Lean proofs show those rules and their concepts stay consistent.
@@ -356,6 +360,7 @@ This document specifies SSSSS. SSSSS is a real product. The work is incomplete, 
 5. An auxiliary hash index is allowed only as an index that is not primary (Clause 4.1 item 5).
 6. Model Context Protocol and Agent Client Protocol MAY be named as other wires (Clause 4.7.1). This specification does not forbid them and does not require them.
 7. Neural proposals remain MAY (Clause 4.4). Claiming the neurosymbolic harness interface is a distinct claim (Clause 4.7).
+8. Clause 4.7.2 is informative. WordID values plus a later case operation, identifier translation across naming styles, concept search across case styles, and compact code views are goals. They are not results. This document does not claim a harness already does this work. This document does not claim a later case operation is specified. This document does not claim a shipped harness result.
 
 ### 6.6 Neurosymbolic integration is specified and is not shipped
 
@@ -374,6 +379,8 @@ Current version line is 0.1.0 by operator order. Changelog history records that 
 Adds neurosymbolic integration as Clause 4.7 with definitions of harness, symbolic interface, neural path, tool improvement call, and neurosymbolic combination. When a product claims that harness interface, it MUST expose the symbolic interface as an alternative deterministic interface, implement that interface in Systems Lean, keep recipe lookup and emit deterministic given the same vocabulary and Rosetta set, MUST NOT use the neural path for an action the symbolic interface can complete, MUST reduce tool improvements to sequential integers before acceptance, and MUST NOT substitute training a model for tool improvement inside the harness. Model Context Protocol and Agent Client Protocol MAY be named as other wires and are not forbidden. Lean Machine is specified in [0013_Lean_Machine.md](0013_Lean_Machine.md). The integration is specified and is not a shipped product. SSSSS is a real product. The work is incomplete and is not ready for use. Clause 6.4 records sequential identity and the hashing ban as requirements, not as proof that an engine already obeys them. Treating the hashing ban as that proof is Cons False. Treating the specified neurosymbolic harness as a shipped product is Cons False. This document does not invent a number for fargo.
 
 This version records delta reconciliation: the Supercompiler is a symbolic set of rules, Lean proofs show those rules and their concepts stay consistent, the same input goes to the Lean symbolic rules and to the reference compiler, both outputs are decompiled, a delta is not accepted as a rule until Lean proves the rules remain consistent, the neural step does not replace that proof, and byte identity of emit is the match this loop pursues and is not claimed to already hold. This same version records that delta reconciliation is not one reference compiler, that the Supercompiler supports the major compilers and their quirks, that CompCert `ccomp`, `CompCertTSO`, gcc, LLVM, and `cc` are in that set, that the set is not closed and a quirk list is not specified yet, that being a reference target does not satisfy specification [0002](0002_Systems_Lean.md) Clause 4.2 item 6, that continued improvement with [0006_RSI.md](0006_RSI.md) is not claimed finished, and that specifications [0002](0002_Systems_Lean.md), 0004, 0006, and [0007](0007_CI.md) complement each other and none replaces the others, and that a `FastC` mark does not waive byte identity. This same version records that `CompCertTSO`, gcc, LLVM, and `cc` do not satisfy specification [0002](0002_Systems_Lean.md) Clause 4.2 item 6.
+
+This same version records informative Clause 4.7.2 after Clause 4.7.1: WordID values plus a later case operation as a goal that could let a harness rename and search across naming styles with no model call, not as a result, and not as a claim that a harness already does this work. Identifier translation across naming styles, concept search across case styles, and compact code views are goals of that same kind. Clause 4.7.2 points at Clause 4.7 item 4 and Clause 4.7 item 6 by those clause numbers and does not add a requirement. A later case operation is not specified. This document does not claim a shipped harness result.
 
 ### 1.0.0 - 20260824
 

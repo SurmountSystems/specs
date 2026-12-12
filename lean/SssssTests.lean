@@ -224,6 +224,53 @@ def runCases : List Case :=
       productClaimedNotSystemsLean.conforms,
     expectTrue "product claiming canonical integration conforms"
       productCanonicalIntegration.conforms,
+    expectTrue "Clause 4.7.2 is informative" clause472IsInformative,
+    expectFalse "Clause 4.7.2 adds no requirement" clause472AddsRequirement,
+    expectConsFalse "mash that Clause 4.7.2 is required is Cons False"
+      clause472AddsRequirement
+      mashClause472Required
+      mashClause472RequiredIsFalse
+      rfl
+      mash_clause_472_required_is_false,
+    expectTrue "Clause 4.7.2 points at Clause 4.7 item 4"
+      clause472PointsAtClause47Item4,
+    expectTrue "Clause 4.7.2 points at Clause 4.7 item 6"
+      clause472PointsAtClause47Item6,
+    expectTrue "Clause 4.7 item 4 remains a requirement of Clause 4.7"
+      clause47Item4RemainsRequirement,
+    expectTrue "Clause 4.7 item 6 remains a requirement of Clause 4.7"
+      clause47Item6RemainsRequirement,
+    expectTrue "WordID plus later case operation is a goal"
+      wordIdPlusLaterCaseIsGoal,
+    expectFalse "WordID plus later case operation is not a result"
+      wordIdPlusLaterCaseIsResult,
+    expectTrue "identifier translation across naming styles is a goal"
+      identifierTranslationAcrossNamingStylesIsGoal,
+    expectFalse "identifier translation across naming styles is not a result"
+      identifierTranslationAcrossNamingStylesIsResult,
+    expectTrue "concept search across case styles is a goal"
+      conceptSearchAcrossCaseStylesIsGoal,
+    expectFalse "concept search across case styles is not a result"
+      conceptSearchAcrossCaseStylesIsResult,
+    expectTrue "compact code views are a goal" compactCodeViewsAreGoal,
+    expectFalse "compact code views are not a result" compactCodeViewsAreResult,
+    expectFalse "a later case operation is not specified"
+      laterCaseOperationSpecified,
+    expectFalse "Clause 4.7.2 does not claim a harness already does this work"
+      clause472ClaimsHarnessAlreadyDoesThisWork,
+    expectFalse "Clause 4.7.2 does not claim a shipped harness result"
+      clause472ClaimsShippedHarnessResult,
+    expectFalse "Clause 4.7.2 is not a conjunct of conforming integration"
+      clause472IsConjunctOfConformingIntegration,
+    expectFalse "Clause 4.7.2 is not a conjunct of claimed product conforms"
+      clause472IsConjunctOfClaimedProductConforms,
+    expectTrue "canonical product still conforms when 4.7.2 exists as a goal"
+      (canonicalProduct.conforms && wordIdPlusLaterCaseIsGoal &&
+        !clause472AddsRequirement),
+    expectTrue
+      "product claiming canonical integration still conforms when 4.7.2 exists as a goal"
+      (productCanonicalIntegration.conforms && wordIdPlusLaterCaseIsGoal &&
+        !clause472AddsRequirement),
     expectNonEmpty "stale 0003_SSSSS token fails"
       (scanContent "0002_Systems_Lean.md"
         "planned file name `0003_SSSSS.md` is stale.\n"),

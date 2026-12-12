@@ -357,6 +357,98 @@ theorem product_claiming_mash_not_systems_lean_does_not_conform :
 theorem product_claiming_canonical_integration_conforms :
     productCanonicalIntegration.conforms = true := by decide
 
+/-- Clause 4.7.2 is informative. -/
+theorem clause_472_is_informative :
+    clause472IsInformative = true :=
+  rfl
+
+/-- Clause 4.7.2 does not add a requirement. -/
+theorem clause_472_adds_no_requirement :
+    clause472AddsRequirement = false :=
+  rfl
+
+/-- Claiming Clause 4.7.2 is a requirement yields False. -/
+theorem mash_clause_472_required_is_false :
+    mashClause472RequiredIsFalse := by
+  intro h
+  exact Bool.noConfusion h
+
+theorem clause_472_points_at_clause_47_item_4 :
+    clause472PointsAtClause47Item4 = true :=
+  rfl
+
+theorem clause_472_points_at_clause_47_item_6 :
+    clause472PointsAtClause47Item6 = true :=
+  rfl
+
+theorem clause_47_item_4_remains_requirement :
+    clause47Item4RemainsRequirement = true :=
+  rfl
+
+theorem clause_47_item_6_remains_requirement :
+    clause47Item6RemainsRequirement = true :=
+  rfl
+
+theorem word_id_plus_later_case_is_goal :
+    wordIdPlusLaterCaseIsGoal = true :=
+  rfl
+
+theorem word_id_plus_later_case_is_not_result :
+    wordIdPlusLaterCaseIsResult = false :=
+  rfl
+
+theorem identifier_translation_across_naming_styles_is_goal :
+    identifierTranslationAcrossNamingStylesIsGoal = true :=
+  rfl
+
+theorem identifier_translation_across_naming_styles_is_not_result :
+    identifierTranslationAcrossNamingStylesIsResult = false :=
+  rfl
+
+theorem concept_search_across_case_styles_is_goal :
+    conceptSearchAcrossCaseStylesIsGoal = true :=
+  rfl
+
+theorem concept_search_across_case_styles_is_not_result :
+    conceptSearchAcrossCaseStylesIsResult = false :=
+  rfl
+
+theorem compact_code_views_are_goal :
+    compactCodeViewsAreGoal = true :=
+  rfl
+
+theorem compact_code_views_are_not_result :
+    compactCodeViewsAreResult = false :=
+  rfl
+
+theorem later_case_operation_is_not_specified :
+    laterCaseOperationSpecified = false :=
+  rfl
+
+theorem clause_472_does_not_claim_harness_already_does_this_work :
+    clause472ClaimsHarnessAlreadyDoesThisWork = false :=
+  rfl
+
+theorem clause_472_does_not_claim_shipped_harness_result :
+    clause472ClaimsShippedHarnessResult = false :=
+  rfl
+
+theorem clause_472_is_not_conjunct_of_conforming_integration :
+    clause472IsConjunctOfConformingIntegration = false :=
+  rfl
+
+theorem clause_472_is_not_conjunct_of_claimed_product_conforms :
+    clause472IsConjunctOfClaimedProductConforms = false :=
+  rfl
+
+/-- Canonical product still conforms when 4.7.2 exists as a goal. -/
+theorem canonical_product_still_conforms_with_clause_472_as_goal :
+    canonicalProduct.conforms = true ∧
+      productCanonicalIntegration.conforms = true ∧
+      wordIdPlusLaterCaseIsGoal = true ∧
+      clause472AddsRequirement = false := by
+  decide
+
 theorem requires_science_cycle : requiresScienceCycle = true :=
   rfl
 

@@ -61,6 +61,8 @@ The following documents are indispensable for the application of this specificat
 5. A ledger record means a stored row for a node that names tokens (input, output, and cached), money, the time a clock on the wall measures, the model, and the configuration.
 6. A model configuration means the named model and the named settings a job used, so two runs can be compared.
 7. A view means a presentation derived from the stored work graph. A view is not a second store.
+8. Symbolic completion share means the count of actions the symbolic interface completed with no neural path call, divided by the count of all actions for that node, when the action count is not zero. When the action count is zero, the share is undefined and the report says so, as Clause 4.8 item 3 does for pass rate.
+9. Round trip mismatch means the count of encode then decode results that differ from the original surface, per specification 0014 Clause 4.7 item 1.
 
 ## 4. Requirements
 
@@ -190,6 +192,9 @@ The same ledger is a benchmark. The operator can choose configurations from evid
 1. Two nodes are comparable when the report uses the same structural measures from Clause 4.9 for both.
 2. For comparable nodes, a report SHALL show tokens, money, the time a clock on the wall measures, and pass rate for each model configuration.
 3. Pass rate SHALL be the count of passing runs divided by the count of runs, when the count of runs is not zero. When the count of runs is zero, the pass rate is undefined and the report says so.
+4. A report that compares a configuration with the symbolic interface to one without SHALL also show those two measures. Those two measures are symbolic completion share and round trip mismatch. Item 4 applies only to that comparison. The theory is the new Terms. A report which does not claim the with and without comparison stays conforming. A previously conforming 4.8 report that omitted those two measures stays conforming until a report claims the with and without comparison.
+5. Such a comparison is allowed only for comparable nodes (item 1) with the symbolic layer named as a setting of the model configuration (Terms item 6). The hypothesis is that with and without is a configuration setting. The model lives in `SchedulaSpec`.
+6. The report states a measured result only from evidence and claims no saving otherwise. The proof lives in `Proofs_0017` encodings of those lines. Corollary experiments live in `schedula_tests`. The comparison has not been run.
 
 ### 4.9 Estimates from formal specs
 
@@ -254,6 +259,8 @@ This section is normative for residual honesty of this document. Silence about a
 7. fargo has no assigned number. Carbonado has no assigned number. This document does not create a file for either.
 8. Specification 0015 and specification 0016 are cited and neither conforming program is claimed.
 9. Real number existence for the principal eigenvector is not proved. The working path is rational theorems.
+10. The comparison has not been run. A report which does not claim the with and without comparison stays conforming. A previously conforming 4.8 report that omitted those two measures stays conforming until a report claims the with and without comparison. Item 4 of Clause 4.8 applies only to that comparison.
+11. The source of action counts is not pinned.
 
 ### 6.2 Question A, Clause 4.2
 
@@ -301,6 +308,8 @@ The choice matters because k controls how fast the estimate moves after one meas
 ### 0.1.0 - 20261026
 
 First publication of Schedula as numbered specification 0017 with file name `0017_Schedula.md`. Records the work graph with no directed cycle, ranking by the principal eigenvector, the midpoint score rule, seven dimensions with one seventh shares, estimates in tokens, the ledger, the linear pool update, the benchmark, estimates from formal specs, the task tracking service, and honesty about COCOMO. A conforming Schedula is not claimed.
+
+Adds Terms item 8 and Terms item 9, Clause 4.8 items 4 through 6, and Residual 6.1 items 10 and 11. The ledger row in Clause 4.6 item 1 does not change. The with and without comparison has not been run. A conforming Schedula is not claimed.
 
 No prior public release of this specification exists.
 
