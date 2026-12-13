@@ -12,16 +12,16 @@ This metadata file:
 
 Pin recorded in this tree:
 	Tag:    none (this tree has no release tag at the pin)
-	Commit: 6c279c18914f5a22fb33e772f466b9362d6a4fcb
+	Commit: 9a7a9f9e15e41121a6649eca78ee31127d9a2b5c
 
 Why this pin:
 	Surmount Systems Tech Tree (0011) cites Bitcoin canonical CompactSize as
 	proved in Lean in this tree (namespace BtcVerified.CompactSize, theorems
 	decode_encode, decode_canonical, and encode_length_le). The publisher
-	repository has no release tag at this pin. The submodule is recorded at
-	the commit that git submodule add checked out from that URL (master
-	HEAD at add time). Surmount specs cite that commit, not a floating
-	branch name.
+	repository has no release tag at this pin. The submodule is pinned to
+	master HEAD after merging cryptoquick/btc-verified#1 (HB-2: Lean and
+	Mathlib v4.36.0, Phase 1 maintenance, and green offline Nix and GitHub
+	CI checks). Surmount specs cite that commit, not a floating branch name.
 
 Form:
 	Form 1 git submodule from the git URL the operator named for this pin.

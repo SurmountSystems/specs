@@ -65,7 +65,7 @@ Standards older than widespread git often have only an official PDF or plain tex
 
 1. **Standard:** Bitcoin canonical CompactSize as specified and proved in Lean (namespace `BtcVerified.CompactSize`, theorems `decode_encode`, `decode_canonical`, `encode_length_le`), plus the rest of that Lean tree.
 2. **Form:** Git submodule of https://github.com/cryptoquick/btc-verified.git .
-3. **Pin:** commit `6c279c18914f5a22fb33e772f466b9362d6a4fcb` (no release tag at this pin). That commit was `master` HEAD when the submodule was added.
+3. **Pin:** commit `9a7a9f9e15e41121a6649eca78ee31127d9a2b5c` (no release tag at this pin). That commit is `master` HEAD after merging `cryptoquick/btc-verified#1` (`HB-2`: Lean/Mathlib v4.36.0, Phase 1 maintenance, and green offline Nix + GitHub CI checks).
 4. **Pin notes:** `ref/btc-verified.SOURCE` (outside the submodule).
 5. **License / copyright:** The upstream `LICENSE` file states Apache License, Version 2.0, http://www.apache.org/licenses/LICENSE-2.0 . Surmount does not own that tree; the submodule is a pin of the named git. Numbered specification 0009 in this repository is Unlicense and does not relicense this pin. See `ref/btc-verified.SOURCE` and `ref/btc-verified/LICENSE`.
 6. **Reasoning:** The operator named this git URL as the Form 1 pin for CompactSize prior proof. Form 1 applies. Surmount specs cite the recorded commit.
