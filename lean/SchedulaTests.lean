@@ -95,6 +95,7 @@ theorem encoded_line_count_is_live : encodedLineCountIsLive :=
   rfl
 
 theorem structural_cost_is_live : structuralCostIsLive := by
+  unfold structuralCostIsLive
   decide
 
 structure Case where
