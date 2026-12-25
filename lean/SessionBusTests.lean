@@ -21,8 +21,8 @@
       replace ACP, and does not let an attached agent change permissions
       or configuration. When bus.readonly is true, the act tier is
       rejected and look, transcript, sessions, owns, and subscribe are not.
-  11. TOON is the socket wire format. FAIL if toonIsWireFormat is false.
-  12. The wire schema is chosen. FAIL if wireSchemaChosen is false.
+  11. Postcard is the socket wire. FAIL if postcardIsSocketWire is false.
+  12. TOON is not the socket MUST. FAIL if toonIsSocketWire is true.
   13. The length prefix is 4 bytes. FAIL if framePrefixWidthBytes is not 4.
   14. Oversize is rejected before the payload. FAIL if
       oversizeFrameAccepted 65537 is true.
@@ -30,6 +30,13 @@
       badFrameTreatedAsUnknownKind is true.
   16. A payload with v not equal to 1 is not accepted. FAIL if
       payloadVersionAccepted 0 or payloadVersionAccepted 2 is true.
+  17. Fleet-probe has ten delta fields and no others. FAIL if the count
+      is not 10.
+  18. Origin bound is 1. FAIL if fleetProbeOriginBound is not 1.
+  19. Framing cap is 64 KiB. FAIL if payloadCapBytes is not 65536.
+  20. Headless L1, token-streaming, and wire-inspector are named. FAIL
+      if those named flags are false.
+  21. Postcard is unpinned. FAIL if postcardPinnedInThisRepository is true.
 
   This file does not import SpecRegistry or a sibling line encoding.
   Lake and flake wiring are not edited here.
@@ -399,10 +406,42 @@ def runCases : List Case :=
       mashSpecCheckIsMeaningCheckerIsFalse
       rfl
       mash_spec_check_is_meaning_checker_is_false,
-    -- Intended FAIL if toonIsWireFormat is false.
-    expectTrue "TOON is the socket wire format" toonIsWireFormat,
-    -- Intended FAIL if wireSchemaChosen is false.
-    expectTrue "the wire schema is chosen as TOON" wireSchemaChosen,
+    -- Intended FAIL if postcardIsSocketWire is false.
+    expectTrue "postcard is the socket wire" postcardIsSocketWire,
+    expectTrue "postcard is the relay probe wire" postcardIsRelayProbeWire,
+    -- Intended FAIL if toonIsSocketWire is true.
+    expectFalse "TOON is not the socket wire" toonIsSocketWire,
+    expectFalse "TOON is not the socket wire format flag" toonIsWireFormat,
+    expectTrue "TOON is named at the LLM and MCP boundary"
+      toonIsNamedAlternativeAtLlmMcp,
+    expectTrue "TOON remains at the model boundary" toonAtModelBoundary,
+    expectTrue "the wire schema is chosen" wireSchemaChosen,
+    expectTrue "postcard socket lock holds" postcardSocketLockHolds,
+    expectFalse "postcard is not Form 1" postcardForm1PinPresent,
+    expectFalse "postcard is not Form 2" postcardForm2PinPresent,
+    expectFalse "postcard is not pinned in this repository"
+      postcardPinnedInThisRepository,
+    expectConsFalse
+      "socket MUST be TOON and socket MUST be postcard cannot both hold"
+      (toonIsSocketWire && postcardIsSocketWire)
+      mashSocketMustToonAndPostcard
+      mashSocketMustToonAndPostcardIsFalse
+      rfl
+      mash_socket_must_toon_and_postcard_is_false,
+    expectConsFalse
+      "claiming TOON as the socket MUST is Cons False"
+      toonIsSocketWire
+      mashToonIsSocketWire
+      mashToonIsSocketWireIsFalse
+      rfl
+      mash_toon_is_socket_wire_is_false,
+    expectConsFalse
+      "claiming a Form 1 or Form 2 postcard pin is Cons False"
+      postcardPinnedInThisRepository
+      mashPostcardPinned
+      mashPostcardPinnedIsFalse
+      rfl
+      mash_postcard_pinned_is_false,
     -- Intended FAIL if the prefix is not 4 bytes.
     expectEqNat "the length prefix is 4 bytes" framePrefixWidthBytes 4,
     expectTrue "the length is unsigned big endian" frameLengthIsBigEndian,
@@ -414,7 +453,7 @@ def runCases : List Case :=
       (oversizeFrameAccepted 65536),
     expectFalse "a length greater than 65536 is not accepted"
       (oversizeFrameAccepted 65537),
-    expectTrue "the payload must be UTF-8" payloadMustBeUtf8,
+    expectFalse "UTF-8 is not a socket payload requirement" payloadMustBeUtf8,
     expectTrue "a bad frame closes that connection" badFrameClosesConnection,
     -- Intended FAIL if a bad frame is treated as an unknown kind.
     expectFalse "a bad frame is not an unknown event kind"
@@ -425,7 +464,93 @@ def runCases : List Case :=
     -- Intended FAIL if a frame with v not equal to 1 is accepted.
     expectFalse "payload version 0 is not accepted" (payloadVersionAccepted 0),
     expectFalse "payload version 2 is not accepted" (payloadVersionAccepted 2),
-    expectTrue "stdio uses the same frame as the socket" stdioUsesSameFrame
+    expectTrue "stdio uses the same frame as the socket" stdioUsesSameFrame,
+    expectEqString "fleet-probe kind is fleet-probe"
+      fleetProbeKind "fleet-probe",
+    expectEqNat "fleet-probe origin bound is 1" fleetProbeOriginBound 1,
+    expectEqNat "act origin bound is 1" originDepthBound 1,
+    expectTrue "fleet-probe origin bound matches act origin"
+      (fleetProbeOriginBound == originDepthBound),
+    expectTrue "first fleet-probe origin is allowed"
+      (fleetProbeOriginAllowed 0),
+    expectFalse "later fleet-probe origin is refused"
+      (fleetProbeOriginAllowed 1),
+    expectTrue "first act origin is allowed" (actOriginAllowed 0),
+    expectFalse "later act origin is refused" (actOriginAllowed 1),
+    expectEqNat "fleet-probe frame prefix is 4 bytes"
+      fleetProbeFramePrefixWidthBytes 4,
+    expectTrue "fleet-probe frame prefix matches the socket"
+      (fleetProbeFramePrefixWidthBytes == framePrefixWidthBytes),
+    expectTrue "fleet-probe length is unsigned big endian"
+      fleetProbeFrameLengthIsUnsignedBigEndian,
+    expectEqNat "fleet-probe payload cap is 65536"
+      fleetProbePayloadCapBytes 65536,
+    expectTrue "fleet-probe payload cap matches the socket"
+      (fleetProbePayloadCapBytes == payloadCapBytes),
+    expectEqNat "fleet-probe envelope owner is specification 0015"
+      fleetProbeEnvelopeOwnerSpecNumber 15,
+    expectTrue "fleet-probe delta carries the payload"
+      fleetProbeDeltaCarriesPayload,
+    expectEqNat "fleet-probe delta field count is 10"
+      fleetProbeDeltaFieldCount 10,
+    expectTrue "fleet-probe completeness holds" fleetProbeCompletenessHolds,
+    expectEqString "fleet-probe field 0 is repository identifier"
+      ((fleetProbeDeltaFieldNames[0]?).getD "") "repository identifier",
+    expectEqString "fleet-probe field 1 is git revision"
+      ((fleetProbeDeltaFieldNames[1]?).getD "") "git revision",
+    expectEqString "fleet-probe field 2 is Rust toolchain version"
+      ((fleetProbeDeltaFieldNames[2]?).getD "") "Rust toolchain version",
+    expectEqString "fleet-probe field 3 is Lean toolchain version"
+      ((fleetProbeDeltaFieldNames[3]?).getD "") "Lean toolchain version",
+    expectEqString "fleet-probe field 4 is cargo audit warning count"
+      ((fleetProbeDeltaFieldNames[4]?).getD "") "cargo audit warning count",
+    expectEqString "fleet-probe field 5 is cargo audit vulnerability count"
+      ((fleetProbeDeltaFieldNames[5]?).getD "")
+      "cargo audit vulnerability count",
+    expectEqString "fleet-probe field 6 is cargo audit yanked count"
+      ((fleetProbeDeltaFieldNames[6]?).getD "") "cargo audit yanked count",
+    expectEqString "fleet-probe field 7 is clippy pass status"
+      ((fleetProbeDeltaFieldNames[7]?).getD "") "clippy pass status",
+    expectEqString "fleet-probe field 8 is check pass status"
+      ((fleetProbeDeltaFieldNames[8]?).getD "") "check pass status",
+    expectEqString "fleet-probe field 9 is UTC timestamp"
+      ((fleetProbeDeltaFieldNames[9]?).getD "") "UTC timestamp",
+    expectTrue "no eleventh fleet-probe delta field"
+      ((fleetProbeDeltaFieldNames[10]?).isNone),
+    expectTrue "fleet-probe seq increases" (fleetProbeSeqFollows 0 1),
+    expectFalse "fleet-probe seq does not stay put" (fleetProbeSeqFollows 1 1),
+    expectConsFalse
+      "claiming an eleventh fleet-probe delta field is Cons False"
+      (fleetProbeDeltaFieldCount == 11)
+      mashFleetProbeHasOtherDeltaField
+      mashFleetProbeHasOtherDeltaFieldIsFalse
+      rfl
+      mash_fleet_probe_has_other_delta_field_is_false,
+    expectTrue "headless L1 daemon is named" headlessL1DaemonNamed,
+    expectTrue "headless L1 owns a Unix socket" headlessL1OwnsUnixSocket,
+    expectFalse "headless L1 does not require a text user interface"
+      headlessL1RequiresTextUi,
+    expectTrue "headless L1 uses framed postcard" headlessL1UsesFramedPostcard,
+    expectFalse "headless L1 opens no network listener"
+      headlessL1OpensNetworkListener,
+    expectTrue "token-streaming is named" tokenStreamingNamed,
+    expectTrue "token-streaming emits as produced"
+      tokenStreamingEmitsAsProduced,
+    expectFalse "token-streaming does not wait for the turn to end"
+      tokenStreamingWaitsForTurnEnd,
+    expectTrue "token-streaming uses the same frame"
+      tokenStreamingUsesSameFrame,
+    expectTrue "wire-inspector is named" wireInspectorNamed,
+    expectTrue "wire-inspector decodes postcard" wireInspectorDecodesPostcard,
+    expectFalse "wire-inspector is not the session bus server"
+      wireInspectorIsSessionBusServer,
+    expectFalse "wire-inspector opens no network listener"
+      wireInspectorOpensNetworkListener,
+    expectTrue "named headless streaming inspector lock holds"
+      namedHeadlessStreamingInspectorHolds,
+    expectFalse "this encoding names no builder host" namesBuilderHost,
+    expectFalse "this encoding names no laptop" namesLaptop,
+    expectTrue "host agnostic flag holds" hostAgnosticFlag
   ]
 
 def main (_args : List String) : IO UInt32 := do

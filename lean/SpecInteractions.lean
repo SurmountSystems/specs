@@ -11,6 +11,9 @@
   The target number is the specification named by the target file.
   Repeated rows with the same source and the same target are one record.
   A row whose status is "do not invent a link" is not a record.
+  Specification 0017 is not an edge.
+  Specification 0018 is likewise not an invented edge.
+  This file does not invent cited pairs for specification 0017 or specification 0018.
 -/
 
 namespace SpecInteractions

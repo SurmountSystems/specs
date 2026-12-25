@@ -27,8 +27,16 @@
      run and that a report which does not claim it stays conforming.
   7. Residual 6.1 item 11: the source of action counts is not pinned.
   8. conformingSchedulaClaimed stays false.
-  9. Live encodedLineCount is 318.
-  10. Live structural cost is 330. Node cost estimates match that cost.
+  9. Live encodedLineCount is 347.
+  10. Live structural cost is 359. Node cost estimates match that cost.
+  11. Ledger and service host names are the designated server host.
+  12. Clause 4.10 item 2: fleet compliance is a view of the stored graph.
+  13. The service does not open a network listener.
+  14. Fleet probe rows ingest as node evidence links with the frozen fields.
+  15. Spec version stays 0.1.0.
+  16. Residual 6.1 item 12 names the designated server host.
+  17. Residual 6.1 item 13: ingest uses stored rows and opens no listener.
+  18. Residual 6.1 item 14: fleet compliance is not a second graph.
 -/
 
 import SchedulaSpec
@@ -79,6 +87,23 @@ theorem residual_61_item10 : residual61Item10Fact :=
 theorem residual_61_item11 : residual61Item11Fact :=
   ⟨rfl, rfl⟩
 
+theorem residual_61_item12 : residual61Item12Fact :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem residual_61_item13 : residual61Item13Fact :=
+  ⟨⟨rfl, rfl, rfl⟩, ⟨rfl, rfl, ⟨rfl, rfl, rfl, rfl, by decide⟩⟩, ⟨rfl, rfl⟩⟩
+
+theorem residual_61_item14 : residual61Item14Fact :=
+  ⟨⟨rfl, rfl⟩, rfl, rfl, rfl⟩
+
+theorem fixture_node_evidence_is_fleet_probe :
+    fixtureNodeEvidenceIsFleetProbe :=
+  rfl
+
+theorem ingest_uses_stored_rows_not_socket_fact :
+    ingestUsesStoredRowsNotSocketFact :=
+  ⟨rfl, rfl⟩
+
 theorem conforming_schedula_remains_unclaimed :
     conformingSchedulaRemainsUnclaimed :=
   rfl
@@ -94,9 +119,63 @@ theorem claimed_without_measures_does_not_conform :
 theorem encoded_line_count_is_live : encodedLineCountIsLive :=
   rfl
 
-theorem structural_cost_is_live : structuralCostIsLive := by
-  unfold structuralCostIsLive
-  decide
+theorem structural_cost_is_live : structuralCostIsLive :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+theorem spec_version_stays_010 : specVersionStays010 :=
+  rfl
+
+theorem designated_server_host_lock : designatedServerHostLock :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem ledger_host_is_designated_server_host :
+    ledgerHostName = "the designated server host" :=
+  rfl
+
+theorem service_host_is_designated_server_host :
+    serviceHostName = "the designated server host" :=
+  rfl
+
+theorem no_network_listener_lock : noNetworkListenerLock :=
+  ⟨rfl, rfl, rfl⟩
+
+theorem fleet_compliance_view_from_same_stored_graph :
+    fleetComplianceViewFromSameStoredGraph :=
+  ⟨rfl, rfl⟩
+
+theorem fleet_compliance_view_lock : fleetComplianceViewLock :=
+  ⟨⟨rfl, rfl⟩, rfl, rfl, rfl⟩
+
+theorem fleet_probe_kind_is_fleet_probe : fleetProbeKind = "fleet-probe" :=
+  rfl
+
+theorem fleet_probe_origin_bound_is_one : fleetProbeOriginBound = 1 :=
+  rfl
+
+theorem fleet_probe_frame_prefix_width_is_4 :
+    fleetProbeFramePrefixWidthBytes = 4 :=
+  rfl
+
+theorem fleet_probe_payload_cap_is_64_kib :
+    fleetProbePayloadCapBytes = 64 * 1024 :=
+  rfl
+
+theorem fleet_probe_delta_fields_complete : fleetProbeDeltaFieldsComplete :=
+  ⟨rfl, rfl, rfl⟩
+
+theorem fleet_probe_seq_increases : fleetProbeSeqIncreases :=
+  ⟨rfl, rfl⟩
+
+theorem fleet_probe_ingested_as_node_evidence_links :
+    fleetProbeIngestedAsNodeEvidenceLinks :=
+  ⟨rfl, rfl, ⟨rfl, rfl, rfl, rfl, by decide⟩⟩
+
+theorem fleet_probe_envelope_lock : fleetProbeEnvelopeLock :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ⟨rfl, rfl, rfl⟩, ⟨rfl, rfl⟩,
+    ⟨rfl, rfl, ⟨rfl, rfl, rfl, rfl, by decide⟩⟩⟩
+
+theorem clause_410_item2_science : clause410Item2Science :=
+  ⟨⟨⟨rfl, rfl⟩, rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl⟩⟩
 
 structure Case where
   name : String
@@ -126,16 +205,16 @@ def runCases : List Case :=
   [
     expectFalse "a conforming Schedula is not claimed"
       conformingSchedulaClaimed,
-    expectEqNat "live encoded line count is 318"
-      schedulaMeasure.encodedLineCount 318,
-    expectTrue "live structural cost is 330"
-      (decide (structuralCost schedulaMeasure = (330 : Rat))),
-    expectTrue "prereq node cost estimate is 330"
-      (decide (prereqNode.costEstimate = (330 : Rat))),
-    expectTrue "left node cost estimate is 330"
-      (decide (leftNode.costEstimate = (330 : Rat))),
-    expectTrue "right node cost estimate is 330"
-      (decide (rightNode.costEstimate = (330 : Rat))),
+    expectEqNat "live encoded line count is 347"
+      schedulaMeasure.encodedLineCount 347,
+    expectTrue "live structural cost is 359"
+      (decide (structuralCost schedulaMeasure = (359 : Rat))),
+    expectTrue "prereq node cost estimate is 359"
+      (decide (prereqNode.costEstimate = (359 : Rat))),
+    expectTrue "left node cost estimate is 359"
+      (decide (leftNode.costEstimate = (359 : Rat))),
+    expectTrue "right node cost estimate is 359"
+      (decide (rightNode.costEstimate = (359 : Rat))),
     expectTrue "Term 8 is symbolic completion share"
       term8IsSymbolicCompletionShare,
     expectTrue "Term 8 uses the same undefined pattern as pass rate"
@@ -216,6 +295,9 @@ def runCases : List Case :=
       clause48Items4Through6Encoded,
     expectTrue "Residual 6.1 item 10 holds" residual61Item10,
     expectTrue "Residual 6.1 item 11 holds" residual61Item11,
+    expectTrue "Residual 6.1 item 12 holds" residual61Item12,
+    expectTrue "Residual 6.1 item 13 holds" residual61Item13,
+    expectTrue "Residual 6.1 item 14 holds" residual61Item14,
     expectFalse "the source of action counts is not pinned"
       actionCountSourcePinned,
     expectTrue "Clause 4.6 item 1 ledger row fields are unchanged"
@@ -230,7 +312,86 @@ def runCases : List Case :=
     expectEqString "corollary experiments text is schedula_tests"
       corollaryExperimentsText "schedula_tests",
     expectEqNat "science cycle has five named parts"
-      withWithoutRequiredParts.length 5
+      withWithoutRequiredParts.length 5,
+    expectEqString "spec version stays 0.1.0" specVersion "0.1.0",
+    expectEqString "ledger host is the designated server host"
+      ledgerHostName "the designated server host",
+    expectEqString "service host is the designated server host"
+      serviceHostName "the designated server host",
+    expectEqString "designated server host phrase is English"
+      designatedServerHostPhrase "the designated server host",
+    expectFalse "there is no network listener" networkListenerPresent,
+    expectFalse "the service may not add a network listener"
+      serviceMayAddNetworkListener,
+    expectFalse "fleet probe ingest does not open a network listener"
+      fleetProbeIngestOpensNetworkListener,
+    expectFalse "fleet compliance is not a second graph"
+      fleetComplianceViewIsSecondGraph,
+    expectFalse "fleet probe ingest does not create a second graph"
+      fleetProbeIngestCreatesSecondGraph,
+    expectEqString "fleet probe kind is fleet-probe"
+      fleetProbeKind "fleet-probe",
+    expectEqNat "fleet probe origin bound is 1" fleetProbeOriginBound 1,
+    expectTrue "first fleet probe origin is allowed"
+      (fleetProbeOriginAllowed 0),
+    expectFalse "later fleet probe origin is refused"
+      (fleetProbeOriginAllowed 1),
+    expectEqNat "fleet probe length prefix is 4 bytes"
+      fleetProbeFramePrefixWidthBytes 4,
+    expectTrue "fleet probe length prefix is unsigned big endian"
+      fleetProbeFrameLengthIsUnsignedBigEndian,
+    expectEqNat "fleet probe payload cap is 64 KiB"
+      fleetProbePayloadCapBytes (64 * 1024),
+    expectEqNat "fleet probe envelope owner is specification 0015"
+      fleetProbeEnvelopeOwnerSpecNumber 15,
+    expectEqNat "fleet probe delta has ten fields"
+      fleetProbeDeltaFieldCount 10,
+    expectTrue "fleet probe seq increases from 0 to 1"
+      (fleetProbeSeqFollows 0 1),
+    expectFalse "fleet probe seq does not increase from 1 to 1"
+      (fleetProbeSeqFollows 1 1),
+    expectEqString "fleet probe ingest is a node evidence link"
+      (fleetProbeAsNodeEvidenceLink fixtureFleetProbeEnvelope) fleetProbeKind,
+    expectTrue "fixture fleet probe origin is allowed"
+      (fleetProbeOriginAllowed fixtureFleetProbeEnvelope.origin),
+    expectTrue "ingest uses stored rows and not a socket"
+      ingestUsesStoredRowsNotSocket,
+    expectTrue "fixture fleet probe payload is within the 64 KiB cap"
+      (Nat.ble fixtureFleetProbeEnvelope.payloadBytes
+        fleetProbePayloadCapBytes),
+    expectEqNat "fixture fleet probe seq starts at 0"
+      fixtureFleetProbeEnvelope.seq 0,
+    expectEqNat "fixture fleet probe origin is 0"
+      fixtureFleetProbeEnvelope.origin 0,
+    expectEqNat "fixture length prefix is 4 bytes"
+      fixtureFleetProbeEnvelope.lengthPrefixBytes 4,
+    expectEqString "delta field 0 is repository identifier"
+      ((fleetProbeDeltaFieldNames[0]?).getD "") "repository identifier",
+    expectEqString "delta field 1 is git revision"
+      ((fleetProbeDeltaFieldNames[1]?).getD "") "git revision",
+    expectEqString "delta field 2 is Rust toolchain version"
+      ((fleetProbeDeltaFieldNames[2]?).getD "") "Rust toolchain version",
+    expectEqString "delta field 3 is Lean toolchain version"
+      ((fleetProbeDeltaFieldNames[3]?).getD "") "Lean toolchain version",
+    expectEqString "delta field 4 is cargo audit warning count"
+      ((fleetProbeDeltaFieldNames[4]?).getD "")
+      "cargo audit warning count",
+    expectEqString "delta field 5 is cargo audit vulnerability count"
+      ((fleetProbeDeltaFieldNames[5]?).getD "")
+      "cargo audit vulnerability count",
+    expectEqString "delta field 6 is cargo audit yanked count"
+      ((fleetProbeDeltaFieldNames[6]?).getD "")
+      "cargo audit yanked count",
+    expectEqString "delta field 7 is clippy pass status"
+      ((fleetProbeDeltaFieldNames[7]?).getD "") "clippy pass status",
+    expectEqString "delta field 8 is check pass status"
+      ((fleetProbeDeltaFieldNames[8]?).getD "") "check pass status",
+    expectEqString "delta field 9 is UTC timestamp"
+      ((fleetProbeDeltaFieldNames[9]?).getD "") "UTC timestamp",
+    expectEqNat "prereq node evidence has one fleet-probe link"
+      prereqNode.evidence.length 1,
+    expectEqString "prereq node evidence is fleet-probe"
+      ((prereqNode.evidence[0]?).getD "") fleetProbeKind
   ]
 
 def main (_args : List String) : IO UInt32 := do

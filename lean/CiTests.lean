@@ -5,7 +5,8 @@
   conforming, unsigned treated as a general skip, this repository claiming
   the unsigned exception, commit on red treated as conforming, layers mashed,
   byte identity claimed true, emit = ELF treated as proved, reality check
-  claimed done).
+  claimed done, this repository requiring cargo, Clause 4.10 or Clause 4.11
+  claimed implemented by a product tree).
   This executable re-checks the decidable facts so a silent Bool
   regression prints FAIL lines, matching spec_check_tests style.
 -/
@@ -59,6 +60,9 @@ def expectConsFalse (name : String) (accepted : Bool) (clash : Prop)
     (isFalse : Prop) (_same : isFalse = (clash -> False))
     (_proof : isFalse) : Case :=
   expectFalse name accepted
+
+def expectHolds (name : String) (p : Prop) (_proof : p) : Case :=
+  { name := name, ok := true }
 
 /-
   Positive lock, not a catalog row.
@@ -292,7 +296,104 @@ def runCases : List Case :=
       mashRealityCheckClaimedDone
       mashRealityCheckClaimedDoneIsFalse
       rfl
-      mash_reality_check_claimed_done_is_false
+      mash_reality_check_claimed_done_is_false,
+    expectTrue "Clause 4.10 applies to cargo product trees"
+      clause410AppliesToCargoProductTrees,
+    expectTrue "Clause 4.10 named gate remains Clause 4.1"
+      clause410ThisRepoNamedGateRemainsClause41,
+    expectTrue "this repository does not require cargo for Clause 4.10"
+      clause410ThisRepoDoesNotRequireCargo,
+    expectEqString "cargo audit deny warnings command"
+      cargoAuditDenyWarningsCommand
+      "cargo audit --deny warnings",
+    expectEqString "cargo audit deny yanked command"
+      cargoAuditDenyYankedCommand
+      "cargo audit --deny yanked",
+    expectEqString "cargo deny command" cargoDenyCommand "cargo deny",
+    expectTrue "cargo audit deny warnings is required"
+      cargoAuditDenyWarningsRequired,
+    expectTrue "cargo audit deny yanked is allowed as the operational form"
+      cargoAuditDenyYankedAllowedAsOperationalForm,
+    expectTrue "cargo deny is required" cargoDenyRequired,
+    expectTrue "yanked crate checks are enabled" yankedCrateChecksEnabled,
+    expectTrue "yanked.enabled = false is forbidden"
+      yankedEnabledFalseForbidden,
+    expectEqString "forbid yanked.enabled = false phrase"
+      forbidYankedEnabledFalsePhrase
+      "forbid yanked.enabled = false",
+    expectTrue "clippy deny warnings is required"
+      clippyDenyWarningsRequired,
+    expectTrue "clippy deny all is required" clippyDenyAllRequired,
+    expectTrue "clippy deny flags are -D warnings and -D clippy::all"
+      (clippyDenyFlags == ["-D warnings", "-D clippy::all"]),
+    expectFalse "clippy deny flags do not include pedantic"
+      (clippyDenyFlags.contains "-D clippy::pedantic"),
+    expectFalse "clippy deny flags do not include nursery"
+      (clippyDenyFlags.contains "-D clippy::nursery"),
+    expectTrue "unused crate dependencies are pruned"
+      unusedCrateDependenciesPruned,
+    expectTrue "duplicate crate dependencies are pruned"
+      duplicateCrateDependenciesPruned,
+    expectHolds "Clause 4.10 locked conjunction holds" clause410 clause_410,
+    expectHolds "Clause 4.10 markdown items hold" clause410Items
+      clause_410_items,
+    expectTrue "Clause 4.11 applies to cargo or rustc product trees"
+      clause411AppliesToCargoOrRustcProductTrees,
+    expectTrue "Clause 4.11 named gate remains Clause 4.1"
+      clause411ThisRepoNamedGateRemainsClause41,
+    expectTrue "this repository does not require cargo or rustc for Clause 4.11"
+      clause411ThisRepoDoesNotRequireCargoOrRustc,
+    expectTrue "Rust pin is aligned with the remote builder"
+      rustToolchainPinAlignedWithRemoteBuilder,
+    expectTrue "Lean pin is aligned with the remote builder"
+      leanToolchainPinAlignedWithRemoteBuilder,
+    expectTrue "Mathlib pin is aligned with the remote builder"
+      mathlibPinAlignedWithRemoteBuilder,
+    expectTrue "object files must not embed host paths"
+      objectFilesMustNotEmbedHostPaths,
+    expectTrue "trim-paths is required" trimPathsRequired,
+    expectEqString "trim-paths value is object" trimPathsValue "object",
+    expectEqString "optimize attribute"
+      optimizeAttribute "#[optimize(...)]",
+    expectTrue "optimize attribute is benchmark verified"
+      optimizeAttributeBenchmarkVerified,
+    expectTrue "remote TDD requires observed red then green"
+      remoteTddRequiresObservedRedThenGreen,
+    expectFalse "a local pass does not satisfy remote TDD when remote is required"
+      localPassSatisfiesRemoteTddWhenRemoteRequired,
+    expectHolds "Clause 4.11 locked conjunction holds" clause411 clause_411,
+    expectHolds "Clause 4.11 markdown items hold" clause411Items
+      clause_411_items,
+    expectTrue "Clause 4.10 and Clause 4.11 are specified in this version"
+      clause410And411SpecifiedInThisVersion,
+    expectFalse "Clause 4.10 is not claimed implemented by a product tree"
+      clause410ProductTreeClaimedImplemented,
+    expectFalse "Clause 4.11 is not claimed implemented by a product tree"
+      clause411ProductTreeClaimedImplemented,
+    expectFalse "Clause 4.10 encodings are not claimed complete"
+      clause410EncodingsClaimedComplete,
+    expectFalse "Clause 4.11 encodings are not claimed complete"
+      clause411EncodingsClaimedComplete,
+    expectFalse "a conforming CI product is still not claimed"
+      conformingCiProductClaimed,
+    expectConsFalse "this repository requiring cargo is not accepted"
+      (!clause410ThisRepoDoesNotRequireCargo)
+      mashThisRepoRequiresCargo
+      mashThisRepoRequiresCargoIsFalse
+      rfl
+      mash_this_repo_requires_cargo_is_false,
+    expectConsFalse "Clause 4.10 claimed implemented is not accepted"
+      clause410ProductTreeClaimedImplemented
+      mashClause410ClaimedImplemented
+      mashClause410ClaimedImplementedIsFalse
+      rfl
+      mash_clause_410_claimed_implemented_is_false,
+    expectConsFalse "Clause 4.11 claimed implemented is not accepted"
+      clause411ProductTreeClaimedImplemented
+      mashClause411ClaimedImplemented
+      mashClause411ClaimedImplementedIsFalse
+      rfl
+      mash_clause_411_claimed_implemented_is_false
   ]
 
 def main (_args : List String) : IO UInt32 := do

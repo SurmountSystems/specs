@@ -161,9 +161,9 @@ def runCases : List Case :=
         "def encodedLines : Array MdLine := #[{ number := 1, text := \"a\" }]\n").isEmpty,
     expectTrue "spec_check leftover unstack list is Cate"
       leftoverUnstackPhrasesAreCate,
-    expectEqNat "seventeen meaning spec encoding comment paths"
+    expectEqNat "eighteen meaning spec encoding comment paths"
       meaningSpecEncodingRelPaths.size
-      17,
+      18,
     expectTrue "UnlicenseSpec is a meaning spec encoding path"
       (meaningSpecEncodingRelPaths.toList.contains "lean/UnlicenseSpec.lean"),
     expectTrue "FormalVibeficationSpec is a meaning spec encoding path"
@@ -199,6 +199,8 @@ def runCases : List Case :=
         "lean/HierarchicalSubagentsSpec.lean"),
     expectTrue "SchedulaSpec is a meaning spec encoding path"
       (meaningSpecEncodingRelPaths.toList.contains "lean/SchedulaSpec.lean"),
+    expectTrue "SurmountAppSpec is a meaning spec encoding path"
+      (meaningSpecEncodingRelPaths.toList.contains "lean/SurmountAppSpec.lean"),
     expectNonEmpty "leftover unstack in encodedLines prose fails"
       (findingsForLeftoverUnstackEncoded "0001_DOGE.md"
         (encodeFile "Do not write non markdown tooling.\n")),

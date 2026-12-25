@@ -194,9 +194,25 @@ theorem ring_budget_is_message_times_events :
 
 theorem subscriber_cap_is_8 : maxSubscribersPerSession = 8 := rfl
 
-theorem toon_is_the_wire_format : toonIsWireFormat = true := rfl
+theorem postcard_is_the_socket_wire : postcardIsSocketWire = true := rfl
 
-theorem wire_schema_is_toon : wireSchemaChosen = true := rfl
+theorem postcard_is_the_relay_probe_wire : postcardIsRelayProbeWire = true := rfl
+
+theorem toon_is_not_the_socket_wire : toonIsSocketWire = false := rfl
+
+theorem toon_is_not_the_socket_wire_format : toonIsWireFormat = false := rfl
+
+theorem toon_is_named_at_llm_mcp : toonIsNamedAlternativeAtLlmMcp = true := rfl
+
+theorem toon_at_model_boundary : toonAtModelBoundary = true := rfl
+
+theorem wire_schema_is_chosen : wireSchemaChosen = true := rfl
+
+theorem postcard_not_form1 : postcardForm1PinPresent = false := rfl
+
+theorem postcard_not_form2 : postcardForm2PinPresent = false := rfl
+
+theorem postcard_unpinned : postcardPinnedInThisRepository = false := rfl
 
 theorem frame_prefix_width_is_4 : framePrefixWidthBytes = 4 := rfl
 
@@ -212,7 +228,7 @@ theorem reject_oversize_before_payload :
     rejectOversizeBeforePayload = true :=
   rfl
 
-theorem payload_must_be_utf8 : payloadMustBeUtf8 = true := rfl
+theorem payload_need_not_be_utf8 : payloadMustBeUtf8 = false := rfl
 
 theorem bad_frame_closes_connection :
     badFrameClosesConnection = true :=
@@ -518,5 +534,152 @@ theorem only_l1_owns_a_session_socket :
     onlyL1OwnsSessionSocket = true ∧ l2OwnsSessionSocket = false ∧
       l3OwnsSessionSocket = false := by
   decide
+
+theorem mash_socket_must_toon_and_postcard_is_false :
+    mashSocketMustToonAndPostcardIsFalse := by
+  intro h
+  cases h with
+  | intro hToon _hPostcard =>
+    exact Bool.noConfusion hToon
+
+theorem mash_toon_is_socket_wire_is_false :
+    mashToonIsSocketWireIsFalse := by
+  intro h
+  exact Bool.noConfusion h
+
+theorem mash_postcard_pinned_is_false :
+    mashPostcardPinnedIsFalse := by
+  intro h
+  unfold mashPostcardPinned at h
+  have hfalse : postcardPinnedInThisRepository = false := rfl
+  rw [hfalse] at h
+  exact Bool.noConfusion h
+
+theorem mash_fleet_probe_has_other_delta_field_is_false :
+    mashFleetProbeHasOtherDeltaFieldIsFalse := by
+  unfold mashFleetProbeHasOtherDeltaFieldIsFalse
+  intro h
+  unfold mashFleetProbeHasOtherDeltaField at h
+  have hten : fleetProbeDeltaFieldCount = 10 := rfl
+  rw [hten] at h
+  have htrue : (10 == 11) = true := by
+    rw [h]
+    rfl
+  exact Bool.noConfusion htrue
+
+theorem postcard_socket_lock_holds : postcardSocketLockHolds = true := by
+  native_decide
+
+theorem fleet_probe_kind_is_fleet_probe : fleetProbeKind = "fleet-probe" := rfl
+
+theorem fleet_probe_origin_bound_is_one : fleetProbeOriginBound = 1 := rfl
+
+theorem fleet_probe_origin_bound_matches_act_origin :
+    fleetProbeOriginBound = originDepthBound :=
+  rfl
+
+theorem fleet_probe_first_origin_allowed : fleetProbeOriginAllowed 0 = true := rfl
+
+theorem fleet_probe_later_origin_refused : fleetProbeOriginAllowed 1 = false := rfl
+
+theorem fleet_probe_frame_prefix_width_is_4 :
+    fleetProbeFramePrefixWidthBytes = 4 :=
+  rfl
+
+theorem fleet_probe_frame_matches_socket_prefix :
+    fleetProbeFramePrefixWidthBytes = framePrefixWidthBytes :=
+  rfl
+
+theorem fleet_probe_frame_length_is_unsigned_big_endian :
+    fleetProbeFrameLengthIsUnsignedBigEndian = true :=
+  rfl
+
+theorem fleet_probe_payload_cap_is_64_kib :
+    fleetProbePayloadCapBytes = 64 * 1024 :=
+  rfl
+
+theorem fleet_probe_payload_cap_matches_socket :
+    fleetProbePayloadCapBytes = payloadCapBytes :=
+  rfl
+
+theorem fleet_probe_envelope_owner_is_0015 :
+    fleetProbeEnvelopeOwnerSpecNumber = 15 :=
+  rfl
+
+theorem fleet_probe_delta_carries_payload :
+    fleetProbeDeltaCarriesPayload = true :=
+  rfl
+
+theorem fleet_probe_delta_fields_complete : fleetProbeDeltaFieldsComplete :=
+  ⟨rfl, rfl, rfl⟩
+
+theorem fleet_probe_seq_increases : fleetProbeSeqIncreases :=
+  ⟨rfl, rfl⟩
+
+theorem fleet_probe_envelope_lock : fleetProbeEnvelopeLock :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+    ⟨rfl, rfl, rfl⟩, ⟨rfl, rfl⟩, rfl, rfl, rfl⟩
+
+theorem fleet_probe_completeness_holds :
+    fleetProbeCompletenessHolds = true := by
+  native_decide
+
+theorem fixture_fleet_probe_meets_frozen_payload :
+    fleetProbeEnvelopeMeetsFrozenPayload fixtureFleetProbeEnvelope :=
+  ⟨rfl, rfl, rfl, rfl, by decide⟩
+
+theorem headless_l1_daemon_named : headlessL1DaemonNamed = true := rfl
+
+theorem headless_l1_owns_unix_socket : headlessL1OwnsUnixSocket = true := rfl
+
+theorem headless_l1_does_not_require_text_ui :
+    headlessL1RequiresTextUi = false :=
+  rfl
+
+theorem headless_l1_uses_framed_postcard :
+    headlessL1UsesFramedPostcard = true :=
+  rfl
+
+theorem headless_l1_opens_no_network_listener :
+    headlessL1OpensNetworkListener = false :=
+  rfl
+
+theorem token_streaming_named : tokenStreamingNamed = true := rfl
+
+theorem token_streaming_emits_as_produced :
+    tokenStreamingEmitsAsProduced = true :=
+  rfl
+
+theorem token_streaming_does_not_wait_for_turn_end :
+    tokenStreamingWaitsForTurnEnd = false :=
+  rfl
+
+theorem token_streaming_uses_same_frame :
+    tokenStreamingUsesSameFrame = true :=
+  rfl
+
+theorem wire_inspector_named : wireInspectorNamed = true := rfl
+
+theorem wire_inspector_decodes_postcard :
+    wireInspectorDecodesPostcard = true :=
+  rfl
+
+theorem wire_inspector_is_not_the_session_bus_server :
+    wireInspectorIsSessionBusServer = false :=
+  rfl
+
+theorem wire_inspector_opens_no_network_listener :
+    wireInspectorOpensNetworkListener = false :=
+  rfl
+
+theorem named_headless_streaming_inspector_holds :
+    namedHeadlessStreamingInspectorHolds = true := by
+  native_decide
+
+theorem host_agnostic : hostAgnostic := ⟨rfl, rfl⟩
+
+theorem names_no_builder_host : namesBuilderHost = false := rfl
+
+theorem names_no_laptop : namesLaptop = false := rfl
 
 end SessionBusProofs

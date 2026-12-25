@@ -276,6 +276,7 @@ inductive ViewKind where
   | mermaid
   | ranked
   | calibration
+  | fleetCompliance
   deriving DecidableEq, Repr, BEq
 
 /-- Tokens and money for one model configuration. Wall time and operator minutes are separate. -/
@@ -304,11 +305,24 @@ def structuralCost (m : LeanMeasure) : Rat :=
 def schedulaMeasure : LeanMeasure where
   clauseCount := 11
   conformanceCount := 11
-  encodedLineCount := 318
+  encodedLineCount := 347
   proofObligationCount := 1
 
-/-- The ledger host named in Clause 4.6. -/
-def ledgerHostName : String := "surmount-1"
+/--
+  The ledger host named in Clause 4.6. The value is the designated
+  server host. It is not a builder nickname and not a DNS name.
+-/
+def designatedServerHostPhrase : String := "the designated server host"
+
+def ledgerHostName : String := designatedServerHostPhrase
+
+def serviceHostName : String := designatedServerHostPhrase
+
+def ledgerHostIsDesignatedServerHost : Prop :=
+  ledgerHostName = designatedServerHostPhrase
+
+def serviceHostIsDesignatedServerHost : Prop :=
+  serviceHostName = designatedServerHostPhrase
 
 /--
   State of a Schedula model. hasPositiveEigenvector is a hypothesis slot.
@@ -551,7 +565,11 @@ def estimatorRule (s : SchedulaState) : Prop :=
     s.estimator.newEstimate = linearPool s.estimator.estimate s.estimator.actual ∧
     errorRatio s
 
-/-- The five views, computed from the graph. Not a list conformance ignores. -/
+/--
+  The named views computed from the stored graph. Clause 4.10 item 2
+  adds a fleet compliance view of that same stored graph. That view
+  is not a second graph.
+-/
 def derivedViews (g : WorkGraph) : List ViewKind :=
   let _nodeCount := g.nodes.length
   [ ViewKind.kanban
@@ -559,7 +577,23 @@ def derivedViews (g : WorkGraph) : List ViewKind :=
   , ViewKind.mermaid
   , ViewKind.ranked
   , ViewKind.calibration
+  , ViewKind.fleetCompliance
   ]
+
+/-- A derived view reads the stored work graph or invents a second graph. -/
+inductive ViewSource where
+  | storedGraph
+  | secondGraph
+  deriving DecidableEq, Repr, BEq
+
+/-- Clause 4.10 item 2. Fleet compliance is a view of the stored graph. -/
+def fleetComplianceViewSource : ViewSource := ViewSource.storedGraph
+
+def fleetComplianceViewIsSecondGraph : Bool := false
+
+def fleetComplianceViewFromSameStoredGraph : Prop :=
+  fleetComplianceViewSource = ViewSource.storedGraph ∧
+    fleetComplianceViewIsSecondGraph = false
 
 def estimatesLabeled (s : SchedulaState) : Prop :=
   s.estimatesLabeledFlag = true
@@ -601,22 +635,6 @@ def competesLowToHigh (g : WorkGraph) : Prop :=
 
 /-- No second magic. Specification 0011 remains the owner of the .sstt format. -/
 def secondSsttMagic : Option String := none
-
-/--
-  Clause 4.1. It is a directed acyclic graph because it is a graph with no
-  directed cycle. It is not a tree because it has shared prerequisites, and
-  a tree has no shared prerequisite.
-  The cycle ban is specification 0011 Clause 4.4. This encoding stores no
-  second magic and no second edge layout.
--/
-def graphClause (s : SchedulaState) : Prop :=
-  workGraphHasNoDirectedCycle s.graph ∧
-    hasSharedPrerequisite s.graph ∧
-    (∀ e ∈ s.graph.edges, edgeKindAllowed e.kind) ∧
-    noEnableReversesDepend s.graph ∧
-    competesLowToHigh s.graph ∧
-    (∀ n ∈ s.graph.nodes, 0 ≤ n.costEstimate ∧ 0 ≤ n.valueEstimate ∧ n.owner ≠ "") ∧
-    secondSsttMagic = none
 
 /--
   Clause 4.2. The ranking is the principal eigenvector of the damped
@@ -672,21 +690,6 @@ def estimateClause (s : SchedulaState) : Prop :=
         e.config ≠ ""
 
 /--
-  Clause 4.6. The ledger is on surmount-1. On a count disagreement the row
-  is flagged and the used count is the larger number.
--/
-def ledgerClause (s : SchedulaState) : Prop :=
-  s.ledgerHost = ledgerHostName ∧
-    s.ledger ≠ [] ∧
-    ∀ r ∈ s.ledger,
-      recordHonest r ∧
-        0 ≤ r.tokensIn ∧
-        0 ≤ r.tokensOut ∧
-        0 ≤ r.tokensCached ∧
-        0 ≤ r.money ∧
-        0 ≤ r.wallTime
-
-/--
   Clause 4.7. After a node finishes, the recorded error is the rational
   ratio and the linear pool update is fixed and versioned.
 -/
@@ -723,15 +726,204 @@ def sessionBusProgramClaimed : Bool := false
 /-- Relation to 0016: a conforming hierarchical subagent program is not claimed. -/
 def hierarchicalSubagentProgramClaimed : Bool := false
 
+/-- Clause 4.10. The service does not open a network listener. -/
+def networkListenerPresent : Bool := false
+
+def serviceMayAddNetworkListener : Bool := false
+
+/--
+  Frozen 0015 fleet-probe delta. Specification 0015 owns the envelope.
+  Ten fields. Do not add. Do not drop.
+-/
+structure FleetProbeDelta where
+  repositoryIdentifier : String
+  gitRevision : String
+  rustToolchainVersion : String
+  leanToolchainVersion : String
+  cargoAuditWarningCount : Nat
+  cargoAuditVulnerabilityCount : Nat
+  cargoAuditYankedCount : Nat
+  clippyPassStatus : Bool
+  checkPassStatus : Bool
+  utcTimestamp : String
+  deriving DecidableEq, Repr
+
+/-- Envelope fields owned by specification 0015. Schedula stores the delta. -/
+structure FleetProbeEnvelope where
+  kind : String
+  seq : Nat
+  origin : Nat
+  delta : FleetProbeDelta
+  lengthPrefixBytes : Nat
+  payloadBytes : Nat
+  deriving DecidableEq, Repr
+
+def fleetProbeKind : String := "fleet-probe"
+
+def fleetProbeOriginBound : Nat := 1
+
+def fleetProbeOriginAllowed : Nat → Bool
+  | 0 => true
+  | _ + 1 => false
+
+def fleetProbeSeqFollows (earlier later : Nat) : Bool :=
+  Nat.blt earlier later
+
+def fleetProbeFramePrefixWidthBytes : Nat := 4
+
+def fleetProbeFrameLengthIsUnsignedBigEndian : Bool := true
+
+def fleetProbePayloadCapBytes : Nat := 64 * 1024
+
+def fleetProbeEnvelopeOwnerSpecNumber : Nat := 15
+
+def fleetProbeDeltaFieldNames : List String :=
+  ["repository identifier",
+    "git revision",
+    "Rust toolchain version",
+    "Lean toolchain version",
+    "cargo audit warning count",
+    "cargo audit vulnerability count",
+    "cargo audit yanked count",
+    "clippy pass status",
+    "check pass status",
+    "UTC timestamp"]
+
+def fleetProbeDeltaFieldCount : Nat := fleetProbeDeltaFieldNames.length
+
+def fleetProbeAsNodeEvidenceLink (row : FleetProbeEnvelope) : String :=
+  row.kind
+
+def fixtureFleetProbeDelta : FleetProbeDelta where
+  repositoryIdentifier := "unspecified"
+  gitRevision := "unspecified"
+  rustToolchainVersion := "unspecified"
+  leanToolchainVersion := "unspecified"
+  cargoAuditWarningCount := 0
+  cargoAuditVulnerabilityCount := 0
+  cargoAuditYankedCount := 0
+  clippyPassStatus := false
+  checkPassStatus := false
+  utcTimestamp := "1970-01-01T00:00:00Z"
+
+def fixtureFleetProbeEnvelope : FleetProbeEnvelope where
+  kind := fleetProbeKind
+  seq := 0
+  origin := 0
+  delta := fixtureFleetProbeDelta
+  lengthPrefixBytes := fleetProbeFramePrefixWidthBytes
+  payloadBytes := 0
+
+def fixtureNodeEvidenceLinks : List String :=
+  [fleetProbeAsNodeEvidenceLink fixtureFleetProbeEnvelope]
+
+def fleetProbeEnvelopeMeetsFrozenPayload (row : FleetProbeEnvelope) : Prop :=
+  row.kind = fleetProbeKind ∧
+    fleetProbeOriginAllowed row.origin = true ∧
+    row.lengthPrefixBytes = fleetProbeFramePrefixWidthBytes ∧
+    fleetProbeFrameLengthIsUnsignedBigEndian = true ∧
+    row.payloadBytes ≤ fleetProbePayloadCapBytes
+
+def fleetProbeIngestedAsNodeEvidenceLinks : Prop :=
+  fixtureNodeEvidenceLinks = [fleetProbeKind] ∧
+    fleetProbeAsNodeEvidenceLink fixtureFleetProbeEnvelope = fleetProbeKind ∧
+    fleetProbeEnvelopeMeetsFrozenPayload fixtureFleetProbeEnvelope
+
+def fleetProbeIngestCreatesSecondGraph : Bool := false
+
+def fleetProbeIngestOpensNetworkListener : Bool := false
+
+/--
+  Clause 4.1 items 15 through 18. Ingest attaches stored fleet-probe
+  rows as node evidence links. It does not open a socket.
+-/
+def graphIngestsFleetProbeAsEvidence (g : WorkGraph) : Prop :=
+  ∃ n ∈ g.nodes, n.evidence = fixtureNodeEvidenceLinks
+
+def ingestUsesStoredRowsNotSocket : Bool :=
+  !fleetProbeIngestOpensNetworkListener && !networkListenerPresent
+
+def ingestUsesStoredRowsNotSocketFact : Prop :=
+  fleetProbeIngestOpensNetworkListener = false ∧
+    networkListenerPresent = false
+
+def fleetProbeSeqIncreases : Prop :=
+  fleetProbeSeqFollows 0 1 = true ∧
+    fleetProbeSeqFollows 1 1 = false
+
+def fleetProbeDeltaFieldsComplete : Prop :=
+  fleetProbeDeltaFieldCount = 10 ∧
+    fleetProbeDeltaFieldNames.length = 10 ∧
+    fleetProbeDeltaFieldNames =
+      ["repository identifier",
+        "git revision",
+        "Rust toolchain version",
+        "Lean toolchain version",
+        "cargo audit warning count",
+        "cargo audit vulnerability count",
+        "cargo audit yanked count",
+        "clippy pass status",
+        "check pass status",
+        "UTC timestamp"]
+
+/--
+  Clause 4.1. The work graph is a directed graph with no directed cycle.
+  It is not a tree because it has shared prerequisites, and a tree has
+  no shared prerequisite. The cycle ban is specification 0011 Clause 4.4.
+  This encoding stores no second magic and no second edge layout.
+  Ingest of stored specification 0015 fleet-probe rows is node evidence
+  links. Ingest does not open a socket.
+-/
+def graphClause (s : SchedulaState) : Prop :=
+  workGraphHasNoDirectedCycle s.graph ∧
+    hasSharedPrerequisite s.graph ∧
+    (∀ e ∈ s.graph.edges, edgeKindAllowed e.kind) ∧
+    noEnableReversesDepend s.graph ∧
+    competesLowToHigh s.graph ∧
+    (∀ n ∈ s.graph.nodes, 0 ≤ n.costEstimate ∧ 0 ≤ n.valueEstimate ∧ n.owner ≠ "") ∧
+    secondSsttMagic = none ∧
+    graphIngestsFleetProbeAsEvidence s.graph ∧
+    fleetProbeIngestedAsNodeEvidenceLinks ∧
+    fleetProbeIngestOpensNetworkListener = false
+
+/--
+  Clause 4.6. The ledger lives on the designated server host. On a
+  count disagreement the row is flagged and the used count is the
+  larger number. Item 5 ingests stored fleet-probe rows as node
+  evidence links and does not open a network listener.
+-/
+def ledgerClause (s : SchedulaState) : Prop :=
+  s.ledgerHost = ledgerHostName ∧
+    ledgerHostIsDesignatedServerHost ∧
+    serviceHostIsDesignatedServerHost ∧
+    s.ledger ≠ [] ∧
+    (∀ r ∈ s.ledger,
+      recordHonest r ∧
+        0 ≤ r.tokensIn ∧
+        0 ≤ r.tokensOut ∧
+        0 ≤ r.tokensCached ∧
+        0 ≤ r.money ∧
+        0 ≤ r.wallTime) ∧
+    graphIngestsFleetProbeAsEvidence s.graph ∧
+    fleetProbeIngestedAsNodeEvidenceLinks ∧
+    fleetProbeIngestOpensNetworkListener = false
+
 /--
   Clause 4.10. Kanban, Gantt, Mermaid, ranked list, and calibration are
-  derived from the one stored graph. No network listener is stated by not
-  claiming a session bus program.
+  derived from the one stored graph. Item 2 is a fleet compliance view
+  of that same graph. No network listener is present. Ingest uses stored
+  fleet-probe rows. A conforming session bus program is not claimed.
 -/
 def viewsClause (s : SchedulaState) : Prop :=
   (∀ k : ViewKind, k ∈ derivedViews s.graph) ∧
     s.views = derivedViews s.graph ∧
     s.viewsEditedSeparately = false ∧
+    fleetComplianceViewFromSameStoredGraph ∧
+    networkListenerPresent = false ∧
+    serviceMayAddNetworkListener = false ∧
+    fleetProbeIngestCreatesSecondGraph = false ∧
+    fleetProbeIngestOpensNetworkListener = false ∧
+    fleetProbeIngestedAsNodeEvidenceLinks ∧
     sessionBusProgramClaimed = false ∧
     hierarchicalSubagentProgramClaimed = false
 
@@ -846,15 +1038,15 @@ def sixthContrib : Dimension → Rat := fun _ => (1 : Rat) / 42
 
 def prereqNode : PlanNode where
   id := ⟨0⟩
-  costEstimate := 330
+  costEstimate := 359
   valueEstimate := 1
   status := Status.done
   owner := "a"
-  evidence := ["0017_Schedula.md"]
+  evidence := fixtureNodeEvidenceLinks
 
 def leftNode : PlanNode where
   id := ⟨1⟩
-  costEstimate := 330
+  costEstimate := 359
   valueEstimate := 1
   status := Status.opened
   owner := "b"
@@ -862,7 +1054,7 @@ def leftNode : PlanNode where
 
 def rightNode : PlanNode where
   id := ⟨2⟩
-  costEstimate := 330
+  costEstimate := 359
   valueEstimate := 1
   status := Status.opened
   owner := "c"
@@ -1231,13 +1423,81 @@ def conformingSchedulaRemainsUnclaimed : Prop :=
 
 /-- Live encoded line count of specification 0017. Not a historical count. -/
 def encodedLineCountIsLive : Prop :=
-  schedulaMeasure.encodedLineCount = 318
+  schedulaMeasure.encodedLineCount = 347
 
-/-- Live structural cost is 11 + 318 + 1. Not the old 321. -/
+/-- Live structural cost is 11 + 347 + 1. Not the old 330. -/
 def structuralCostIsLive : Prop :=
-  structuralCost schedulaMeasure = (330 : Rat) ∧
-    prereqNode.costEstimate = (330 : Rat) ∧
-    leftNode.costEstimate = (330 : Rat) ∧
-    rightNode.costEstimate = (330 : Rat)
+  schedulaMeasure.clauseCount + schedulaMeasure.encodedLineCount +
+      schedulaMeasure.proofObligationCount = 359 ∧
+    prereqNode.costEstimate = (359 : Rat) ∧
+    leftNode.costEstimate = (359 : Rat) ∧
+    rightNode.costEstimate = (359 : Rat)
+
+/-- Spec version stays 0.1.0. This encoding does not claim a new SemVer. -/
+def specVersionStays010 : Prop :=
+  specVersion = "0.1.0"
+
+def designatedServerHostLock : Prop :=
+  ledgerHostIsDesignatedServerHost ∧
+    serviceHostIsDesignatedServerHost ∧
+    designatedServerHostPhrase = "the designated server host" ∧
+    ledgerHostName = "the designated server host" ∧
+    serviceHostName = "the designated server host"
+
+def noNetworkListenerLock : Prop :=
+  networkListenerPresent = false ∧
+    serviceMayAddNetworkListener = false ∧
+    fleetProbeIngestOpensNetworkListener = false
+
+def fleetComplianceViewLock : Prop :=
+  fleetComplianceViewFromSameStoredGraph ∧
+    fleetComplianceViewSource = ViewSource.storedGraph ∧
+    fleetComplianceViewIsSecondGraph = false ∧
+    fleetProbeIngestCreatesSecondGraph = false
+
+def fleetProbeEnvelopeLock : Prop :=
+  fleetProbeKind = "fleet-probe" ∧
+    fleetProbeOriginBound = 1 ∧
+    fleetProbeOriginAllowed 0 = true ∧
+    fleetProbeOriginAllowed 1 = false ∧
+    fleetProbeFramePrefixWidthBytes = 4 ∧
+    fleetProbeFrameLengthIsUnsignedBigEndian = true ∧
+    fleetProbePayloadCapBytes = 64 * 1024 ∧
+    fleetProbeEnvelopeOwnerSpecNumber = 15 ∧
+    fleetProbeDeltaFieldsComplete ∧
+    fleetProbeSeqIncreases ∧
+    fleetProbeIngestedAsNodeEvidenceLinks
+
+def clause410Item2Science : Prop :=
+  fleetComplianceViewLock ∧ noNetworkListenerLock
+
+/-- Residual 6.1 item 12. Ledger and service name the designated server host. -/
+def residual61Item12 : Bool :=
+  (ledgerHostName == designatedServerHostPhrase) &&
+    (serviceHostName == designatedServerHostPhrase)
+
+def residual61Item12Fact : Prop :=
+  designatedServerHostLock
+
+/-- Residual 6.1 item 13. No network listener. Ingest uses stored rows. -/
+def residual61Item13 : Bool :=
+  ingestUsesStoredRowsNotSocket &&
+    !serviceMayAddNetworkListener
+
+def residual61Item13Fact : Prop :=
+  noNetworkListenerLock ∧
+    fleetProbeIngestedAsNodeEvidenceLinks ∧
+    ingestUsesStoredRowsNotSocketFact
+
+/-- Residual 6.1 item 14. Fleet compliance is a view of the stored graph. -/
+def residual61Item14 : Bool :=
+  !fleetComplianceViewIsSecondGraph &&
+    !fleetProbeIngestCreatesSecondGraph
+
+def residual61Item14Fact : Prop :=
+  fleetComplianceViewLock
+
+def fixtureNodeEvidenceIsFleetProbe : Prop :=
+  prereqNode.evidence = [fleetProbeKind]
 
 end SchedulaSpec

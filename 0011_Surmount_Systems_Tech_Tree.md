@@ -2,11 +2,11 @@
 
 > v0.1.0 - 20260831
 >
-> Graph of relationships among numbered specifications, sibling Lean encodings, materials under `ref/`, `SOURCE.md`, skills, and other files this repository cites, with no directed cycle, for lookup in the style of a later personal archive
+> Graph of relationships among numbered specifications, sibling Lean encodings, materials under `ref/`, `SOURCE.md`, skills, other files this repository cites, `repo` nodes, `toolchain` nodes, and `upgradeWave` nodes, with no directed cycle, for lookup in the style of a later personal archive
 
 ## 1. Scope
 
-This document specifies the Surmount Systems Tech Tree: a graph of relationships among numbered specifications, sibling Lean line encodings, materials under `ref/`, `SOURCE.md` pin notes, project skills, and other files this repository cites, with no directed cycle, so a later `memex` product can look those relationships up.
+This document specifies the Surmount Systems Tech Tree: a graph of relationships among numbered specifications, sibling Lean line encodings, materials under `ref/`, `SOURCE.md` pin notes, project skills, other files this repository cites, `repo` nodes, `toolchain` nodes, and `upgradeWave` nodes, with no directed cycle, so a later `memex` product can look those relationships up.
 
 This specification is number 0011. The file name is `0011_Surmount_Systems_Tech_Tree.md`.
 
@@ -16,7 +16,7 @@ This document specifies a binary file format whose extension is `.sstt`. This La
 
 ### 1.1 Status of this document
 
-1. This document is normative for the Tech Tree as a graph of those relationships with no directed cycle, for the `.sstt` binary format (magic bytes, Bitcoin canonical count prefixes, nodes, directed edges), for treating the encoded graph as a graph with no directed cycle, for citing Bitcoin canonical count encoding as prior Lean proof outside this repository, for requiring markdown path links in this repository to resolve to a path that exists as specified in [0000_spec.md](0000_spec.md), and for residual honesty that a Surmount product writer is not shipped, that this Lake package includes a `.sstt` writer, that number 0012 is Majestic `Memex` ([0012_Majestic_Memex.md](0012_Majestic_Memex.md)) and is specified while the command at `~/majestic` is still a proof of concept, and that beastdb, SSSSS, Slake, and Continuous Integration are ongoing and not ready for use.
+1. This document is normative for the Tech Tree as a graph of those relationships with no directed cycle, for the `.sstt` binary format (magic bytes, Bitcoin canonical count prefixes, nodes, directed edges, node kinds with CompactSize codes 1 through 9, edge kinds with CompactSize codes 1 through 7, and a CompactSize metadata length plus ASCII UTF-8 bytes after path bytes), for treating the encoded graph as a graph with no directed cycle, for citing Bitcoin canonical count encoding as prior Lean proof outside this repository, for requiring markdown path links in this repository to resolve to a path that exists as specified in [0000_spec.md](0000_spec.md), and for residual honesty that a Surmount product writer is not shipped, that this Lake package includes a `.sstt` writer, that number 0012 is Majestic `Memex` ([0012_Majestic_Memex.md](0012_Majestic_Memex.md)) and is specified while the command at `~/majestic` is still a proof of concept, and that beastdb, SSSSS, Slake, and Continuous Integration are ongoing and not ready for use.
 2. Versioning of this document SHALL follow [0000_spec.md](0000_spec.md) (the Surmount spec spec) and Semantic Versioning 2.0.0 (SemVer). Local path for SemVer: `ref/semver`.
 3. This specification is number 0011. The file name is `0011_Surmount_Systems_Tech_Tree.md`.
 4. Concise American Technical English (CATE) is specified in [0005_CATE.md](0005_CATE.md). CATE is specification 0005. CATE is not this specification.
@@ -93,7 +93,7 @@ Those Proof of Keags pages are research. They are not Unlicense grants. They are
 
 ### 3.1 Surmount Systems Tech Tree
 
-The graph with no directed cycle specified by this document whose nodes are numbered specifications, sibling Lean line encodings, materials under `ref/`, `SOURCE.md` pin notes, project skills, and other files this repository cites, and whose directed edges are the relationship kinds in Clause 3.5.
+The graph with no directed cycle specified by this document whose nodes are numbered specifications, sibling Lean line encodings, materials under `ref/`, `SOURCE.md` pin notes, project skills, other files this repository cites, and the `repo`, `toolchain`, and `upgradeWave` kinds in Clause 3.5, and whose directed edges are the relationship kinds in Clause 3.6.
 
 ### 3.2 Encoded graph
 
@@ -107,33 +107,41 @@ The graph whose vertices are files this repository authors, and whose edges are 
 
 Bitcoin canonical `CompactSize`: a variable length unsigned integer used as a count or length prefix. Markers and shortest form are Clause 4.3. Prior machine checked proof of the `UInt64` encoding lives in `btc-verified` (Clause 2.2). This Lake package restates the laws and proves encode then decode for small values named in Clause 4.3.
 
-### 3.5 Node kinds and edge kinds
+### 3.5 Node kinds
 
-Node kinds:
+The node kind field in a node record (Clause 4.2) SHALL be a `CompactSize` whose value is one of the following codes. Code 0 is not a node kind. A decoder MUST reject any other node kind code.
 
-1. Numbered specification markdown at this repository root.
-2. Sibling Lean line encoding `NNNN_descriptive_name.lean` at this repository root.
-3. A pin under `ref/` (Form 1 submodule or Form 2 official publisher artifact).
-4. A `SOURCE.md` pin note (or Form 1 sibling `.SOURCE` file).
-5. A project skill under `.agents/skills/`.
-6. Another file this repository cites that is none of the kinds above.
+1. Code 1: numbered specification markdown at this repository root.
+2. Code 2: sibling Lean line encoding `NNNN_descriptive_name.lean` at this repository root.
+3. Code 3: a pin under `ref/` (Form 1 submodule or Form 2 official publisher artifact).
+4. Code 4: a `SOURCE.md` pin note (or Form 1 sibling `.SOURCE` file).
+5. Code 5: a project skill under `.agents/skills/`.
+6. Code 6: another file this repository cites that is none of the kinds above.
+7. Code 7: `repo`, a source repository this graph records.
+8. Code 8: `toolchain`, a compiler, checker, or similar tool chain this graph records.
+9. Code 9: `upgradeWave`, a named wave of upgrades this graph records.
 
-Edge kinds:
+### 3.6 Edge kinds
 
-1. `link`: a markdown path link from one file to another file in this repository.
-2. `cites`: a citation of another numbered specification or pin.
-3. `siblingEncoding`: the pair of numbered markdown and its sibling `NNNN_descriptive_name.lean`.
-4. `pin`: an edge from a specification to a Clause 12 pin under `ref/`.
+The edge kind field in an edge record (Clause 4.2) SHALL be a `CompactSize` whose value is one of the following codes. Code 0 is not an edge kind. A decoder MUST reject any other edge kind code.
 
-### 3.6 Requirement keywords
+1. Code 1: `link`, a markdown path link from one file to another file in this repository.
+2. Code 2: `cites`, a citation of another numbered specification or pin.
+3. Code 3: `siblingEncoding`, the pair of numbered markdown and its sibling `NNNN_descriptive_name.lean`.
+4. Code 4: `pin`, an edge from a specification to a Clause 12 pin under `ref/`.
+5. Code 5: `usesToolchain`, an edge from a node that uses a `toolchain` node to that `toolchain` node.
+6. Code 6: `tracksUpgrade`, an edge from a node that tracks an `upgradeWave` node to that `upgradeWave` node.
+7. Code 7: `blocks`, an edge from a node that blocks another node to the blocked node.
+
+### 3.7 Requirement keywords
 
 The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RECOMMENDED, MAY, and OPTIONAL in this document are to be interpreted as described in RFC 2119.
 
-### 3.7 Sibling line encoding
+### 3.8 Sibling line encoding
 
 A Lean module named `NNNN_descriptive_name.lean` that sits next to numbered markdown `NNNN_descriptive_name.md` at this repository root and holds a Lean value for every physical line of that markdown, as specified in [0008_Formal_Vibefication.md](0008_Formal_Vibefication.md). For this specification that sibling is `0011_Surmount_Systems_Tech_Tree.lean`. Proofs of that encoding live in `lean/Proofs_0011.lean`. `lean/TechTreeSpec.lean` is the meaning encoding. It is not the line encoding of this markdown file.
 
-### 3.8 Producer
+### 3.9 Producer
 
 A program that writes a `.sstt` file from the files in this repository. This document specifies the format. This Lake package includes a Lean writer (`lean/Sstt.lean`, command `sstt_write`). A Surmount product writer is not shipped.
 
@@ -155,9 +163,9 @@ A Tech Tree file SHALL use the extension `.sstt`. The payload SHALL be, in this 
 
 1. Magic: twelve ASCII bytes `SSTECHTREE01` and no zero byte in those twelve bytes.
 2. A `CompactSize` count of nodes.
-3. That many node records. Each node record SHALL include a `CompactSize` node identity, a `CompactSize` node kind (Clause 3.5), a `CompactSize` byte length of the path, and that many path bytes as UTF-8 that is also pure ASCII in this repository.
+3. That many node records. Each node record SHALL include, in this order: a `CompactSize` node identity, a `CompactSize` node kind (Clause 3.5), a `CompactSize` byte length of the path, that many path bytes as UTF-8 that is also pure ASCII in this repository, a `CompactSize` metadata length, and that many metadata bytes as UTF-8 that is also pure ASCII. Those metadata bytes are the typed node metadata for that record. The metadata length MAY be zero. A decoder MUST reject a node record whose path bytes or metadata bytes are not pure ASCII.
 4. A `CompactSize` count of directed edges.
-5. That many edge records. Each edge record SHALL include a `CompactSize` source node identity, a `CompactSize` destination node identity, and a `CompactSize` edge kind (Clause 3.5).
+5. That many edge records. Each edge record SHALL include a `CompactSize` source node identity, a `CompactSize` destination node identity, and a `CompactSize` edge kind (Clause 3.6).
 
 A writer of `.sstt` files exists in this Lake package (`lean/Sstt.lean`). Authors MUST NOT claim a Surmount product writer is shipped.
 
@@ -233,7 +241,7 @@ nix flake check "path:$PWD" --print-build-logs
 Work that claims this specification conforms if and only if all of the following hold:
 
 1. Numbered markdown is the contract humans read; the specification is also encoded in Lean; proofs live in separate Lean modules; Formal Vibefication citations keep the canonical Proof of Keags URLs; `spec_check` remains form and is not meaning (Clause 4.1).
-2. A `.sstt` file uses magic `SSTECHTREE01`, `CompactSize` counts, node records, and directed edge records as in Clause 4.2; a Surmount product writer is not claimed shipped; this Lake package includes a Lean writer (Clause 4.2).
+2. A `.sstt` file uses magic `SSTECHTREE01`, `CompactSize` counts, node records with a `CompactSize` metadata length plus ASCII UTF-8 bytes after the path bytes, and directed edge records as in Clause 4.2; node kinds use CompactSize codes 1 through 9 in Clause 3.5; edge kinds use CompactSize codes 1 through 7 in Clause 3.6; a Surmount product writer is not claimed shipped; this Lake package includes a Lean writer (Clause 4.2).
 3. Lengths and counts use canonical `CompactSize` shortest form; golden vectors match; this Lake package restates the laws and proves small encode then decode cases; full `UInt64` proof remains in `btc-verified` (Clause 4.3).
 4. The encoded graph is a graph with no directed cycle; markdown citation cycles are not treated as that encoded graph (Clause 4.4).
 5. Markdown path links in this repository resolve to a path that exists; `repo_links_check` fails on a missing path target; remote `http://` and `https://` targets are skipped (Clause 4.5).
@@ -259,7 +267,7 @@ This section is normative for residual honesty of this document. Silence about a
 
 ### 6.2 Format and proof that are not shipped as product
 
-1. This document specifies the `.sstt` format. This Lake package includes a Lean writer and reader of `.sstt` files (`lean/Sstt.lean`, command `sstt_write`). That writer is not a shipped memex product. Number [0012](0012_Majestic_Memex.md) is specified. The command at `~/majestic` is still a proof of concept. Work on the writer and on CompactSize in this Lake package is not finished. Treating that Lake writer as a shipped Surmount product is Cons False in the Tech Tree proofs module. Wiring a producer into a product tree stays leftover.
+1. This document specifies the `.sstt` format. This Lake package includes a Lean writer and reader of `.sstt` files (`lean/Sstt.lean`, command `sstt_write`). That writer is not a shipped memex product. Number [0012](0012_Majestic_Memex.md) is specified. The command at `~/majestic` is still a proof of concept. Companion encodings in `lean/TechTreeSpec.lean` include node kind codes 7 through 9, edge kind codes 5 through 7, and metadata after path bytes. The Lake writer writes that metadata field as empty ASCII. Full `UInt64` CompactSize remains in `btc-verified`. Treating that Lake writer as a shipped Surmount product is Cons False in the Tech Tree proofs module. Wiring a producer into a product tree stays leftover.
 2. Bitcoin `CompactSize` is specified and proved for `UInt64` in `btc-verified` (`BtcVerified.CompactSize`, theorems `decode_encode`, `decode_canonical`, `encode_length_le`). The Form 1 pin is `ref/btc-verified`. This specifications repository does not vendor that tree into this Lake package. This Lake package restates the markers, least significant byte first payload, and shortest form, and proves golden vectors and small encode then decodes without `mathlib`. Full `UInt64` coverage remains residual to `btc-verified`. Copying those full `UInt64` theorems into this Lake package is Cons False in that same module. Full `UInt64` CompactSize theorems stay in `ref/btc-verified`. This Lake package MUST NOT copy those theorems.
 3. The encoded graph MUST be a graph with no directed cycle. Markdown citation among numbered specifications MAY cycle. `repo_links_check` in this slice checks that path targets exist. It does not fail the repository because [0000_spec.md](0000_spec.md) and [0005_CATE.md](0005_CATE.md) cite each other. A producer, when one exists, still MUST emit an encoded graph with no directed cycle.
 4. `repo_links_check` does not parse every HTML `href`. The floor is markdown `[text](target)` links. Reference style links are residual.
@@ -280,11 +288,21 @@ This section is normative for residual honesty of this document. Silence about a
 
 Numbered specifications [0005_CATE.md](0005_CATE.md), [0008_Formal_Vibefication.md](0008_Formal_Vibefication.md), [0009_PDOSS.md](0009_PDOSS.md), and [0010_Surmount_Systems.md](0010_Surmount_Systems.md) name number 0011 as Surmount Systems Tech Tree (`0011_Surmount_Systems_Tech_Tree.md`). They do not steal 0011 for fargo. Number 0012 is Majestic `Memex` ([0012_Majestic_Memex.md](0012_Majestic_Memex.md)) and is specified. The command at `~/majestic` is still a proof of concept.
 
+### 6.6 Node kinds 7 through 9, edge kinds 5 through 7, and node metadata
+
+1. Clause 3.5 adds node kinds `repo`, `toolchain`, and `upgradeWave` as CompactSize codes 7, 8, and 9 after the existing codes 1 through 6. This document does not claim that a Surmount product writer ships those kinds.
+2. Clause 3.6 adds edge kinds `usesToolchain`, `tracksUpgrade`, and `blocks` as CompactSize codes 5, 6, and 7 after the existing codes 1 through 4. This document does not claim that a Surmount product writer ships those kinds.
+3. Clause 4.2 adds a CompactSize metadata length plus that many UTF-8 ASCII bytes after the path bytes of each node record. This document does not specify a product schema for those metadata bytes beyond that length and those ASCII bytes. Companion encodings in `lean/TechTreeSpec.lean` include that metadata field after path. The Lake writer in `lean/Sstt.lean` writes it as empty ASCII. A conforming Surmount product writer is still not claimed shipped.
+4. Companion encodings in `lean/TechTreeSpec.lean` include `Node.metadata`, node kind codes 7 through 9 (`repo`, `toolchain`, `upgradeWave`), and edge kind codes 5 through 7 (`usesToolchain`, `tracksUpgrade`, `blocks`). Encode writes identity, kind, path, then metadata. The Lake writer in `lean/Sstt.lean` uses that record and writes empty ASCII metadata. The sibling line encoding `0011_Surmount_Systems_Tech_Tree.lean` and proofs in `lean/Proofs_0011.lean` encode the physical lines of this markdown. A conforming Surmount product writer is still not claimed shipped.
+5. The magic string stays `SSTECHTREE01`. This document does not bump that magic. The encoded graph still MUST be a graph with no directed cycle (Clause 4.4).
+
 ## 7. Changelog
 
 ### 0.1.0 - 20260831
 
 Current version line is 0.1.0 by operator order. Changelog history records that a 1.0.0 line existed.
+
+This 0.1.0 also records an extension of the `.sstt` layout that keeps magic `SSTECHTREE01`. Node kinds `repo`, `toolchain`, and `upgradeWave` are CompactSize codes 7, 8, and 9 after the existing codes 1 through 6. Edge kinds `usesToolchain`, `tracksUpgrade`, and `blocks` are CompactSize codes 5, 6, and 7 after the existing codes 1 through 4. Each node record includes a CompactSize metadata length plus that many UTF-8 ASCII bytes after the path bytes. The encoded graph still MUST be a graph with no directed cycle (Clause 4.4). A conforming Surmount product writer is still not claimed shipped.
 
 ### 1.0.0 - 20260826
 

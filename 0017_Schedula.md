@@ -6,7 +6,9 @@
 
 ## 1. Scope
 
-This document specifies Schedula, the Surmount Systems Scientific Scheduling Service. Schedula is the contract for an automated project manager that plans where Surmount spends its time from evidence. The contract covers the work graph, ranking, cost and benefit, the seven dimensions, estimates, the ledger, the update of estimates, the benchmark, estimates taken from specifications, the service and its views, and honesty about those estimates.
+This document specifies Schedula, the Surmount Systems Scientific Scheduling Service. Schedula is the contract for an automated project manager that plans where Surmount spends its time from evidence. The contract covers the work graph, ranking, cost and benefit, the seven dimensions, estimates, the ledger, the update of estimates, the benchmark, estimates taken from specifications, the service and its views, ingest of specification 0015 `fleet-probe` rows as node evidence links, and honesty about those estimates.
+
+The ledger and the service live on the designated server host. This specification does not name a laptop and does not name a builder nickname. One view is a fleet compliance view derived from the same stored graph.
 
 This specification is number 0017. The file name is `0017_Schedula.md`.
 
@@ -63,6 +65,7 @@ The following documents are indispensable for the application of this specificat
 7. A view means a presentation derived from the stored work graph. A view is not a second store.
 8. Symbolic completion share means the count of actions the symbolic interface completed with no neural path call, divided by the count of all actions for that node, when the action count is not zero. When the action count is zero, the share is undefined and the report says so, as Clause 4.8 item 3 does for pass rate.
 9. Round trip mismatch means the count of encode then decode results that differ from the original surface, per specification 0014 Clause 4.7 item 1.
+10. The designated server host means the server host named for the ledger and the service. This specification does not name a laptop and does not name a builder nickname.
 
 ## 4. Requirements
 
@@ -77,7 +80,7 @@ Schedula models work as a directed graph with no directed cycle, built on the en
 3. The cost estimate SHALL be the expected cost interval in Clause 4.3. The value estimate SHALL be the expected benefit interval in Clause 4.3.
 4. The status SHALL be one of open, active, done, or dropped. A status outside that list does not conform.
 5. The owner SHALL be the recorded name of the party responsible for the node.
-6. Evidence links SHALL be references to the records that support the node. They are not a second edge layout.
+6. Evidence links SHALL be references to the records that support the node. They are not a second edge layout. Schedula SHALL ingest specification 0015 `fleet-probe` rows as node evidence links as items 15 through 18 of this clause state.
 7. The edge kinds a planner needs SHALL be depends on, enables, and competes with for the same resource.
 8. A depends on edge SHALL go from the node that depends to the node it needs.
 9. An enables edge SHALL go from the node that enables to the node that becomes possible. An enables edge SHALL NOT reverse a depends on edge between the same pair, because that pair would be a directed cycle.
@@ -86,6 +89,26 @@ Schedula models work as a directed graph with no directed cycle, built on the en
 12. The work graph SHALL have at least one shared prerequisite. The graph has shared prerequisites and is a directed graph with no directed cycle, and it is not a tree.
 13. It is a directed graph with no directed cycle because it is a graph with no directed cycle. It is not a tree because it has shared prerequisites, and a tree has no shared prerequisite.
 14. Node identity SHALL be the position in the fixed order of Clause 4.2. A lower position is the lower identity.
+15. Schedula SHALL ingest stored specification 0015 rows whose `kind` is `fleet-probe` as node evidence links. Specification 0015 owns that envelope. This document does not claim a conforming session bus.
+16. Ingest SHALL use rows already stored on the designated server host. Ingest SHALL NOT open a socket. The service MUST NOT open a network listener (Clause 4.10).
+17. Each ingested row SHALL have this envelope, and specification 0015 owns that envelope:
+	1. `kind` equal to `fleet-probe`.
+	2. `seq` increasing.
+	3. `origin` bound 1.
+	4. a `delta` payload.
+	5. a 4 byte unsigned big endian length prefix.
+	6. a `64 KiB` cap.
+18. The ingested `delta` SHALL contain exactly these fields as evidence. This list SHALL NOT add another probe field and SHALL NOT drop a named field:
+	1. repository identifier.
+	2. `git` revision.
+	3. Rust toolchain version.
+	4. Lean toolchain version.
+	5. `cargo audit` warning count.
+	6. `cargo audit` vulnerability count.
+	7. `cargo audit` yanked count.
+	8. `clippy` pass status.
+	9. check pass status.
+	10. UTC timestamp.
 
 ### 4.2 Ranking by eigenvector
 
@@ -165,12 +188,13 @@ The primary estimate for AI work is tokens and money. Story points do not confor
 
 ### 4.6 Granular cost and token accounting
 
-Every agent session, job, and tool call that does work for a node records a ledger row for that node. The ledger's host is `surmount-1`. The service is not built. The place each provider's usage report comes from is not pinned. Clause 6 records that fact.
+Every agent session, job, and tool call that does work for a node records a ledger row for that node. The ledger's host is the designated server host. The service is not built. The place each provider's usage report comes from is not pinned. Clause 6 records that fact.
 
 1. The row SHALL record tokens (input, output, and cached), money, the time a clock on the wall measures, the model, and the configuration, attributed to that node.
 2. Records come from the provider's own usage report and SHALL be checked against an independent count kept by the harness.
 3. When the two counts disagree, the record SHALL flag the disagreement and SHALL use the larger number until the gap is explained.
-4. A kept ledger SHALL live on `surmount-1`.
+4. A kept ledger SHALL live on the designated server host.
+5. Schedula SHALL ingest specification 0015 `fleet-probe` rows already stored on the designated server host as node evidence links as Clause 4.1 items 15 through 18 state. Ingest SHALL NOT open a network listener.
 
 ### 4.7 Estimates that keep improving
 
@@ -208,12 +232,12 @@ An estimate for a node is derived from its numbered specification and its Lean e
 
 ### 4.10 Task tracking service
 
-Schedula runs as a service on `surmount-1` that stores nodes, status, and the ledger, and offers views derived from that store. The service, the views, and the ledger are not built. Clause 6 records that fact.
+Schedula runs as a service on the designated server host that stores nodes, status, and the ledger, and offers views derived from that store. The service, the views, and the ledger are not built. Clause 6 records that fact.
 
-1. The service SHALL store nodes, status, and the ledger on `surmount-1`.
-2. The views SHALL be a kanban board, a Gantt chart, a Mermaid diagram of the graph, a ranked list, and a calibration report.
-3. All views SHALL be derived from the same stored graph and SHALL NOT be edited as a separate store.
-4. Relation to specification 0015: the service MUST NOT open a network listener, and it does not claim a conforming session bus.
+1. The service SHALL store nodes, status, and the ledger on the designated server host.
+2. The views SHALL be a kanban board, a Gantt chart, a Mermaid diagram of the graph, a ranked list, a calibration report, and a fleet compliance view derived from the same stored graph.
+3. All views SHALL be derived from the same stored graph and SHALL NOT be edited as a separate store. This document SHALL NOT invent a second graph.
+4. Relation to specification 0015: the service MUST NOT open a network listener, and it does not claim a conforming session bus. Ingest of specification 0015 `fleet-probe` rows SHALL use rows already stored on the designated server host and SHALL NOT open a socket to ingest.
 5. Relation to specification 0016: the service MAY attribute a ledger row to work that specification calls a coordinator or a specialist, and it does not claim a conforming hierarchical subagent program.
 
 ### 4.11 Honesty
@@ -228,16 +252,16 @@ COCOMO stays fun and is not a real cost or schedule, as [0005_CATE.md](0005_CATE
 
 Required conformance to this specification holds if and only if every item in this list holds. The list has 11 items, one for each of Clause 4.1 through Clause 4.11.
 
-1. The work graph is a graph with no directed cycle in the words of specification 0011 Clause 4.4, it is built on that encoded graph, it uses the planning properties and the edge kinds in Clause 4.1, it has shared prerequisites, and it is a directed graph with no directed cycle and not a tree (Clause 4.1).
+1. The work graph is a graph with no directed cycle in the words of specification 0011 Clause 4.4, it is built on that encoded graph, it uses the planning properties and the edge kinds in Clause 4.1, it has shared prerequisites, it is a directed graph with no directed cycle and not a tree, and it ingests specification 0015 `fleet-probe` rows as node evidence links (Clause 4.1).
 2. The ranking is defined as the principal eigenvector of the damped matrix B in Clause 4.2, with alpha equal to one fifth and with the Perron-Frobenius conditions stated in that clause, and existence over the reals is not claimed (Clause 4.2).
 3. The midpoint score rule in Clause 4.3 is defined before any data is seen and MUST NOT be changed after the data is seen, and the ordering is total and stable (Clause 4.3).
 4. The seven dimensions in Clause 4.4 are shown in every report, and version 0.1.0 sets each dimension's share of an edge weight to one seventh (Clause 4.4).
 5. The primary estimate is tokens (input, output, and cached) and money, story points do not conform, and an unmeasured guess is not evidence (Clause 4.5).
-6. A ledger record attributes tokens, money, the time a clock on the wall measures, the model, and the configuration to a node, flags a count disagreement, and uses the larger number until the gap is explained (Clause 4.6).
+6. A ledger record attributes tokens, money, the time a clock on the wall measures, the model, and the configuration to a node, flags a count disagreement, uses the larger number until the gap is explained, lives on the designated server host, and ingests specification 0015 `fleet-probe` rows already stored on that host as node evidence links (Clause 4.6).
 7. After a node finishes, the error record and the linear pool update with k equal to 4 in Clause 4.7 hold (Clause 4.7).
 8. For comparable nodes, a report shows tokens, money, the time a clock on the wall measures, and pass rate for each model configuration (Clause 4.8).
 9. An estimate is derived from the structural measures in Clause 4.9, symbolic tools written in Lean 4 compute those measures, and Nix is used only for pinning and packaging (Clause 4.9).
-10. The service does not open a network listener, the views in Clause 4.10 are derived from the same stored graph, and this document does not claim a conforming session bus or a conforming hierarchical subagent program (Clause 4.10).
+10. The service MUST NOT open a network listener, the views in Clause 4.10 including the fleet compliance view are derived from the same stored graph, ingest of specification 0015 `fleet-probe` rows uses stored rows on the designated server host as node evidence links, and this document does not claim a conforming session bus or a conforming hierarchical subagent program (Clause 4.10).
 11. COCOMO is fun and is not a real cost or schedule, estimates are labeled as estimates with intervals, and a conforming Schedula is not claimed (Clause 4.11).
 
 A conforming Schedula is not claimed.
@@ -251,16 +275,19 @@ This section is normative for residual honesty of this document. Silence about a
 ### 6.1 What remains unfinished
 
 1. A conforming Schedula is not claimed.
-2. The service, the views, and the ledger are not built.
+2. The service, the views including the fleet compliance view, the ledger, and ingest of specification 0015 `fleet-probe` rows as node evidence links are not built.
 3. Provider usage report sources are not pinned.
 4. Eigenvector centrality and PageRank are informative prior art and are not pinned under `ref/` unless a worker adds a real publisher pin. This document does not invent a mirror.
 5. The dimension list and the one seventh shares are a 0.1.0 starting point and need operator review.
 6. The symbolic measure tool is not built.
 7. fargo has no assigned number. Carbonado has no assigned number. This document does not create a file for either.
-8. Specification 0015 and specification 0016 are cited and neither conforming program is claimed.
+8. Specification 0015 and specification 0016 are cited and neither conforming program is claimed. Specification 0015 owns the `fleet-probe` envelope.
 9. Real number existence for the principal eigenvector is not proved. The working path is rational theorems.
 10. The comparison has not been run. A report which does not claim the with and without comparison stays conforming. A previously conforming 4.8 report that omitted those two measures stays conforming until a report claims the with and without comparison. Item 4 of Clause 4.8 applies only to that comparison.
 11. The source of action counts is not pinned.
+12. Ledger and service clauses name the designated server host. They do not name a laptop. They do not name a builder nickname.
+13. The service MUST NOT open a network listener. Ingest uses specification 0015 `fleet-probe` rows already stored on the designated server host as node evidence links and does not open a socket to ingest.
+14. Clause 4.10 item 2 names a fleet compliance view derived from the same stored graph. This document does not invent a second graph.
 
 ### 6.2 Question A, Clause 4.2
 
@@ -310,6 +337,8 @@ The choice matters because k controls how fast the estimate moves after one meas
 First publication of Schedula as numbered specification 0017 with file name `0017_Schedula.md`. Records the work graph with no directed cycle, ranking by the principal eigenvector, the midpoint score rule, seven dimensions with one seventh shares, estimates in tokens, the ledger, the linear pool update, the benchmark, estimates from formal specs, the task tracking service, and honesty about COCOMO. A conforming Schedula is not claimed.
 
 Adds Terms item 8 and Terms item 9, Clause 4.8 items 4 through 6, and Residual 6.1 items 10 and 11. The ledger row in Clause 4.6 item 1 does not change. The with and without comparison has not been run. A conforming Schedula is not claimed.
+
+On 20261225, ledger and service clauses name the designated server host. They do not name a laptop and they do not name a builder nickname. Adds Terms item 10, Clause 4.1 items 15 through 18, Clause 4.6 item 5, and Residual 6.1 items 12 through 14. Clause 4.10 item 2 adds a fleet compliance view derived from the same stored graph. Schedula ingests specification 0015 `fleet-probe` rows as node evidence links from stored rows on that host, using the envelope and the `delta` fields named in Clause 4.1. The service MUST NOT open a network listener. A conforming Schedula is not claimed.
 
 No prior public release of this specification exists.
 

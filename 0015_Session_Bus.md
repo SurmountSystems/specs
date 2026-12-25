@@ -2,7 +2,7 @@
 
 > v0.1.0 - 20261024
 >
-> Attached access to a live text user interface session on a local socket, with `TOON` as the socket wire schema
+> Attached access to a live text user interface session on a local socket, with `postcard` as the socket wire schema and `TOON` as a named alternative at the Model Context Protocol boundary
 
 ## 1. Scope
 
@@ -20,7 +20,7 @@ A conforming session bus program is not claimed. `grok-oss`, beastdb, SSSSS, Sla
 
 ### 1.1 Status of this document
 
-1. This document is normative for the identity of the session bus as specification 0015, the session bus server and the `L1` sockets in Clause 4.2, the same user check, the bus client, the named methods, the act tier gate, the safety rules in Clause 4.4, the detail levels and token rules in Clause 4.5, the encoding rules in Clause 4.9, the event model in Clause 4.10, the Model Context Protocol tools in Clause 4.11, the language rules in Clause 4.12, the deployment permissions in Clause 4.13, the server is not a layer in Clause 4.15, the accounting fields in Clause 4.16, the success criteria in Clause 4.6, and the out of scope items in Clause 4.7.
+1. This document is normative for the identity of the session bus as specification 0015, the session bus server and the `L1` sockets in Clause 4.2, the same user check, the bus client, the named methods, the act tier gate, the safety rules in Clause 4.4, the detail levels and token rules in Clause 4.5, the encoding rules in Clause 4.9, the event model in Clause 4.10, the Model Context Protocol tools in Clause 4.11, the language rules in Clause 4.12, the deployment permissions in Clause 4.13, the server is not a layer in Clause 4.15, the accounting fields in Clause 4.16, the `fleet-probe` envelope in Clause 4.17, the `L1` daemon with no text user interface in Clause 4.18, tokens as they arrive in Clause 4.19, the program that inspects the wire in Clause 4.20, the success criteria in Clause 4.6, and the out of scope items in Clause 4.7.
 2. Versioning of this document SHALL follow [0000_spec.md](0000_spec.md) (the Surmount spec spec) and Semantic Versioning 2.0.0 (SemVer). Local path for SemVer: `ref/semver`.
 3. This specification is number 0015. The file name is `0015_Session_Bus.md`. The version line is 0.1.0 dated 20261024. No earlier shipped version of this specification is claimed.
 4. Concise American Technical English (CATE) is specified in [0005_CATE.md](0005_CATE.md). CATE is specification 0005. CATE is not this specification.
@@ -36,7 +36,7 @@ This subsection is informative. It records how this specification relates to mac
 In languages with dependent types, a specification (what must be true) and a proof (how a model establishes those claims) are separable artifacts. Formal Vibefication, as specified in [0008_Formal_Vibefication.md](0008_Formal_Vibefication.md), requires that the specification also be encoded in Lean as declarations of what must be true, and that proofs of those declarations live in separate Lean modules. Numbered markdown remains the contract humans read. It is not a substitute for those encodings. Lean proofs are not the specification.
 
 1. The numbered markdown at the repository root is the contract implementers and reviewers read.
-2. Companion Lean modules under `lean/SessionBusSpec.lean` encode selected claims such as this document's identity as specification 0015 with file name `0015_Session_Bus.md`, the act tier keys off by default, output denied by default, no network listener, a socket that allows the same user id only, directory mode `0700` and socket mode `0600`, a `SO_PEERCRED` peer check, a transcript that returns deltas only, `seq` increasing within a session, a gap when a `seq` is missing, an origin bound of 1, detail level summary as the default, the session bus server is not `L0`, acts do not target an `L3`, an inherited sandbox does not widen the `L1` sandbox, the Master Control Program in Grok Bot is an attached client, framed `TOON` on the socket, and that spec encodings and proofs combined in one module do not conform.
+2. Companion Lean modules under `lean/SessionBusSpec.lean` encode selected claims such as this document's identity as specification 0015 with file name `0015_Session_Bus.md`, the act tier keys off by default, output denied by default, no network listener, a socket that allows the same user id only, directory mode `0700` and socket mode `0600`, a `SO_PEERCRED` peer check, a transcript that returns deltas only, `seq` increasing within a session, a gap when a `seq` is missing, an origin bound of 1, detail level summary as the default, the session bus server is not `L0`, acts do not target an `L3`, an inherited sandbox does not widen the `L1` sandbox, the Master Control Program in Grok Bot is an attached client, framed `postcard` on the socket and on each relay probe, `TOON` as a named alternative at the Model Context Protocol boundary, and that spec encodings and proofs combined in one module do not conform.
 3. Proofs of those encodings live in `lean/SessionBusProofs.lean`.
 4. The sibling line encoding of this markdown is `0015_Session_Bus.lean`. Proofs of that line encoding live in `lean/Proofs_0015.lean`.
 5. Mechanical form of this file (ASCII, tabs, RFC 2119 citation, spelling, leftover unstack phrases, Residual heading, and related rules in [0000_spec.md](0000_spec.md)) remains the job of Lean `spec_check`. Spec encodings of meaning MUST NOT be treated as a second markdown form checker. `spec_check` is form, not meaning.
@@ -61,18 +61,25 @@ The following documents are indispensable for the application of this specificat
 3. Surmount specification [0000_spec.md](0000_spec.md).
 4. Surmount specification [0008_Formal_Vibefication.md](0008_Formal_Vibefication.md).
 5. The Model Context Protocol is the publisher specification for `MCP`. Local path: `ref/mcp`. Tag `2026-07-28`, commit `5f5440bb26a62e2cf3440b92da5a667efa03b267`.
-6. Token-Oriented Object Notation (`TOON`) Format Specification, Version 4.4, Working Draft. Publisher git: https://github.com/toon-format/spec (accessed: 2026-12-08). Tag `v4.4.0`, commit `d09c3d33e37389345a74bd96981eb96dd9be6c5e`. License: MIT. Local path `ref/toon` is Residual, Clause 6.6 item 13.
+6. Token-Oriented Object Notation (`TOON`) Format Specification, Version 4.4, Working Draft. Publisher git: https://github.com/toon-format/spec (accessed: 2026-12-08). Tag `v4.4.0`, commit `d09c3d33e37389345a74bd96981eb96dd9be6c5e`. License: MIT. Local path `ref/toon` is Residual, Clause 6.6 item 13. `TOON` is a named alternative at the Model Context Protocol boundary and at the language model boundary. It is not the socket wire schema.
+7. `postcard` is the wire format the bus uses on the session socket and on each relay probe. Publisher git: https://github.com/jamesmunns/postcard (accessed: 2026-12-25). This specification does not replace that publisher document. Local path `ref/postcard` is Residual, Clause 6.6 item 17. This repository does not keep a Form 1 git submodule or a Form 2 local copy at `ref/postcard`.
 
 ## 3. Terms
 
 1. A session is one running `grok-oss` text user interface process. [0016_Structured_Hierarchical_Subagents.md](0016_Structured_Hierarchical_Subagents.md) Clause 4.1 item 3 names the main session `L1`. This document does not restate that duty. Clause 4.2 states which layer owns a session socket.
 2. An attached agent is a program that is not that session and that uses the bus client in Clause 4.2.
 3. The session bus server is the program with command `grok-oss mcp-serve bus`. It is not `L0` and it is not a layer (Clause 4.15). The layer set is [0016_Structured_Hierarchical_Subagents.md](0016_Structured_Hierarchical_Subagents.md) Clause 4.1. This document does not restate those duties.
-4. `TOON` is Token-Oriented Object Notation as specified in Clause 2. The product path is `util/toon` and `GROK_TOOL_RESULT_FORMAT`. This specification does not replace that publisher document. `TOON` is the socket wire schema (Clause 4.2 and Clause 4.9).
+4. `TOON` is Token-Oriented Object Notation as specified in Clause 2. The product path is `util/toon` and `GROK_TOOL_RESULT_FORMAT`. This specification does not replace that publisher document. `TOON` is a named alternative at the Model Context Protocol boundary and at the language model boundary (Clause 4.2 and Clause 4.11). `TOON` is not the socket wire schema.
 5. Attach means open the socket of a session that is already running. Attach does not start a new session.
 6. `ACP` is the Agent Client Protocol. Publisher git: https://github.com/agentclientprotocol/agent-client-protocol (accessed: 2026-12-08). Informative origin: https://zed.dev/acp (title "Zed - Agent Client Protocol", accessed: 2026-12-08). This specification does not replace `ACP`. Product paths are `app/acp_handler` and `session/acp_session_impl`.
 7. A detail level is summary, step, or full, as Clause 4.5 defines those levels.
 8. A content class is meta, chat, call, or output, as Clause 4.5 defines those classes.
+9. `postcard` is the wire format the bus uses on the session socket and on each relay probe (Clause 4.9). Publisher git: https://github.com/jamesmunns/postcard (accessed: 2026-12-25). This specification does not replace that publisher document. Local path `ref/postcard` is Residual, Clause 6.6 item 17. This repository does not keep a Form 1 git submodule or a Form 2 local copy at `ref/postcard`.
+10. A relay probe is a framed `postcard` probe that is not the session socket itself and that carries a `fleet-probe` envelope as Clause 4.17 states.
+11. A `fleet-probe` envelope is the envelope this specification owns in Clause 4.17. Specification 0017 and specification 0018 consume that envelope. This document does not rewrite those files.
+12. An `L1` daemon with no text user interface is an `L1` that still owns a session socket as Clause 4.2 requires. This document names that process a `headless` `L1` daemon.
+13. A program that inspects the wire is the program Clause 4.20 names. This document names that program a `wire-inspector`. Specification 0018 cites that program.
+14. Tokens as they arrive means model output tokens on the session socket as those tokens are produced (Clause 4.19). This document names that path `token-streaming`. Specification 0018 cites that path.
 
 ## 4. Requirements
 
@@ -104,9 +111,10 @@ This subsection is informative. It records what the source draft says already ex
 13. The listen backlog MUST be 16. That limit is a specification choice, not a measurement.
 14. `systemd` socket activation MAY be used. It is not required.
 15. The client MUST be `grok-oss bus`. The form MUST be `grok-oss bus <method> [session] [fields]` over `stdio`.
-16. The bus client MUST use `TOON` for input and for output. Model Context Protocol tool results MUST use `TOON`. The socket wire schema MUST be `TOON` (Clause 4.9).
+16. The session socket and each relay probe MUST use `postcard` as the wire schema (Clause 4.9). Model Context Protocol tool results MUST use `TOON`. `TOON` is a named alternative at the Model Context Protocol boundary and at the language model boundary. The bus client MUST NOT treat `TOON` as the socket wire schema.
 17. A `stdio` server invoked as `grok-oss mcp-serve bus` MUST expose the bus methods as tools, and MUST expose the extra tools in Clause 4.11, so Grok Bot and any Model Context Protocol client can call them. The pin is `ref/mcp`. Whether that command already exists in a product tree is unverified (Clause 6.6).
 18. An `L2` MUST NOT get a session socket. An `L3` MUST NOT get a session socket. An `L2` and an `L3` are visible through their `L1`. A socket is an injection path. Clause 4.4 states which acts may address which layer. This document does not restate layer duties from [0016_Structured_Hierarchical_Subagents.md](0016_Structured_Hierarchical_Subagents.md).
+19. Each relay probe MUST use the same `postcard` frame as the session socket (Clause 4.9). A relay probe MUST NOT open a network listener.
 
 ### 4.3 Methods
 
@@ -176,20 +184,22 @@ This subsection records work streams from the source draft. None of these items 
 7. Work stream W6 is gated `approve` and `deny`. The draft says the gate is off by default and that tests cover the denial path. Those tests are not in this repository.
 8. The draft says product tests are Rust tests in `xai-grok-shell`, in the same style as `test_leader_stdio_integration`, and that there is no Python driver. This repository does not contain those Rust tests and does not add a Python driver.
 9. The session bus server, the socket life cycle in Clause 4.2, the event model in Clause 4.10, and the deployment permissions in Clause 4.13 are not done in this repository. A conforming session bus program is not claimed.
+10. The `fleet-probe` envelope, the `headless` `L1` daemon, tokens as they arrive, and the `wire-inspector` are not done in this repository. A conforming session bus program is not claimed.
 
 ### 4.9 Encoding
 
 1. A validator MUST check the frame before any field is read.
 2. Field identifiers MUST only be added. A field identifier MUST NOT be reused.
 3. An unknown event kind MUST be skipped.
-4. The socket wire schema MUST be `TOON`. Framing is Clause 4.9 items 5 through 11.
+4. The socket wire schema MUST be `postcard`. Each relay probe MUST use that same schema. Framing is Clause 4.9 items 5 through 12. `TOON` remains a named alternative at the Model Context Protocol boundary and at the language model boundary (Clause 4.2 and Clause 4.11).
 5. A socket frame is 4 bytes of unsigned big endian length, then that many bytes of payload.
-6. The payload MUST be well formed UTF-8 with no byte order mark. An overlong encoding, a surrogate code point, and a truncated sequence are not well formed.
+6. The payload on the session socket and on each relay probe MUST be well formed `postcard`.
 7. The length counts the payload only. The `64 KiB` cap is that length. The prefix is 4 bytes outside the cap.
 8. If the length is greater than 65536, the receiver MUST reject the frame and MUST NOT read the payload.
 9. The validator in Clause 4.9 item 1 runs on the payload after the length is accepted and the bytes are read. Each payload object MUST carry integer field `v` equal to 1.
-10. A short read, a payload that is not well formed UTF-8, a payload that is not `TOON`, or a `v` that is not 1, is a bad frame. The receiver MUST close that connection. The receiver MUST NOT treat a bad frame as an unknown event kind. A future wire version needs a negotiation rule this revision does not state. That fact is Clause 6.6 item 12. This revision keeps `v` equal to 1 and keeps that close.
+10. A short read, a payload that is not well formed `postcard`, or a `v` that is not 1, is a bad frame. The receiver MUST close that connection. The receiver MUST NOT treat a bad frame as an unknown event kind. A future wire version needs a negotiation rule this revision does not state. That fact is Clause 6.6 item 12. This revision keeps `v` equal to 1 and keeps that close.
 11. `stdio` for `grok-oss bus` uses this same frame.
+12. Each relay probe MUST use this same frame.
 
 ### 4.10 Event model
 
@@ -210,6 +220,7 @@ This subsection records work streams from the source draft. None of these items 
 2. It MUST also expose `events_since(seq)` and `bus_wait(filter, timeout)`. `bus_wait` MUST block until a matching event or the time limit.
 3. The Model Context Protocol side MUST forward events as Model Context Protocol notifications for clients that can receive them.
 4. The Operator stated that Grok Bot cannot receive pushes between turns, so `bus_wait` and `events_since` MUST be the path Grok Bot uses between turns. Whether the current product behaves that way is unverified (Clause 6.6).
+5. Model Context Protocol tool results MUST use `TOON`. That use is a named alternative at the Model Context Protocol boundary and at the language model boundary. It is not the socket wire schema (Clause 4.9).
 
 ### 4.12 Language
 
@@ -219,7 +230,7 @@ This subsection records work streams from the source draft. None of these items 
 
 ### 4.13 Deployment permissions
 
-This clause is normative. It is required before the session bus server and the `L1` sessions run on a shared host such as `surmount-1`, which also holds mail and indexes.
+This clause is normative. It is required before the session bus server and the `L1` sessions run on a shared host that also holds mail and indexes. This specification does not name that host. The deployment MUST use a dedicated agent user as item 2 of this clause states.
 
 1. Before the session bus server and the `L1` sessions run on that kind of host, every item in this clause MUST hold.
 2. The deployment MUST use a dedicated agent user with no read access to mail, to index data, or to the credentials for that mail and those indexes. The account name is not assigned (Clause 6.6). This specification does not invent the account name.
@@ -248,6 +259,58 @@ The Master Control Program waits on events rather than polling, calls `look` at 
 2. The values MUST come from the session's own accounting, cross checked against `ps`, `pidstat`, or `/proc`. A disagreement MUST be flagged. This specification does not set a dollar price.
 3. An `L2` token total is at least the sum of its `L3` token totals, as [0016_Structured_Hierarchical_Subagents.md](0016_Structured_Hierarchical_Subagents.md) Clause 4.5 states. This document does not restate that inequality.
 
+### 4.17 `fleet-probe` envelope
+
+This specification owns the `fleet-probe` envelope. Specification 0017 and specification 0018 consume this exact shape. This document does not rewrite those files.
+
+1. A `fleet-probe` envelope MUST set `kind` equal to `fleet-probe`.
+2. `seq` MUST increase within a session.
+3. `origin` MUST obey the origin bound of 1 in Clause 4.4.
+4. `delta` MUST carry the payload.
+5. The envelope MUST use the same 4 byte unsigned big endian length prefix and the same `64 KiB` cap the session socket uses (Clause 4.9).
+6. Inside `delta`, the payload MUST contain exactly these fields, and MUST NOT contain any other field:
+	1. repository identifier.
+	2. `git` revision.
+	3. Rust toolchain version.
+	4. Lean toolchain version.
+	5. `cargo audit` warning count.
+	6. `cargo audit` vulnerability count.
+	7. `cargo audit` yanked count.
+	8. `clippy` pass status.
+	9. check pass status.
+	10. UTC timestamp.
+7. A writer MUST NOT add another probe field. A writer MUST NOT drop a named field.
+8. Each relay probe MUST carry this envelope as framed `postcard` (Clause 4.9).
+
+### 4.18 `headless` L1 daemon
+
+An `L1` with no text user interface is still an `L1` in [0016_Structured_Hierarchical_Subagents.md](0016_Structured_Hierarchical_Subagents.md). This document names that process a `headless` `L1` daemon. Specification 0018 cites that daemon.
+
+1. A `headless` `L1` daemon MUST own one Unix socket as Clause 4.2 requires.
+2. That daemon MUST apply the same user check, the same directory mode `0700`, the same socket mode `0600`, and the same `SO_PEERCRED` peer check as an `L1` that has a text user interface.
+3. That daemon MUST use framed `postcard` on that socket as Clause 4.9 requires.
+4. That daemon MUST NOT require a text user interface in order to own that socket.
+5. That daemon MUST NOT open a network listener (Clause 4.2).
+
+### 4.19 Tokens as they arrive
+
+Tokens as they arrive means model output tokens on the session socket as those tokens are produced. This document names that path `token-streaming`. Specification 0018 cites that path.
+
+1. The bus MUST emit model output tokens on the session socket as those tokens are produced.
+2. The bus MUST NOT wait for the turn to end before the first token of that turn is visible on the wire.
+3. Those tokens MUST use the same 4 byte unsigned big endian length prefix, the same `64 KiB` cap, and the same framed `postcard` payload as Clause 4.9.
+4. A client MAY consume those tokens before the turn ends.
+
+### 4.20 Program that inspects the wire
+
+A program that inspects the wire reads framed `postcard` without becoming the session bus server. This document names that program a `wire-inspector`. Specification 0018 cites that program.
+
+1. A `wire-inspector` MUST decode framed `postcard` on the session socket and on each relay probe.
+2. A `wire-inspector` MUST use the same 4 byte unsigned big endian length prefix and the same `64 KiB` cap as Clause 4.9.
+3. A `wire-inspector` MUST NOT become the session bus server.
+4. A `wire-inspector` MUST NOT open a network listener (Clause 4.2).
+5. A `wire-inspector` MUST apply the same user check as any other client of that socket (Clause 4.2).
+
 ## 5. Required Conformance
 
 Required conformance to this specification holds if and only if every item in this list holds.
@@ -257,18 +320,18 @@ Required conformance to this specification holds if and only if every item in th
 3. The socket path is `$XDG_RUNTIME_DIR/grok-oss/<session>.sock` with mode `0600`, the directory `$XDG_RUNTIME_DIR/grok-oss/` is mode `0700`, and `SO_PEERCRED` on every accept requires the peer user id to be the user id that owns the socket (Clause 4.2). A `0600` socket alone does not prove the peer user.
 4. The server binds a temporary path and renames it atomically into place. A `flock` on `<session>.lock` marks a live session. A socket whose lock can be taken is stale and is cleaned up. A live socket is not removed. Abstract `namespace` sockets are forbidden. Socket file descriptors are marked `CLOEXEC` (Clause 4.2).
 5. A session has at most 8 subscribers. One message is at most `64 KiB`. The ring holds 1024 events, and that size times `64 KiB` is `64 MiB`. The listen backlog is 16. `systemd` socket activation is not required (Clause 4.2).
-6. The client is `grok-oss bus` over `stdio`. The bus client, Model Context Protocol tool results, and the socket wire use `TOON`. `grok-oss mcp-serve bus` exposes the bus methods as tools (Clause 4.2 and Clause 4.11).
+6. The client is `grok-oss bus` over `stdio`. The session socket, each relay probe, and that `stdio` client use framed `postcard`. Model Context Protocol tool results use `TOON` as a named alternative at that boundary (Clause 4.2, Clause 4.9, and Clause 4.11). `grok-oss mcp-serve bus` exposes the bus methods as tools.
 7. The bus methods are `sessions`, `look`, `transcript`, `owns`, `interject`, `queue`, `approve`, `deny`, and `subscribe`, with the results in Clause 4.3. `look` uses 3 turns.
 8. `approve` and `deny` run only when `allow_act` and `allow_approve` are both true, and both keys default to false. `interject` and `queue` run only when `allow_act` is true. When `bus.readonly` is true, the act tier is rejected and `look`, `transcript`, `sessions`, `owns`, and `subscribe` are not (Clause 4.4).
 9. `transcript` returns deltas only. The bus does not kill a session, does not reboot a session, and does not restart a service (Clause 4.3 and Clause 4.4).
 10. Detail levels are summary, step, and full. Summary is the default and is one line per turn. Step adds the tool name, the arguments, and the exit status, and does not add output. Full adds tool output. Content classes are meta, chat, call, and output. Meta, chat, and call are allowed by default. Output is denied by default. `max_field` defaults to 80 tokens. A blocked field renders as `<withheld:CLASS>`. These rules apply to replies and to events (Clause 4.5).
 11. The render step drops unchanged fields, uses short interned keys, merges bursts, and truncates by tokens rather than by characters. Each subscriber sets `max_tokens_per_min`. This specification states no default for that cap. A subscribe that omits it is rejected. When the cap is reached, the bus lowers the detail level, emits `throttled`, and does not drop the event (Clause 4.5).
-12. A validator checks the frame before any field is read. Field identifiers are only added and are not reused. Unknown event kinds are skipped. The socket wire is framed `TOON` as Clause 4.9 states.
+12. A validator checks the frame before any field is read. Field identifiers are only added and are not reused. Unknown event kinds are skipped. The socket wire is framed `postcard` as Clause 4.9 states.
 13. Each event records `seq` (increasing within that session), a monotonic time plus a wall clock for display, the session, the kind, `turn_id`, and a summary. The kinds are the list in Clause 4.10. Each session keeps a ring of the last 1024 events. `subscribe since:<seq>` replays missed events. A `gap` event means the client calls `look` once. Loss is detectable and is not silent. Events are totally ordered within a session and are not given an order across sessions. A slow subscriber does not stall a session. `approval.needed` reaches a subscriber in less than one second, the bound is checked by a test from the session to the subscriber, and the program that would pass that test is not claimed. `ping` is sent every 30 seconds (Clause 4.3 and Clause 4.10).
 14. The Model Context Protocol side exposes every bus method, plus `events_since(seq)` and `bus_wait(filter, timeout)`. `bus_wait` blocks until a matching event or the time limit. Events are forwarded as Model Context Protocol notifications for clients that can receive them. For Grok Bot, `bus_wait` and `events_since` are the path between turns (Clause 4.11).
 15. Summaries are plain English. Code, paths, and identifiers stay verbatim. Output is labeled with its language and its output kind. A diff collapses to hunk headers. A log collapses to error lines (Clause 4.12).
 16. Tool output from an `L1` is data that is not trusted, and rendered fields mark which content is data. A known secret shape check runs before the render step and is not a guarantee. This bus does not claim to redact every secret. Acts carry an origin id. The origin bound is 1: the first act is allowed, and a further act with the same origin is refused (Clause 4.4).
-17. Before the session bus server and the `L1` sessions run on a shared host such as `surmount-1`, the deployment uses a dedicated agent user with no read access to mail, index data, or their credentials, the `systemd` sandbox settings in Clause 4.13, a `cgroup` memory cap, `IPAddressDeny` with a default of deny, at least one of `Landlock` or `bubblewrap` confining each session to its own repository, and an audit log that only grows and that records every act with client, origin id, and time (Clause 4.13). An `L2` process and an `L3` process inherit the `L1` sandbox at most and do not widen it (Clause 4.13).
+17. Before the session bus server and the `L1` sessions run on a shared host that also holds mail and indexes, the deployment uses a dedicated agent user with no read access to mail, index data, or their credentials, the `systemd` sandbox settings in Clause 4.13, a `cgroup` memory cap, `IPAddressDeny` with a default of deny, at least one of `Landlock` or `bubblewrap` confining each session to its own repository, and an audit log that only grows and that records every act with client, origin id, and time (Clause 4.13). This specification does not name that host. An `L2` process and an `L3` process inherit the `L1` sandbox at most and do not widen it (Clause 4.13).
 18. Remote access, replacing `ACP`, and an attached agent changing permissions or configuration are out of scope (Clause 4.7).
 19. Numbered markdown remains the contract humans read. Lean spec encodings are not that markdown. Lean proofs are not the specification. Spec encodings and proofs combined in one module do not conform in this repository (Clause 1.2).
 20. The session bus server is not `L0` and is not a layer. The Master Control Program in Grok Bot is an attached client (Clause 4.15 and Clause 3).
@@ -277,6 +340,10 @@ Required conformance to this specification holds if and only if every item in th
 23. The event kinds include `l2.spawned`, `l2.report_written`, `l2.compacted`, `l3.spawned`, `l3.finished`, `resume_from`, `follow_up`, and `exit.without_report` (Clause 4.10). `look` and those events carry progress and memory for the long build named in specification 0016 and do not interrupt that build (Clause 4.3 and Clause 4.10).
 24. The bus exposes token totals and cost totals for each layer, rolled up to the parent layer, from the session's own accounting, cross checked against `ps`, `pidstat`, or `/proc`, and a disagreement is flagged. This specification does not set a dollar price (Clause 4.16).
 25. Discretion replaces compact, room, and rich. Those names are not detail levels (Clause 4.5).
+26. A `fleet-probe` envelope has `kind` equal to `fleet-probe`, `seq` increasing within a session, `origin` with origin bound 1, and `delta` for the payload, framed with the same 4 byte unsigned big endian length prefix and `64 KiB` cap the socket already uses (Clause 4.17). Inside `delta` the fields are repository identifier, `git` revision, Rust toolchain version, Lean toolchain version, `cargo audit` warning count, `cargo audit` vulnerability count, `cargo audit` yanked count, `clippy` pass status, check pass status, and UTC timestamp, and no other field.
+27. An `L1` daemon with no text user interface still owns a session socket (Clause 4.18). This document names that process a `headless` `L1` daemon.
+28. The bus emits model output tokens on the session socket as those tokens are produced and does not wait for the turn to end before the first token of that turn is visible on the wire (Clause 4.19). This document names that path `token-streaming`.
+29. A program that inspects the wire decodes framed `postcard` on the session socket and on each relay probe and is not the session bus server (Clause 4.20). This document names that program a `wire-inspector`. Specification 0018 cites that program.
 
 The act tier gate does not remove the hazard that `look` and `transcript` can return tool output that contains tokens or keys (Clause 4.4).
 
@@ -292,7 +359,7 @@ This section is normative for residual honesty of this document. Silence about a
 2. The Carbonado Network Protocol has no numbered specification and no assigned number. This document does not create a Carbonado file.
 3. The Surmount Systems System Prompt has no assigned number.
 4. `TOON` in this specification is the notation the product names through `util/toon`. The publisher specification is Token-Oriented Object Notation, Version 4.4, Working Draft, at https://github.com/toon-format/spec (accessed: 2026-12-08). License is MIT. The latest tag on that git is `v4.4.0`, commit `d09c3d33e37389345a74bd96981eb96dd9be6c5e`. A Form 1 pin at `ref/toon` for that tag is the pin this document names. This repository does not add that submodule until the Operator gives an explicit git instruction. `ACP` in this specification is the Agent Client Protocol. Publisher git: https://github.com/agentclientprotocol/agent-client-protocol (accessed: 2026-12-08). The older URL https://github.com/zed-industries/agent-client-protocol serves that same repository. Informative origin: https://zed.dev/acp (title "Zed - Agent Client Protocol", accessed: 2026-12-08). License is Apache License 2.0. Site: https://agentclientprotocol.com/ . The latest tag on that git is `v1.23.1`. The pin commit is `791a6153d3299e40d4e86e3a92e2e336c0ea7e77`. A Form 1 pin at `ref/acp` for that tag is the pin this document names. This repository does not add that submodule until the Operator gives an explicit git instruction. Product paths `app/acp_handler` and `session/acp_session_impl` remain. Whether `util/toon` implements `TOON` Version 4.4 is unverified. Whether crate `agent-client-protocol` 5.6.1 implements tag `v1.23.1` is unverified. That crate version is not the protocol tag. Those four facts are Clause 6.6 items 13 to 16.
-5. Specification 0016 is [0016_Structured_Hierarchical_Subagents.md](0016_Structured_Hierarchical_Subagents.md). Specification 0017 is [0017_Schedula.md](0017_Schedula.md). This document does not assign those numbers and does not rewrite those files.
+5. Specification 0016 is [0016_Structured_Hierarchical_Subagents.md](0016_Structured_Hierarchical_Subagents.md). Specification 0017 is [0017_Schedula.md](0017_Schedula.md). Specification 0018 is [0018_Surmount_App.md](0018_Surmount_App.md). This document does not assign those numbers and does not rewrite those files. A conforming Surmount App is not claimed.
 6. The source was a private draft that is not part of this repository.
 
 ### 6.2 Work this repository does not record as done
@@ -316,7 +383,7 @@ This section is normative for residual honesty of this document. Silence about a
 3. When `bus.readonly` is true, `interject`, `queue`, `approve`, and `deny` are rejected. `look`, `transcript`, `sessions`, `owns`, and `subscribe` are not act tier methods (Clause 4.4).
 4. `[bus] allow_act` defaults to false and `[bus] allow_approve` defaults to false. `approve` and `deny` require both keys. `interject` and `queue` require `allow_act` only (Clause 4.4).
 5. A session has at most 8 subscribers, one message is at most `64 KiB`, the ring holds 1024 events, and the listen backlog is 16. Those limits are specification choices, not measurements (Clause 4.2). The origin bound is 1. That bound is a specification choice (Clause 4.4).
-6. The socket wire schema is `TOON`. `rkyv` and `Cap'n Proto` were not selected.
+6. The socket wire schema is `postcard`. `TOON` remains a named alternative at the Model Context Protocol boundary and at the language model boundary. `rkyv` and `Cap'n Proto` were not selected.
 
 ### 6.5 Records this specification already states
 
@@ -345,6 +412,7 @@ Each item below is unspecified or unverified for the reason in that item. This s
 14. The Form 1 directory `ref/acp` is not in this repository. The publisher git is https://github.com/agentclientprotocol/agent-client-protocol (accessed: 2026-12-08), tag `v1.23.1`, pin commit `791a6153d3299e40d4e86e3a92e2e336c0ea7e77`. Informative origin: https://zed.dev/acp (title "Zed - Agent Client Protocol", accessed: 2026-12-08). The reason is that this repository does not add that submodule until the Operator gives an explicit git instruction. This is an open pin under [0000_spec.md](0000_spec.md) Clause 12.2, not a claim that no publisher exists.
 15. Whether `util/toon` implements `TOON` Version 4.4 is unverified. The reason is that this repository does not contain that product tree. This document does not go read another repository.
 16. Whether crate `agent-client-protocol` 5.6.1 implements tag `v1.23.1` is unverified. That crate version is not the protocol tag. The reason is that this repository does not contain that crate pin as a proof. This document does not go read another repository.
+17. Directory `ref/postcard` is not on disk as Form 1 and is not on disk as Form 2. This repository does not keep a git submodule or a local publisher copy at that path. The publisher git is https://github.com/jamesmunns/postcard (accessed: 2026-12-25). The reason is that this repository does not add that pin until the Operator gives an explicit git instruction. This is an open pin under [0000_spec.md](0000_spec.md) Clause 12.2, not a claim that no publisher exists.
 
 ### 6.7 Sentences in other numbered specifications
 
@@ -364,6 +432,8 @@ Records the session bus as numbered specification 0015 with file name `0015_Sess
 On 2026-12-09, records that the socket wire schema is `TOON`, with a 4 byte unsigned big endian length prefix, a payload cap of `64 KiB`, UTF-8 payloads, and a bad frame closing that connection. Records that the stale "no separate publisher specification" sentences for `TOON` and `ACP` were corrected, that the `TOON` publisher (Version 4.4, tag `v4.4.0`) and the `ACP` publisher (tag `v1.23.1`) plus the Zed origin page https://zed.dev/acp are named, and that Clause 6.6 items 12 to 16 were added. Records that this wire choice would be a SemVer MAJOR change under [0000_spec.md](0000_spec.md) Clause 13.1, and that the version line follows operator order in Clause 13.2 unless that order is lifted. A conforming session bus program is not claimed.
 
 On 2026-12-10, records that the version summary names a live text user interface session on a local socket, that the opening scope sentence names that same live text user interface session without a product suffix in ordinary prose, and that the residual crate version sentence names the product `grok-oss` as a code token, so American English spelling does not report a misspelled product suffix. A conforming session bus program is not claimed.
+
+On 2026-12-25, records that the socket wire schema is `postcard`, that `TOON` remains a named alternative at the Model Context Protocol boundary and at the language model boundary, that a `fleet-probe` envelope is owned here with the frozen `delta` fields named in Clause 4.17, that a `headless` `L1` daemon is specified in Clause 4.18, that tokens as they arrive are specified in Clause 4.19, that a `wire-inspector` is specified in Clause 4.20, that host examples name a shared host and a dedicated agent user and do not name a laptop, and that Clause 6.6 item 17 records `ref/postcard` as not Form 1 and not Form 2. Records that this wire choice would be a SemVer MAJOR change under [0000_spec.md](0000_spec.md) Clause 13.1, and that the version line follows operator order in Clause 13.2 unless that order is lifted. A conforming session bus program is not claimed.
 
 No prior public release of this specification exists.
 

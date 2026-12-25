@@ -30,6 +30,7 @@ import «0014_Anunnaki_Encoding»
 import «0015_Session_Bus»
 import «0016_Structured_Hierarchical_Subagents»
 import «0017_Schedula»
+import «0018_Surmount_App»
 
 open LineEncodings
 
@@ -157,7 +158,14 @@ def compiledEncodings : Array EncodedSpec :=
       «0017_Schedula».proofModuleName
       «0017_Schedula».markedAsSpecEncoding
       «0017_Schedula».markedAsProof
-      «0017_Schedula».encodedLines
+      «0017_Schedula».encodedLines,
+    ofSpec «0018_Surmount_App».specNumber
+      «0018_Surmount_App».specFileName
+      «0018_Surmount_App».siblingEncodingFileName
+      «0018_Surmount_App».proofModuleName
+      «0018_Surmount_App».markedAsSpecEncoding
+      «0018_Surmount_App».markedAsProof
+      «0018_Surmount_App».encodedLines
   ]
 
 def main (args : List String) : IO UInt32 := do

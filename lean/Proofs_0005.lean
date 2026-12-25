@@ -43,7 +43,7 @@ theorem mash_hidden_split_is_false :
 
 theorem mash_is_false : markedAsProof = false := rfl
 
-theorem encoded_size : encodedLines.size = 1764 := by
+theorem encoded_size : encodedLines.size = 1819 := by
   native_decide
 
 theorem line_count_is_size : lineCount = encodedLines.size := rfl
@@ -62,7 +62,77 @@ theorem first_line_in_array :
 def mentions (needle : String) : Bool :=
   encodedLines.any fun l => !((l.text.splitOn needle).length == 1)
 
+/-- First encoded-line index whose full text equals `needle`, or `encodedLines.size`. -/
+def firstIndexOf (needle : String) : Nat :=
+  match encodedLines.findIdx? (fun l => l.text == needle) with
+  | some i => i
+  | none => encodedLines.size
+
 theorem contains_a1_heading : mentions "### A_1 `ABI`" = true := by
+  native_decide
+
+theorem contains_c25_curation : mentions "### C_25 `curation`" = true := by
+  native_decide
+
+theorem contains_l5_leaderboards : mentions "### L_5 `leaderboards`" = true := by
+  native_decide
+
+theorem contains_n10_npu : mentions "### N_10 `NPU`" = true := by
+  native_decide
+
+theorem contains_n11_nul : mentions "### N_11 `NUL`" = true := by
+  native_decide
+
+theorem n10_npu_heading_before_n11_nul :
+    firstIndexOf "### N_10 `NPU`" < firstIndexOf "### N_11 `NUL`" := by
+  native_decide
+
+theorem contains_o3_opentimestamps : mentions "### O_3 `OpenTimeStamps`" = true := by
+  native_decide
+
+theorem contains_p8_pluggable : mentions "### P_8 `pluggable`" = true := by
+  native_decide
+
+theorem contains_r21_ryzen : mentions "### R_21 `Ryzen`" = true := by
+  native_decide
+
+theorem contains_t6_tokelau : mentions "### T_6 `Tokelau`" = true := by
+  native_decide
+
+theorem contains_t12_toolchain : mentions "### T_12 `toolchain`" = true := by
+  native_decide
+
+theorem contains_u1_ui : mentions "### U_1 `UI`" = true := by
+  native_decide
+
+theorem contains_f15_frobenius : mentions "### F_15 `Frobenius`" = true := by
+  native_decide
+
+theorem contains_m15_multiplicity : mentions "### M_15 `multiplicity`" = true := by
+  native_decide
+
+theorem omits_f16_heading : mentions "### F_16 `" = false := by
+  native_decide
+
+theorem omits_m16_heading : mentions "### M_16 `" = false := by
+  native_decide
+
+theorem omits_toolchain_second_casing : mentions "### T_12 `Toolchain`" = false := by
+  native_decide
+
+theorem omits_iced_heading : mentions "`Iced`" = false := by
+  native_decide
+
+theorem omits_vello_heading : mentions "`Vello`" = false := by
+  native_decide
+
+theorem omits_wgpu_heading : mentions "`wgpu`" = false := by
+  native_decide
+
+theorem omits_samply_heading : mentions "`samply`" = false := by
+  native_decide
+
+theorem omits_divan_heading : mentions "`Divan`" = false := by
   native_decide
 
 end Proofs_0005

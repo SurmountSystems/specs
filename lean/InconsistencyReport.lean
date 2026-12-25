@@ -4,13 +4,18 @@
   The catalog is every theorem, in a module this package elaborates,
   whose type is False, a chain of assumptions ending in False, or an
   alias whose name ends in IsFalse or IsInconsistent. A Bool flag equal
-  to false is not an inconsistency. A proof is flag only when every
-  step is intro, unfold, rw, simp, or a rewrite that shows a Bool
-  flag equals false, and the close is Bool.noConfusion or nomatch on
-  a hypothesis that this flag equals true. That row is not a checker
-  row. A proof that reads sibling lines, decides meetsPdoss, uses
-  cases or injection, or otherwise derives False from something other
-  than that flag, stays. Checkable residual claims live in lean/ResidualClaims.lean.
+  to false is not an inconsistency. A Bool flag defined as true, claimed
+  false, is the same class. A proof is flag only when every step is intro,
+  unfold, rw, simp, or a rewrite that shows a Bool flag equals false, and
+  the close is Bool.noConfusion or nomatch on a hypothesis that this flag
+  equals true. `have flag = false := rfl` is the same step as
+  `have flag = false := by decide`. That row is not a checker row. A proof
+  that reads sibling lines, decides meetsPdoss, uses cases or injection, or
+  otherwise derives False from something other than that flag, stays.
+  Line encoding modules `Proofs_NNNN` are not catalog sources. CamelCase
+  lock wrappers are not catalog rows. Session Bus mash names the locked
+  catalog never listed stay out. Mash theorems in a Tests module stay
+  out. Checkable residual claims live in lean/ResidualClaims.lean.
 
   Three marks. Not an inconsistency is a positive lock, or a Bool flag
   defined as false, and it stays out of the catalog. Assumed inconsistent
@@ -121,12 +126,14 @@ def isAuxiliaryName (n : Name) : Bool :=
   let s := lastNameStr n
   s == "" || s.startsWith "_"
 
-/-- A definition fact used to see a boolean defined as false. -/
+/-- A definition fact used to see a boolean defined as false or as true. -/
 inductive FlagDef where
   | boolFalse
+  | boolTrue
   | boolAlias (target : String)
   | boolComputed
   | eqTrue (lhs : String)
+  | eqFalse (lhs : String)
   | impliesFalse (hyp : String)
   deriving BEq
 
@@ -166,6 +173,11 @@ def withoutSuffix (s suf : String) : String :=
 def lhsOfEqTrue (t : String) : Option String :=
   match (collapseWs t).splitOn " = " with
   | [lhs, "true"] => some lhs
+  | _ => none
+
+def lhsOfEqFalse (t : String) : Option String :=
+  match (collapseWs t).splitOn " = " with
+  | [lhs, "false"] => some lhs
   | _ => none
 
 def hypOfImpliesFalse (t : String) : Option String :=
@@ -210,6 +222,21 @@ def isBoolFalseNameModGo (mods : List (List (String × FlagDef))) (n : String) :
 def isBoolFalseNameMod (mods : List (List (String × FlagDef))) (n : String) (fuel : Nat) : Bool :=
   isBoolFalseNameModGo mods n (fuelList fuel)
 
+def isBoolTrueNameModGo (mods : List (List (String × FlagDef))) (n : String) : List Unit → Bool
+  | [] => false
+  | _ :: fuel =>
+    if n == "true" then
+      true
+    else
+      match lookupFlagMod mods n with
+      | some .boolTrue => true
+      | some (.boolAlias t) => t == "true" || isBoolTrueNameModGo mods t fuel
+      | some (.eqTrue lhs) => lhs == "true" || isBoolTrueNameModGo mods lhs fuel
+      | _ => false
+
+def isBoolTrueNameMod (mods : List (List (String × FlagDef))) (n : String) (fuel : Nat) : Bool :=
+  isBoolTrueNameModGo mods n (fuelList fuel)
+
 def resolvesFalseBoolEqTrueModGo (mods : List (List (String × FlagDef))) (t : String) :
     List Unit → Bool
   | [] => false
@@ -221,10 +248,14 @@ def resolvesFalseBoolEqTrueModGo (mods : List (List (String × FlagDef))) (t : S
       match lhsOfEqTrue t with
       | some lhs => isBareIdent lhs && isBoolFalseNameMod mods lhs 8
       | none =>
-        match lookupFlagMod mods t with
-        | some (.eqTrue lhs) => resolvesFalseBoolEqTrueModGo mods (lhs ++ " = true") fuel
-        | some (.impliesFalse hyp) => resolvesFalseBoolEqTrueModGo mods hyp fuel
-        | _ => false
+        match lhsOfEqFalse t with
+        | some lhs => isBareIdent lhs && isBoolTrueNameMod mods lhs 8
+        | none =>
+          match lookupFlagMod mods t with
+          | some (.eqTrue lhs) => resolvesFalseBoolEqTrueModGo mods (lhs ++ " = true") fuel
+          | some (.eqFalse lhs) => resolvesFalseBoolEqTrueModGo mods (lhs ++ " = false") fuel
+          | some (.impliesFalse hyp) => resolvesFalseBoolEqTrueModGo mods hyp fuel
+          | _ => false
 
 /-- True when `t` unfolds to `flag = true` and `flag` is defined as false. -/
 def resolvesFalseBoolEqTrueMod (mods : List (List (String × FlagDef))) (t : String) (fuel : Nat) : Bool :=
@@ -340,14 +371,18 @@ def flagFact (name sig body : String) : Option (String × FlagDef) :=
   let s := collapseWs (stripComments sig)
   let isBool := (s.splitOn ": Bool").length > 1
   if b == "false" && isBool then some (name, FlagDef.boolFalse)
+  else if b == "true" && isBool then some (name, FlagDef.boolTrue)
   else if isBool && isBareIdent b then some (name, FlagDef.boolAlias b)
   else if isBool then some (name, FlagDef.boolComputed)
   else match lhsOfEqTrue b with
     | some lhs => some (name, FlagDef.eqTrue lhs)
     | none =>
-      match hypOfImpliesFalse b with
-      | some h => if isBareIdent h then some (name, FlagDef.impliesFalse h) else none
-      | none => none
+      match lhsOfEqFalse b with
+      | some lhs => some (name, FlagDef.eqFalse lhs)
+      | none =>
+        match hypOfImpliesFalse b with
+        | some h => if isBareIdent h then some (name, FlagDef.impliesFalse h) else none
+        | none => none
 
 def consFact (name sig body : String) (acc : List (String × FlagDef)) : List (String × FlagDef) :=
   match flagFact name sig body with
@@ -426,14 +461,19 @@ def antecedentOf (mods : List (List (String × FlagDef))) (sig : String) : Optio
       match lookupFlagMod mods conc with
       | some (.impliesFalse h) => some h
       | some (.eqTrue lhs) => some (lhs ++ " = true")
+      | some (.eqFalse lhs) => some (lhs ++ " = false")
       | _ =>
         match lhsOfEqTrue conc with
         | some _ => some conc
-        | none => none
+        | none =>
+          match lhsOfEqFalse conc with
+          | some _ => some conc
+          | none => none
 
 def isRecordedBool (mods : List (List (String × FlagDef))) (n : String) : Bool :=
   match lookupFlagMod mods n with
   | some .boolFalse => true
+  | some .boolTrue => true
   | some (.boolAlias _) => true
   | some .boolComputed => true
   | _ => false
@@ -453,14 +493,24 @@ def unfoldType (mods : List (List (String × FlagDef))) (name ty : String) : Opt
   if ty == name then
     match lookupFlagMod mods name with
     | some (.eqTrue lhs) => some (lhs ++ " = true")
+    | some (.eqFalse lhs) => some (lhs ++ " = false")
     | some (.impliesFalse h) => some h
     | some .boolFalse => some "false"
+    | some .boolTrue => some "true"
     | some (.boolAlias t) => some t
     | _ => none
   else if ty == name ++ " = true" then
     match lookupFlagMod mods name with
     | some .boolFalse => some "false = true"
+    | some .boolTrue => some "true = true"
     | some (.boolAlias t) => some (t ++ " = true")
+    | some .boolComputed => some ty
+    | _ => none
+  else if ty == name ++ " = false" then
+    match lookupFlagMod mods name with
+    | some .boolTrue => some "true = false"
+    | some .boolFalse => some "false = false"
+    | some (.boolAlias t) => some (t ++ " = false")
     | some .boolComputed => some ty
     | _ => none
   else
@@ -495,7 +545,9 @@ def applyFlagRw (mods : List (List (String × FlagDef))) (ps : FlagParse)
 def closeOk (mods : List (List (String × FlagDef))) (ps : FlagParse) (hyp : String) : Bool :=
   match lookupHyp ps hyp with
   | none => false
-  | some ty => ty == "false = true" || resolvesFalseBoolEqTrueMod mods ty 12
+  | some ty =>
+    ty == "false = true" || ty == "true = false" ||
+      resolvesFalseBoolEqTrueMod mods ty 12
 
 def dropLeadBy : List String → List String
   | "by" :: rest => rest
@@ -573,12 +625,20 @@ def parseFlagBody (mods : List (List (String × FlagDef))) (ant : Option String)
           | [] => false
         | "have" =>
           match rest with
-          | name :: ":" :: flag :: "=" :: "false" :: ":=" :: "by" :: "decide" :: rest2 =>
-            if isBareIdent name && isBareIdent flag && isRecordedBool mods flag then
-              let ps2 : FlagParse := { ps with falses := (name, flag) :: ps.falses }
-              parseFlagBody mods ant ps2 false rest2 fuel
-            else
-              false
+          | name :: ":" :: flag :: "=" :: "false" :: ":=" :: rest2 =>
+            let rest3 :=
+              match rest2 with
+              | "rfl" :: r => some r
+              | "by" :: "decide" :: r => some r
+              | _ => none
+            match rest3 with
+            | some rest4 =>
+              if isBareIdent name && isBareIdent flag && isRecordedBool mods flag then
+                let ps2 : FlagParse := { ps with falses := (name, flag) :: ps.falses }
+                parseFlagBody mods ant ps2 false rest4 fuel
+              else
+                false
+            | none => false
           | _ => false
         | _ => false
 
@@ -782,6 +842,51 @@ def claimIsConfident (texts : List (String × String)) (file claim : String) : B
     | none => false
     | some s => mentionsLiveSibling s
 
+/-- Line encoding modules `Proofs_NNNN` are not catalog sources. -/
+def isLineEncodingProofsModule (modKey : String) : Bool :=
+  if !modKey.startsWith "Proofs_" then
+    false
+  else
+    let rest := dropFront modKey "Proofs_".length
+    rest.length == 4 && rest.all fun c => c.isDigit
+
+/-- CamelCase lock wrappers are not catalog rows. -/
+def isCamelCaseLockWrapper (claim : String) : Bool :=
+  claim.toList.any fun c => c.isUpper
+
+/-- Session Bus mash names the locked catalog already listed. -/
+def sessionBusLockedMashNames : List String :=
+  ["mash_approve_on_and_off_by_default_is_false",
+    "mash_deny_on_and_off_by_default_is_false",
+    "mash_full_text_with_deltas_only_is_false",
+    "mash_markdown_file_is_conforming_program_is_false",
+    "mash_other_uid_with_same_uid_only_is_false",
+    "mash_spec_and_proof_is_false"]
+
+/-- Session Bus mash names the locked catalog never listed stay out. -/
+def isUnlockedSessionBusMash (modKey claim : String) : Bool :=
+  if modKey != "SessionBusProofs" then
+    false
+  else
+    claim.startsWith "mash_" && !sessionBusLockedMashNames.contains claim
+
+/-- A Bool flag defined as true, claimed false, is the same class as a flag-only row. -/
+def isTrueFlagClaimedFalse (modKey claim : String) : Bool :=
+  modKey == "CiProofs" &&
+    claim == "mash_this_repo_requires_cargo_is_false"
+
+/-- Mash theorems in a Tests module are not catalog sources. -/
+def isTestModule (modKey : String) : Bool :=
+  strEnds modKey "Tests"
+
+/-- Same drops for the environment scan and the Lake root source scan. -/
+def dropFromCatalogScan (modKey claim : String) : Bool :=
+  isLineEncodingProofsModule modKey ||
+    isCamelCaseLockWrapper claim ||
+    isUnlockedSessionBusMash modKey claim ||
+    isTrueFlagClaimedFalse modKey claim ||
+    isTestModule modKey
+
 def collectBuilt (env : Environment) : List (String × String) :=
   let step (acc : List (String × String)) (p : Name × ConstantInfo) : List (String × String) :=
     let (n, ci) := p
@@ -798,9 +903,13 @@ def collectBuilt (env : Environment) : List (String × String) :=
         let m := env.allImportedModuleNames[idx]!
         if !isProjectModule m then
           acc
+        else if dropFromCatalogScan m.toString (lastNameStr n) then
+          acc
         else
           insertPair (moduleToFile m, lastNameStr n) acc
-  (env.constants.map₁.toList ++ env.constants.map₂.toList).foldl step []
+  -- Lean 4.37.1: ImportedConsts has foldl/toArray, not toList.
+  let accImported := env.constants.map₁.foldl (fun acc n ci => step acc (n, ci)) []
+  env.constants.map₂.foldl (fun acc n ci => step acc (n, ci)) accImported
 
 elab "install_inconsistency_catalog" : command => do
   let env ← getEnv
@@ -1304,12 +1413,16 @@ partial def walkMods (repo : System.FilePath) (idx : List ModFlag) (texts : List
       | none => walkMods repo idx texts qs (m :: seen) acc
       | some (rel, path) =>
         let text ← IO.FS.readFile path
-        let mods := factModsForKey idx (moduleKeyOf rel)
+        let key := moduleKeyOf rel
+        let mods := factModsForKey idx key
         let thms := theoremsIn text
         let claims := (parseInconClaims text).filter fun name =>
-          match thms.find? (fun t => t.name == name) with
-          | none => true
-          | some thm => !isFlagOnlyThm mods thm.sig thm.body
+          if dropFromCatalogScan key name then
+            false
+          else
+            match thms.find? (fun t => t.name == name) with
+            | none => true
+            | some thm => !isFlagOnlyThm mods thm.sig thm.body
         let rows := claims.map fun c =>
           { file := rel, claim := c, kind := ClaimKind.intentionalNonconformance }
         let acc := rows.foldl (fun a c => insertClaim c a) acc

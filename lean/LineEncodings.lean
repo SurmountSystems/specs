@@ -20,8 +20,9 @@
   `lean/CiSpec.lean`, `lean/BeastDbSpec.lean`, `lean/SssssSpec.lean`,
   `lean/SystemsLeanSpec.lean`, `lean/LeanMachineSpec.lean`,
   `lean/AnunnakiSpec.lean`, `lean/SessionBusSpec.lean`,
-  `lean/HierarchicalSubagentsSpec.lean`, and
-  `lean/SchedulaSpec.lean`
+  `lean/HierarchicalSubagentsSpec.lean`,
+  `lean/SchedulaSpec.lean`, and
+  `lean/SurmountAppSpec.lean`
   SHALL NOT contain those leftover phrases. That scan uses
   `Cate.leftoverUnstackPhrases` and `SpecCheck.checkLeftoverUnstack`.
   It is a floor, not a complete English checker. The same comment
@@ -353,7 +354,8 @@ def meaningSpecEncodingRelPaths : Array String :=
     "lean/LeanMachineSpec.lean", "lean/AnunnakiSpec.lean",
     "lean/SessionBusSpec.lean",
     "lean/HierarchicalSubagentsSpec.lean",
-    "lean/SchedulaSpec.lean"]
+    "lean/SchedulaSpec.lean",
+    "lean/SurmountAppSpec.lean"]
 
 def leftoverUnstackPhrasesAreCate : Bool :=
   SpecCheck.leftoverUnstackPhrases == Cate.leftoverUnstackPhrases

@@ -158,6 +158,9 @@ inductive NodeKind where
   | sourceNote
   | skill
   | otherCited
+  | repo
+  | toolchain
+  | upgradeWave
   deriving DecidableEq, Repr, BEq
 
 inductive EdgeKind where
@@ -165,12 +168,18 @@ inductive EdgeKind where
   | cites
   | siblingEncoding
   | pin
+  | usesToolchain
+  | tracksUpgrade
+  | blocks
   deriving DecidableEq, Repr, BEq
 
+/-- Clause 4.2 node record is identity, kind, path, metadata. `name` is a Lean label only. Encode does not write it. Decode yields the empty string. -/
 structure Node where
   id : Nat
   kind : NodeKind
   path : String
+  metadata : String
+  name : String := ""
   deriving DecidableEq, Repr, BEq
 
 structure Edge where
@@ -179,7 +188,7 @@ structure Edge where
   kind : EdgeKind
   deriving DecidableEq, Repr, BEq
 
-/-- Clause 3.5 node kinds as CompactSize codes, one based. -/
+/-- Node kinds as CompactSize codes, one based. Codes 1 through 6 are the live file kinds. Codes 7 through 9 are repo, toolchain, and upgradeWave. -/
 def nodeKindCode : NodeKind → Nat
   | .numberedSpec => 1
   | .siblingEncoding => 2
@@ -187,6 +196,9 @@ def nodeKindCode : NodeKind → Nat
   | .sourceNote => 4
   | .skill => 5
   | .otherCited => 6
+  | .repo => 7
+  | .toolchain => 8
+  | .upgradeWave => 9
 
 def nodeKindOfCode (n : Nat) : Option NodeKind :=
   match n with
@@ -196,14 +208,20 @@ def nodeKindOfCode (n : Nat) : Option NodeKind :=
   | 4 => some .sourceNote
   | 5 => some .skill
   | 6 => some .otherCited
+  | 7 => some .repo
+  | 8 => some .toolchain
+  | 9 => some .upgradeWave
   | _ => none
 
-/-- Clause 3.5 edge kinds as CompactSize codes, one based. -/
+/-- Edge kinds as CompactSize codes, one based. Codes 1 through 4 are the live relationship kinds. Codes 5 through 7 are usesToolchain, tracksUpgrade, and blocks. -/
 def edgeKindCode : EdgeKind → Nat
   | .link => 1
   | .cites => 2
   | .siblingEncoding => 3
   | .pin => 4
+  | .usesToolchain => 5
+  | .tracksUpgrade => 6
+  | .blocks => 7
 
 def edgeKindOfCode (n : Nat) : Option EdgeKind :=
   match n with
@@ -211,6 +229,9 @@ def edgeKindOfCode (n : Nat) : Option EdgeKind :=
   | 2 => some .cites
   | 3 => some .siblingEncoding
   | 4 => some .pin
+  | 5 => some .usesToolchain
+  | 6 => some .tracksUpgrade
+  | 7 => some .blocks
   | _ => none
 
 def pathIsAscii (s : String) : Bool :=
@@ -231,11 +252,25 @@ def takeBytes (n : Nat) (bs : List UInt8) : Option (List UInt8 × List UInt8) :=
     | some (xs, tail) => some (b :: xs, tail)
   | _ + 1, [] => none
 
+def encodeLenBytes (s : String) : List UInt8 :=
+  encodeCompactSize (bytesOfString s).length ++ bytesOfString s
+
+def decodeAsciiField (bs : List UInt8) : Option (String × List UInt8) :=
+  match decodeCompactSize bs with
+  | none => none
+  | some (len, rest) =>
+    match takeBytes len rest with
+    | none => none
+    | some (raw, tail) =>
+      let s := stringOfBytes raw
+      if pathIsAscii s then some (s, tail) else none
+
+/-- Node record: identity, kind, path length and bytes, then metadata length and bytes. Empty metadata is CompactSize 0. `name` is not in this node record. -/
 def encodeNode (n : Node) : List UInt8 :=
   encodeCompactSize n.id ++
     encodeCompactSize (nodeKindCode n.kind) ++
-    encodeCompactSize (bytesOfString n.path).length ++
-    bytesOfString n.path
+    encodeLenBytes n.path ++
+    encodeLenBytes n.metadata
 
 def decodeNode (bs : List UInt8) : Option (Node × List UInt8) :=
   match decodeCompactSize bs with
@@ -247,17 +282,15 @@ def decodeNode (bs : List UInt8) : Option (Node × List UInt8) :=
       match nodeKindOfCode kindN with
       | none => none
       | some kind =>
-        match decodeCompactSize bs2 with
+        match decodeAsciiField bs2 with
         | none => none
-        | some (len, bs3) =>
-          match takeBytes len bs3 with
+        | some (path, bs3) =>
+          match decodeAsciiField bs3 with
           | none => none
-          | some (pbs, rest) =>
-            let path := stringOfBytes pbs
-            if pathIsAscii path then
-              some ({ id := id, kind := kind, path := path }, rest)
-            else
-              none
+          | some (metadata, rest) =>
+            some
+              ({ id := id, kind := kind, path := path, metadata := metadata,
+                  name := "" }, rest)
 
 def encodeEdge (e : Edge) : List UInt8 :=
   encodeCompactSize e.src ++
@@ -313,6 +346,9 @@ def edgeEndpointsExist (nodes : List Node) (edges : List Edge) : Bool :=
 def pathsAreAscii (nodes : List Node) : Bool :=
   nodes.all (fun n => pathIsAscii n.path)
 
+def metadataAreAscii (nodes : List Node) : Bool :=
+  nodes.all (fun n => pathIsAscii n.metadata)
+
 /-- Incoming count for `v`. -/
 def inDegree (edges : List (Nat × Nat)) (v : Nat) : Nat :=
   (edges.filter (fun e => e.2 == v)).length
@@ -336,11 +372,12 @@ def kahnCount (fuel : Nat) (nodes : List Nat) (edges : List (Nat × Nat)) : Nat 
 def isDag (nodes : List Nat) (edges : List (Nat × Nat)) : Bool :=
   kahnCount (nodes.length + 1) nodes edges == nodes.length
 
-/-- Encoded graph laws: unique ids, existing endpoints, ASCII paths, DAG. -/
+/-- Encoded graph laws: unique ids, existing endpoints, ASCII paths, ASCII metadata, DAG. -/
 def graphOk (nodes : List Node) (edges : List Edge) : Bool :=
   nodesHaveUniqueIds nodes &&
     edgeEndpointsExist nodes edges &&
     pathsAreAscii nodes &&
+    metadataAreAscii nodes &&
     isDag (nodeIds nodes) (edgePairs edges)
 
 def encodeGraph (nodes : List Node) (edges : List Edge) : Option (List UInt8) :=
@@ -535,10 +572,36 @@ def wrongMagicEmpty : List UInt8 :=
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] ++ [0, 0]
 
 def fixtureNode0 : Node :=
-  { id := 0, kind := .numberedSpec, path := "0000_spec.md" }
+  { id := 0, kind := .numberedSpec, path := "0000_spec.md", metadata := "" }
 
 def fixtureNode5 : Node :=
-  { id := 1, kind := .numberedSpec, path := "0005_CATE.md" }
+  { id := 1, kind := .numberedSpec, path := "0005_CATE.md", metadata := "" }
+
+/-- A repo node with nonempty ASCII metadata. Empty metadata is CompactSize 0; this fixture is not that case. -/
+def fixtureNodeMeta : Node :=
+  { id := 2, kind := .repo, path := "iso", metadata := "wave9" }
+
+/-- Golden Clause 4.2 bytes for `fixtureNodeMeta`: identity 2, kind 7, path `iso`, then metadata `wave9`. -/
+def fixtureNodeMetaBytes : List UInt8 :=
+  [2, 7, 3] ++ bytesOfString "iso" ++ [5] ++ bytesOfString "wave9"
+
+def fixtureToolchainNode : Node :=
+  { id := 3, kind := .toolchain, path := "lean4", metadata := "" }
+
+def fixtureUpgradeWaveNode : Node :=
+  { id := 4, kind := .upgradeWave, path := "wave", metadata := "n9" }
+
+def fixtureNewKindNodes : List Node :=
+  [fixtureNodeMeta, fixtureToolchainNode, fixtureUpgradeWaveNode]
+
+def fixtureNewKindEdges : List Edge :=
+  [{ src := 2, dst := 3, kind := .usesToolchain },
+    { src := 2, dst := 4, kind := .tracksUpgrade },
+    { src := 4, dst := 3, kind := .blocks }]
+
+def fixtureNewKindLoop : List Edge :=
+  [{ src := 2, dst := 3, kind := .usesToolchain },
+    { src := 3, dst := 2, kind := .blocks }]
 
 def fixtureChain : List Edge :=
   [{ src := 0, dst := 1, kind := .cites }]
@@ -549,7 +612,8 @@ def fixtureLoop : List Edge :=
 
 /-- Two numbered specification nodes that reuse identity 0. Clause 4.2. -/
 def duplicateIdNodes : List Node :=
-  [fixtureNode0, { id := 0, kind := .numberedSpec, path := "0005_CATE.md" }]
+  [fixtureNode0,
+    { id := 0, kind := .numberedSpec, path := "0005_CATE.md", metadata := "" }]
 
 /-- An edge whose destination identity is not in the node list. Clause 4.2. -/
 def missingEndpointEdges : List Edge :=
@@ -557,7 +621,19 @@ def missingEndpointEdges : List Edge :=
 
 /-- A node whose path contains a byte at or above 128. Clause 4.2. -/
 def nonAsciiPathNode : Node :=
-  { id := 0, kind := .numberedSpec, path := String.singleton (Char.ofNat 128) }
+  { id := 0, kind := .numberedSpec, path := String.singleton (Char.ofNat 128),
+    metadata := "" }
+
+/-- A node whose metadata contains a byte at or above 128. Clause 4.2. -/
+def nonAsciiMetadataNode : Node :=
+  { id := 0, kind := .numberedSpec, path := "0000_spec.md",
+    metadata := String.singleton (Char.ofNat 128) }
+
+/-- Bytes of `fixtureNode0` that stop after path. Metadata is required, so decode rejects this. -/
+def oldNodeBytesWithoutMetadata : List UInt8 :=
+  encodeCompactSize fixtureNode0.id ++
+    encodeCompactSize (nodeKindCode fixtureNode0.kind) ++
+    encodeLenBytes fixtureNode0.path
 
 /-- Clause 6.1 withdrawn numbered names. Number 0009 is PDOSS. Unlicense remains the license. -/
 def unpublishedBasenames : List String :=

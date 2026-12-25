@@ -36,7 +36,8 @@
   Machine. Number 0014 is Anunnaki Encoding. Number 0015 is the
   session bus. Number 0016 is Structured Hierarchical Subagents. A conforming
   hierarchical subagent program is not claimed. Number 0017 is Schedula.
-  A conforming Schedula is not claimed. This sentence does not claim
+  A conforming Schedula is not claimed. Number 0018 is Surmount App.
+  A conforming Surmount App is not claimed. This sentence does not claim
   that the gate passed.
 -/
 
@@ -77,6 +78,7 @@ import HierarchicalSubagentsSpec
 import HierarchicalSubagentsProofs
 import SpecInteractionsProofs
 import SchedulaSpec
+import SurmountAppSpec
 import «0010_Surmount_Systems»
 import «0009_PDOSS»
 import «0011_Surmount_Systems_Tech_Tree»
@@ -86,6 +88,7 @@ import «0014_Anunnaki_Encoding»
 import «0015_Session_Bus»
 import «0016_Structured_Hierarchical_Subagents»
 import «0017_Schedula»
+import «0018_Surmount_App»
 import «0002_Systems_Lean»
 import «0007_CI»
 import SystemsLeanSpec
@@ -128,6 +131,9 @@ def hierarchicalSubagentsSpecNumber : Nat := 16
 
 /-- Identity of numbered specification 0017. -/
 def schedulaSpecNumber : Nat := 17
+
+/-- Identity of numbered specification 0018. -/
+def surmountAppSpecNumber : Nat := 18
 
 /-- Catalog ownership: CATE, specification 0005. Number 0009 is PDOSS. -/
 def vocabularySpecNumber : Nat := 5
@@ -287,6 +293,24 @@ theorem sibling_encoding_file_is_spec_0017 :
   rfl
 
 theorem schedula_is_not_0016 : schedulaSpecNumber ≠ 16 := by decide
+
+theorem surmount_app_is_0018 : surmountAppSpecNumber = 18 := rfl
+
+theorem sibling_encoding_file_is_spec_0018 :
+    «0018_Surmount_App».siblingEncodingFileName = "0018_Surmount_App.lean" :=
+  rfl
+
+theorem surmount_app_agrees_registry :
+    surmountAppSpecNumber = SpecRegistry.surmountAppSpecNumber :=
+  rfl
+
+theorem surmount_app_agrees_encoding :
+    surmountAppSpecNumber = SurmountAppSpec.specNumber :=
+  rfl
+
+theorem surmount_app_is_not_0017 : surmountAppSpecNumber ≠ 17 := by decide
+
+theorem schedula_is_not_0018 : schedulaSpecNumber ≠ 18 := by decide
 
 theorem vocabulary_is_0005 : vocabularySpecNumber = 5 := rfl
 
@@ -635,6 +659,35 @@ theorem number_seventeen_assignment_matches_published_file :
       numberSeventeenPublishedFileExists = true :=
   And.intro rfl rfl
 
+/-- The Operator assigned number 0018 to Surmount App. -/
+def numberEighteenAssignedToSurmountApp : Bool := true
+
+theorem number_eighteen_assigned_to_surmount_app :
+    numberEighteenAssignedToSurmountApp = true :=
+  rfl
+
+/--
+  True because the sibling line encoding names `0018_Surmount_App.md`
+  and that encoding's specification number is 18, and because
+  `SpecRegistry.surmountAppFileName` names the same file. This is not
+  a constant false while that file is in the tree. A conforming
+  Surmount App is not claimed.
+-/
+def numberEighteenPublishedFileExists : Bool :=
+  «0018_Surmount_App».specFileName == "0018_Surmount_App.md" &&
+    «0018_Surmount_App».specNumber == 18 &&
+    SpecRegistry.surmountAppFileName == "0018_Surmount_App.md"
+
+theorem number_eighteen_published_file_exists :
+    numberEighteenPublishedFileExists = true :=
+  rfl
+
+/-- Assignment of number 0018 and the published file both hold. -/
+theorem number_eighteen_assignment_matches_published_file :
+    numberEighteenAssignedToSurmountApp = true ∧
+      numberEighteenPublishedFileExists = true :=
+  And.intro rfl rfl
+
 theorem anunnaki_is_not_0015 : anunnakiSpecNumber ≠ 15 := by decide
 
 theorem surmount_is_not_0015 : surmountSpecNumber ≠ 15 := by decide
@@ -851,6 +904,10 @@ def companionMeaningModelsSplit : Bool :=
     !SchedulaSpec.liveContainsProofsOfThoseEncodings &&
     SchedulaSpec.markedAsSpecEncoding &&
     !SchedulaSpec.markedAsProof &&
+    SurmountAppSpec.liveContainsSpecEncodings &&
+    !SurmountAppSpec.liveContainsProofsOfThoseEncodings &&
+    SurmountAppSpec.markedAsSpecEncoding &&
+    !SurmountAppSpec.markedAsProof &&
     !FormalVibeficationSpec.conformingThisRepo
       FormalVibeficationSpec.mashedFixture
 
@@ -891,6 +948,13 @@ theorem schedula_companion_split :
       SchedulaSpec.liveContainsProofsOfThoseEncodings = false ∧
       SchedulaSpec.markedAsSpecEncoding = true ∧
       SchedulaSpec.markedAsProof = false :=
+  And.intro rfl (And.intro rfl (And.intro rfl rfl))
+
+theorem surmount_app_companion_split :
+    SurmountAppSpec.liveContainsSpecEncodings = true ∧
+      SurmountAppSpec.liveContainsProofsOfThoseEncodings = false ∧
+      SurmountAppSpec.markedAsSpecEncoding = true ∧
+      SurmountAppSpec.markedAsProof = false :=
   And.intro rfl (And.intro rfl (And.intro rfl rfl))
 
 /--
@@ -977,6 +1041,7 @@ def stackIntegrates : Bool :=
     SpecRegistry.publishedEntries.any (fun e => e.number == 15) &&
     SpecRegistry.publishedEntries.any (fun e => e.number == 16) &&
     SpecRegistry.publishedEntries.any (fun e => e.number == 17) &&
+    SpecRegistry.publishedEntries.any (fun e => e.number == 18) &&
     memexSpecNumber == SpecRegistry.memexSpecNumber &&
     MemexSpec.specNumber == SpecRegistry.memexSpecNumber &&
     SpecRegistry.anunnakiSpecNumber == 14 &&
@@ -998,6 +1063,11 @@ def stackIntegrates : Bool :=
     SchedulaSpec.specNumber == SpecRegistry.schedulaSpecNumber &&
     SchedulaSpec.schedulaSpecNumber ==
       SpecRegistry.schedulaSpecNumber &&
+    SpecRegistry.surmountAppSpecNumber == 18 &&
+    surmountAppSpecNumber == SpecRegistry.surmountAppSpecNumber &&
+    SurmountAppSpec.specNumber == SpecRegistry.surmountAppSpecNumber &&
+    SurmountAppSpec.surmountAppSpecNumber ==
+      SpecRegistry.surmountAppSpecNumber &&
     !VocabularySpec.numberNinePublished &&
     Cate.specNumber == SpecRegistry.cateSpecNumber &&
     Cate.ownsVocabularyCatalog &&
@@ -1173,6 +1243,16 @@ def stackIntegrates : Bool :=
     !SchedulaSpec.liveContainsProofsOfThoseEncodings &&
     SchedulaSpec.markedAsSpecEncoding &&
     !SchedulaSpec.markedAsProof &&
+    «0018_Surmount_App».specFileName == "0018_Surmount_App.md" &&
+    «0018_Surmount_App».siblingEncodingFileName == "0018_Surmount_App.lean" &&
+    !«0018_Surmount_App».markedAsProof &&
+    SurmountAppSpec.specNumber == 18 &&
+    !SurmountAppSpec.conformingSurmountAppClaimed &&
+    !SurmountAppSpec.productsClaimedReadyForUse &&
+    SurmountAppSpec.liveContainsSpecEncodings &&
+    !SurmountAppSpec.liveContainsProofsOfThoseEncodings &&
+    SurmountAppSpec.markedAsSpecEncoding &&
+    !SurmountAppSpec.markedAsProof &&
     !Ci.dumpTheoremsIntoNumberedMarkdown &&
     Sssss.leanMachineHasNumberedSpec &&
     Sssss.canonicalIntegration.conformingIntegration &&
@@ -1189,6 +1269,8 @@ def stackIntegrates : Bool :=
     numberSixteenPublishedFileExists &&
     numberSeventeenAssignedToSchedula &&
     numberSeventeenPublishedFileExists &&
+    numberEighteenAssignedToSurmountApp &&
+    numberEighteenPublishedFileExists &&
     !(anunnakiSpecNumber == 15) &&
     !(surmountSpecNumber == 15) &&
     !(anunnakiSpecNumber == 16) &&
@@ -1197,7 +1279,12 @@ def stackIntegrates : Bool :=
     !(anunnakiSpecNumber == 17) &&
     !(sessionBusSpecNumber == 17) &&
     !(hierarchicalSubagentsSpecNumber == 17) &&
-    !(surmountSpecNumber == 17)
+    !(surmountSpecNumber == 17) &&
+    !(anunnakiSpecNumber == 18) &&
+    !(sessionBusSpecNumber == 18) &&
+    !(hierarchicalSubagentsSpecNumber == 18) &&
+    !(schedulaSpecNumber == 18) &&
+    !(surmountSpecNumber == 18)
 
 theorem surmount_integrates : stackIntegrates = true := by
   native_decide

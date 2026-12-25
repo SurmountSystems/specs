@@ -4,6 +4,9 @@
   This module is not the specification. It imports SpecInteractions.
   One theorem states when an ordered pair is not an interaction.
   Numbered markdown remains the contract humans read.
+  Specification 0017 is not an edge.
+  Specification 0018 is likewise not an invented edge.
+  This file does not invent cited pairs for specification 0017 or specification 0018.
 -/
 
 import SpecInteractions

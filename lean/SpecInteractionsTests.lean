@@ -2,6 +2,8 @@
   Elaborates SpecInteractionsProofs so those proofs typecheck.
   This file does not copy theorems.
   Specification 0017 is not an edge.
+  Specification 0018 is likewise not an invented edge.
+  This file does not invent cited pairs for specification 0017 or specification 0018.
   This file does not claim that the gate passed.
 -/
 

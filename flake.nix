@@ -24,10 +24,10 @@
 			];
 			forAllSystems = nixpkgs.lib.genAttrs systems;
 
-			# Lean 4.36.0 tag v4.36.0 commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9.
-			# Mathlib v4.36.0 rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842 is its own derivation.
+			# Lean 4.37.1 tag v4.37.1 commit 6be762c4573d467cf3159beda61a8e74cc269a36.
+			# Mathlib v4.37.1 rev 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf is its own derivation.
 			# Companion hashes are github archive NAR hashes for those revs.
-			# The lean4 hash was checked this turn with nix flake prefetch.
+			# Pins come from v4371-toolchain-hash-l3.md. This lane did not prefetch.
 			leanBitsFor =
 				system:
 				let
@@ -52,62 +52,62 @@
 					lean4Src = fetchGh {
 						owner = "leanprover";
 						repo = "lean4";
-						rev = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9";
-						hash = "sha256-9SOI50OuqCknfsJGGpIyzaDRDGADqsJza+5iWbeFmzc=";
+						rev = "6be762c4573d467cf3159beda61a8e74cc269a36";
+						hash = "sha256-hQrGbXoGd6/j2taKTGeY3XQ+clK5YFHYPHoQhDgBZms=";
 					};
 					mathlibSrc = fetchGh {
 						owner = "leanprover-community";
 						repo = "mathlib4";
-						rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842";
-						hash = "sha256-t46meINvDzXsgZehrFNrjvxXuM+G/YC9/gVe5IMPjik=";
+						rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf";
+						hash = "sha256-6bvPrW7/U0eQlldkKh0hPyxIvKmQIEAE2VuZfFfifS0=";
 					};
 					plausibleSrc = fetchGh {
 						owner = "leanprover-community";
 						repo = "plausible";
-						rev = "054b228ce0ac61d767c6e71ba73a24728f191b72";
-						hash = "sha256-YMDN+GQ8Smv3NuEt73ihj/k/M9jxuZf5A9RoMZMa8yI=";
+						rev = "a8bf4891aaf66ddc65658bd750547a9bf92d24e9";
+						hash = "sha256-DHorlYSWyizvqKbUWr3PNp71u/TvGlAVQd9cCv6OdjU=";
 					};
 					leanSearchClientSrc = fetchGh {
 						owner = "leanprover-community";
 						repo = "LeanSearchClient";
-						rev = "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9";
-						hash = "sha256-ubo1aO48YAkqnj5unV/ioxtQzUoAQsCkRwCrpnfWxNw=";
+						rev = "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c";
+						hash = "sha256-vh/AnWZ/oSwj7BMdLFaRH02NtaLLwSu7Zmg91uST8aM=";
 					};
 					importGraphSrc = fetchGh {
 						owner = "leanprover-community";
 						repo = "import-graph";
-						rev = "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0";
-						hash = "sha256-4Wb7qnIbs1OJ1yI5km3kNKFXfVfWPwDP+H/UmaOFzto=";
+						rev = "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4";
+						hash = "sha256-5meSf2/s6uxGR4ASeKugiqrELxJg3JWZiOpqpmiL4QU=";
 					};
 					proofwidgetsSrc = fetchGh {
 						owner = "leanprover-community";
 						repo = "ProofWidgets4";
-						rev = "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203";
-						hash = "sha256-+BPCDJTZwPz+8p6mKy0c+W2QUErgGQF2RmQxcimxFCs=";
+						rev = "b73b2425e20b658d63cd5ae2ed30be6348834470";
+						hash = "sha256-HMx4RWZ6Vr9Y6/MEdY9H3Ze5s3dNsnjTRXegvKssSRw=";
 					};
 					aesopSrc = fetchGh {
 						owner = "leanprover-community";
 						repo = "aesop";
-						rev = "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a";
-						hash = "sha256-OU4rVvG7AzmhKco8hICBeOiec8I0VNHZnViIORNw/64=";
+						rev = "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2";
+						hash = "sha256-YqqSmoLdkw6KVgauWirXLRJCtMhkrxKs0pWUeWHVaC8=";
 					};
 					quote4Src = fetchGh {
 						owner = "leanprover-community";
 						repo = "quote4";
-						rev = "ff055a2fcc835935e0ae607339b455a5f5896b4b";
-						hash = "sha256-MiTFGuLXQ9boUPtOCrFR/xpT77RlgC1uIeYXweFrCc0=";
+						rev = "18f91fdfbd847b5caa9f53cab0431d61a070bb7e";
+						hash = "sha256-IphClrQZNOjCAUijNerLwEh+Rlvu7c0rR9dx5sNi8o4=";
 					};
 					batteriesSrc = fetchGh {
 						owner = "leanprover-community";
 						repo = "batteries";
-						rev = "b4b25a3886a16daacaf6615c2eea7170a6e8f458";
-						hash = "sha256-Czw3jHwhL81zQl4r6Dd3o6no2BzDKSHahzEr7TjMMYo=";
+						rev = "18769424d1fbdc9c879be31a1c59d2f3aa5622b1";
+						hash = "sha256-RcvfaoaxNUn7035cHFZoydut+fl83Lu8GOi8XIpcieY=";
 					};
 					cliSrc = fetchGh {
 						owner = "leanprover";
 						repo = "lean4-cli";
-						rev = "50810f72af7618bee62fe9800dc26e806c188703";
-						hash = "sha256-xXLnVWP8/6iGa1E4Zen/VI//yTAvzA5cqWgmPuvqe+Y=";
+						rev = "34f029c3662d55f9d83b8231c636030769aaa555";
+						hash = "sha256-NnTgSgU7C+gkxDGiA6i02Qr3KIZEznrGpmdBaw781Gk=";
 					};
 					mimallocSrc = fetchGh {
 						owner = "microsoft";
@@ -118,11 +118,11 @@
 					cadicalSrc = fetchGh {
 						owner = "arminbiere";
 						repo = "cadical";
-						rev = "3ff42f04384489916f017acd6d5e7cbfa7257be7";
-						hash = "sha256-fhvQd/f8eaw7OA2/XoOTVOnQxSSxUvugu6VWo2nmpQ0=";
+						rev = "c60730422e758ef1cebe7aeddf2dda31c996bf04";
+						hash = "sha256-oHebG9VBtEnxmBpfP6A/f/UNIx2AXbLPs0NHPoNlZfY=";
 					};
 
-					# Mathlib v4.36.0 lake-manifest.json packages, plus mathlib itself.
+					# Mathlib v4.37.1 lake-manifest.json packages, plus mathlib itself.
 					lakeGitPackages = [
 						{
 							name = "mathlib";
@@ -207,7 +207,7 @@
 
 					cadicalForLean = pkgs.stdenv.mkDerivation {
 						pname = "cadical-for-lean4";
-						version = "2.1.2";
+						version = "3.0.1";
 						src = cadicalSrc;
 						dontConfigure = true;
 						enableParallelBuilding = true;
@@ -230,7 +230,7 @@
 
 					lean4 = pkgs.stdenv.mkDerivation {
 						pname = "lean4";
-						version = "4.36.0";
+						version = "4.37.1";
 						src = lean4Src;
 						outputs = [
 							"out"
@@ -299,7 +299,7 @@
 						'';
 
 						meta = {
-							description = "Lean 4.36.0 (tag v4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)";
+							description = "Lean 4.37.1 (tag v4.37.1, commit 6be762c4573d467cf3159beda61a8e74cc269a36)";
 							homepage = "https://github.com/leanprover/lean4";
 							license = lib.licenses.asl20;
 							mainProgram = "lean";
@@ -311,7 +311,7 @@
 					# Does not run lake. Does not run npm. Does not run lake exe cache get.
 					mathlib = pkgs.stdenv.mkDerivation {
 						pname = "mathlib";
-						version = "4.36.0";
+						version = "4.37.1";
 						src = mathlibSrc;
 						dontConfigure = true;
 						dontBuild = true;
@@ -330,7 +330,7 @@
 							runHook postInstall
 						'';
 						meta = {
-							description = "Mathlib v4.36.0 sources with lake-manifest packages pinned as Nix sources";
+							description = "Mathlib v4.37.1 sources with lake-manifest packages pinned as Nix sources";
 							homepage = "https://github.com/leanprover-community/mathlib4";
 							license = lib.licenses.asl20;
 						};
@@ -446,7 +446,7 @@
 					};
 
 					# Shared Lean build env (sandbox-clean leanSrc; no host .lake).
-					# Lean 4.36.0 is built from source against this nixpkgs stdenv.
+					# Lean 4.37.1 is built from source against this nixpkgs stdenv.
 					# Link spec binaries with the same gmp and libuv.
 					leanLinkPkgs = pkgs;
 					leanBuildInputs = [
@@ -640,6 +640,13 @@
 						description = "Lean tests for Schedula spec encodings, assignment as specification 0017, and separate proofs (spec 0017). A conforming Schedula is not claimed. The gate is not claimed passed.";
 					};
 
+					surmount_app_tests = mkLeanBin {
+						pname = "surmount_app_tests";
+						lakeTarget = "surmount_app_tests";
+						binName = "surmount_app_tests";
+						description = "Lean tests for specification 0018 encodings and separate proofs. A conforming Surmount App is not claimed. The gate is not claimed passed.";
+					};
+
 					spec_interactions_tests = mkLeanBin {
 						pname = "spec_interactions_tests";
 						lakeTarget = "spec_interactions_tests";
@@ -814,7 +821,7 @@
 					mathlib = (leanBitsFor system).mathlib;
 				in
 				{
-					inherit spec_check spec_check_tests systems_lean_tests beastdb_tests sssss_tests cate_tests rsi_tests ci_tests vocab_aspell_tests surmount_tests formal_vibefication_tests unlicense_tests tech_tree_tests memex_tests lean_machine_tests anunnaki_tests session_bus_tests hierarchical_subagents_tests schedula_tests spec_interactions_tests sstt_tests sstt_write repo_links_tests repo_links_check line_encodings_tests line_encodings_check word_stats_tests word_stats inconsistency_report_tests inconsistency_report inventory_rank_tests inventory_rank residual_claims_tests simd_evidence_tests lean4 mathlib;
+					inherit spec_check spec_check_tests systems_lean_tests beastdb_tests sssss_tests cate_tests rsi_tests ci_tests vocab_aspell_tests surmount_tests formal_vibefication_tests unlicense_tests tech_tree_tests memex_tests lean_machine_tests anunnaki_tests session_bus_tests hierarchical_subagents_tests schedula_tests surmount_app_tests spec_interactions_tests sstt_tests sstt_write repo_links_tests repo_links_check line_encodings_tests line_encodings_check word_stats_tests word_stats inconsistency_report_tests inconsistency_report inventory_rank_tests inventory_rank residual_claims_tests simd_evidence_tests lean4 mathlib;
 					default = spec_check;
 				}
 			);
@@ -1150,6 +1157,19 @@
 								echo ok > "$out/result"
 							'';
 
+					surmount_app_tests =
+						pkgs.runCommand "surmount_app_tests"
+							{
+								nativeBuildInputs = [
+									self.packages.${system}.surmount_app_tests
+								];
+							}
+							''
+								surmount_app_tests
+								mkdir -p "$out"
+								echo ok > "$out/result"
+							'';
+
 					spec_interactions_tests =
 						pkgs.runCommand "spec_interactions_tests"
 							{
@@ -1395,6 +1415,7 @@
 						session_bus_tests
 						hierarchical_subagents_tests
 						schedula_tests
+						surmount_app_tests
 						spec_interactions_tests
 						sstt_tests
 						sstt_write

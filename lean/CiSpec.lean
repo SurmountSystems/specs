@@ -440,4 +440,187 @@ def referenceSideIsMajorCompilers : Bool := true
 
 def ciReferenceTargetSatisfiesClause42Item6 : Bool := false
 
+/-!
+  Clause 4.10 Dependency audit and hygiene.
+  Applies to a product tree that claims this specification and that
+  builds Rust with cargo, including the fargo fork named in Clause 4.9.
+  This specifications repository's named gate remains Clause 4.1.
+  This clause does not require cargo on this specifications repository.
+-/
+
+def clause410AppliesToCargoProductTrees : Bool := true
+
+def clause410ThisRepoNamedGateRemainsClause41 : Bool := true
+
+def clause410ThisRepoDoesNotRequireCargo : Bool := true
+
+def cargoAuditDenyWarningsCommand : String :=
+  "cargo audit --deny warnings"
+
+def cargoAuditDenyYankedCommand : String :=
+  "cargo audit --deny yanked"
+
+def cargoDenyCommand : String := "cargo deny"
+
+def cargoAuditDenyWarningsRequired : Bool := true
+
+/-- Operational form of yanked crate checks. -/
+def cargoAuditDenyYankedAllowedAsOperationalForm : Bool := true
+
+def cargoDenyRequired : Bool := true
+
+def yankedCrateChecksEnabled : Bool := true
+
+/-- Locked: the setting yanked.enabled = false is forbidden. -/
+def yankedEnabledFalseForbidden : Bool := true
+
+def forbidYankedEnabledFalsePhrase : String :=
+  "forbid yanked.enabled = false"
+
+def clippyDenyFlags : List String :=
+  ["-D warnings", "-D clippy::all"]
+
+def clippyDenyWarningsRequired : Bool := true
+
+/-- Markdown uses -D clippy::all. -/
+def clippyDenyAllRequired : Bool := true
+
+def unusedCrateDependenciesPruned : Bool := true
+
+def duplicateCrateDependenciesPruned : Bool := true
+
+/--
+  Locked Clause 4.10: cargo audit deny warnings, yanked crate checks
+  enabled (forbid yanked.enabled = false), clippy with -D warnings
+  and -D clippy::all, cargo deny, and duplicate plus unused
+  dependency pruning.
+-/
+def clause410 : Prop :=
+  cargoAuditDenyWarningsCommand = "cargo audit --deny warnings" ∧
+    yankedCrateChecksEnabled = true ∧
+    yankedEnabledFalseForbidden = true ∧
+    cargoAuditDenyYankedAllowedAsOperationalForm = true ∧
+    cargoAuditDenyYankedCommand = "cargo audit --deny yanked" ∧
+    clippyDenyWarningsRequired = true ∧
+    clippyDenyAllRequired = true ∧
+    clippyDenyFlags = ["-D warnings", "-D clippy::all"] ∧
+    cargoDenyRequired = true ∧
+    duplicateCrateDependenciesPruned = true ∧
+    unusedCrateDependenciesPruned = true
+
+/-- Locked Clause 4.10 list. Not extras. -/
+def clause410Items : Prop :=
+  cargoAuditDenyWarningsRequired = true ∧
+    cargoAuditDenyWarningsCommand = "cargo audit --deny warnings" ∧
+    yankedCrateChecksEnabled = true ∧
+    yankedEnabledFalseForbidden = true ∧
+    forbidYankedEnabledFalsePhrase = "forbid yanked.enabled = false" ∧
+    cargoAuditDenyYankedAllowedAsOperationalForm = true ∧
+    cargoAuditDenyYankedCommand = "cargo audit --deny yanked" ∧
+    clippyDenyWarningsRequired = true ∧
+    clippyDenyAllRequired = true ∧
+    clippyDenyFlags = ["-D warnings", "-D clippy::all"] ∧
+    cargoDenyRequired = true ∧
+    cargoDenyCommand = "cargo deny" ∧
+    duplicateCrateDependenciesPruned = true ∧
+    unusedCrateDependenciesPruned = true
+
+/-!
+  Clause 4.11 toolchain pins, build hygiene, and remote TDD.
+  Applies to a product tree that claims this specification and that
+  builds Rust with cargo or rustc, including the fargo fork named in
+  Clause 4.9. This specifications repository's named gate remains
+  Clause 4.1. This clause does not require cargo or rustc on this
+  specifications repository.
+-/
+
+def clause411AppliesToCargoOrRustcProductTrees : Bool := true
+
+def clause411ThisRepoNamedGateRemainsClause41 : Bool := true
+
+def clause411ThisRepoDoesNotRequireCargoOrRustc : Bool := true
+
+/-- Product trees pin these tools to the remote builder. This Lake package does not add mathlib. -/
+def rustToolchainPinAlignedWithRemoteBuilder : Bool := true
+
+def leanToolchainPinAlignedWithRemoteBuilder : Bool := true
+
+def mathlibPinAlignedWithRemoteBuilder : Bool := true
+
+def objectFilesMustNotEmbedHostPaths : Bool := true
+
+def trimPathsRequired : Bool := true
+
+def trimPathsValue : String := "object"
+
+def optimizeAttribute : String := "#[optimize(...)]"
+
+def optimizeAttributeBenchmarkVerified : Bool := true
+
+def remoteTddRequiresObservedRedThenGreen : Bool := true
+
+def localPassSatisfiesRemoteTddWhenRemoteRequired : Bool := false
+
+/--
+  Locked Clause 4.11: Rust, Lean, and Mathlib pins aligned with the
+  remote builder, trim-paths object, benchmark verified optimize
+  attribute, and red then green TDD on the remote builder.
+-/
+def clause411 : Prop :=
+  rustToolchainPinAlignedWithRemoteBuilder = true ∧
+    leanToolchainPinAlignedWithRemoteBuilder = true ∧
+    mathlibPinAlignedWithRemoteBuilder = true ∧
+    trimPathsValue = "object" ∧
+    trimPathsRequired = true ∧
+    objectFilesMustNotEmbedHostPaths = true ∧
+    optimizeAttribute = "#[optimize(...)]" ∧
+    optimizeAttributeBenchmarkVerified = true ∧
+    remoteTddRequiresObservedRedThenGreen = true ∧
+    localPassSatisfiesRemoteTddWhenRemoteRequired = false
+
+/-- Locked Clause 4.11 list. Not extras. -/
+def clause411Items : Prop :=
+  rustToolchainPinAlignedWithRemoteBuilder = true ∧
+    leanToolchainPinAlignedWithRemoteBuilder = true ∧
+    mathlibPinAlignedWithRemoteBuilder = true ∧
+    trimPathsRequired = true ∧
+    trimPathsValue = "object" ∧
+    objectFilesMustNotEmbedHostPaths = true ∧
+    optimizeAttribute = "#[optimize(...)]" ∧
+    optimizeAttributeBenchmarkVerified = true ∧
+    remoteTddRequiresObservedRedThenGreen = true ∧
+    localPassSatisfiesRemoteTddWhenRemoteRequired = false
+
+/-- Residual 6.3 item 6: those clauses are specified and not claimed done. -/
+def clause410And411SpecifiedInThisVersion : Bool := true
+
+def clause410ProductTreeClaimedImplemented : Bool := false
+
+def clause411ProductTreeClaimedImplemented : Bool := false
+
+def clause410EncodingsClaimedComplete : Bool := false
+
+def clause411EncodingsClaimedComplete : Bool := false
+
+/-- Claiming this specifications repository must run cargo is a clash. -/
+def mashThisRepoRequiresCargo : Prop :=
+  clause410ThisRepoDoesNotRequireCargo = false
+
+def mashThisRepoRequiresCargoIsFalse : Prop :=
+  mashThisRepoRequiresCargo → False
+
+/-- Claiming a product tree already implements Clause 4.10 is a clash. -/
+def mashClause410ClaimedImplemented : Prop :=
+  clause410ProductTreeClaimedImplemented = true
+
+def mashClause410ClaimedImplementedIsFalse : Prop :=
+  mashClause410ClaimedImplemented → False
+
+/-- Claiming a product tree already implements Clause 4.11 is a clash. -/
+def mashClause411ClaimedImplemented : Prop :=
+  clause411ProductTreeClaimedImplemented = true
+
+def mashClause411ClaimedImplementedIsFalse : Prop :=
+  mashClause411ClaimedImplemented → False
+
 end Ci

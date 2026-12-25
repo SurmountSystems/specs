@@ -16,6 +16,8 @@
   conformingSessionBusProgramClaimed is false.
   The act tier keys default to false. There is no network listener.
   The socket allows the same uid only. The transcript returns deltas only.
+  The socket wire schema is postcard. TOON remains named at the LLM and
+  MCP boundary. Postcard is not a Form 1 pin or a Form 2 pin here.
 
   Comments in this module use the CATE leftover unstack floor. They do
   not claim every comment is a complete American English thought.
@@ -40,6 +42,11 @@ def specNumber : Nat := 15
 def specFileName : String := "0015_Session_Bus.md"
 
 def productName : String := "Session Bus"
+
+/-- Version line 0.1.0. This is not a new shipped version. -/
+def specVersion : String := "0.1.0"
+
+def specVersionDate : String := "20261024"
 
 def humanMarkdownIsTheHumanContract : Bool := true
 
@@ -452,12 +459,50 @@ def listenBacklog : Nat := 16
 
 def systemdSocketActivationRequired : Bool := false
 
-/-- Clause 4.9. The socket wire schema is TOON. -/
+/-- Clause 4.9. The socket wire schema is postcard. TOON remains named at the LLM and MCP boundary. -/
 def wireSchemaChosen : Bool := true
 
-def toonIsWireFormat : Bool := true
+def postcardIsSocketWire : Bool := true
+
+def postcardIsRelayProbeWire : Bool := true
+
+/-- TOON as the socket wire is the withdrawn lock. Postcard is the socket wire. -/
+def toonIsSocketWire : Bool := false
+
+def toonIsWireFormat : Bool := false
 
 def toonAtModelBoundary : Bool := true
+
+def toonIsNamedAlternativeAtLlmMcp : Bool := true
+
+/-- Postcard is not a Form 1 pin or a Form 2 pin in this repository. -/
+def postcardForm1PinPresent : Bool := false
+
+def postcardForm2PinPresent : Bool := false
+
+def postcardPinnedInThisRepository : Bool :=
+  postcardForm1PinPresent || postcardForm2PinPresent
+
+/-- Socket MUST be TOON and socket MUST be postcard cannot both hold. -/
+def mashSocketMustToonAndPostcard : Prop :=
+  toonIsSocketWire = true ∧ postcardIsSocketWire = true
+
+def mashSocketMustToonAndPostcardIsFalse : Prop :=
+  mashSocketMustToonAndPostcard → False
+
+/-- Claiming TOON as the socket MUST. The live socket MUST is postcard. -/
+def mashToonIsSocketWire : Prop :=
+  toonIsSocketWire = true
+
+def mashToonIsSocketWireIsFalse : Prop :=
+  mashToonIsSocketWire → False
+
+/-- Claiming a Form 1 or Form 2 postcard pin in this repository. -/
+def mashPostcardPinned : Prop :=
+  postcardPinnedInThisRepository = true
+
+def mashPostcardPinnedIsFalse : Prop :=
+  mashPostcardPinned → False
 
 /-- Clause 4.9. Frame is 4 bytes of unsigned big endian length, then payload. -/
 def framePrefixWidthBytes : Nat := 4
@@ -469,7 +514,8 @@ def payloadCapBytes : Nat := 65536
 
 def rejectOversizeBeforePayload : Bool := true
 
-def payloadMustBeUtf8 : Bool := true
+/-- Postcard payloads are binary. UTF-8 is not a socket payload requirement. -/
+def payloadMustBeUtf8 : Bool := false
 
 def badFrameClosesConnection : Bool := true
 
@@ -776,6 +822,251 @@ def exitWithoutReportEventPresent : Bool := true
 /-- The not finished rule stays in specification 0016. -/
 def statesExitWithoutReportIsNotFinished : Bool := false
 
+/-- Clause 4.13 and changelog 2026-12-25. This encoding names no builder host and no laptop. -/
+def namesBuilderHost : Bool := false
+
+def namesLaptop : Bool := false
+
+def hostAgnostic : Prop :=
+  namesBuilderHost = false ∧ namesLaptop = false
+
+def hostAgnosticFlag : Bool :=
+  !namesBuilderHost && !namesLaptop
+
+/--
+  Clause 4.17. This specification owns the fleet-probe envelope.
+  Ten fields. Do not add. Do not drop.
+-/
+structure FleetProbeDelta where
+  repositoryIdentifier : String
+  gitRevision : String
+  rustToolchainVersion : String
+  leanToolchainVersion : String
+  cargoAuditWarningCount : Nat
+  cargoAuditVulnerabilityCount : Nat
+  cargoAuditYankedCount : Nat
+  clippyPassStatus : Bool
+  checkPassStatus : Bool
+  utcTimestamp : String
+  deriving DecidableEq, Repr
+
+structure FleetProbeEnvelope where
+  kind : String
+  seq : Nat
+  origin : Nat
+  delta : FleetProbeDelta
+  lengthPrefixBytes : Nat
+  payloadBytes : Nat
+  deriving DecidableEq, Repr
+
+def fleetProbeKind : String := "fleet-probe"
+
+def fleetProbeOriginBound : Nat := 1
+
+def fleetProbeOriginAllowed : Nat → Bool
+  | 0 => true
+  | _ + 1 => false
+
+def fleetProbeSeqFollows (earlier later : Nat) : Bool :=
+  Nat.blt earlier later
+
+def fleetProbeFramePrefixWidthBytes : Nat := framePrefixWidthBytes
+
+def fleetProbeFrameLengthIsUnsignedBigEndian : Bool := frameLengthIsBigEndian
+
+def fleetProbePayloadCapBytes : Nat := payloadCapBytes
+
+def fleetProbeEnvelopeOwnerSpecNumber : Nat := 15
+
+def fleetProbeDeltaFieldNames : List String :=
+  ["repository identifier",
+    "git revision",
+    "Rust toolchain version",
+    "Lean toolchain version",
+    "cargo audit warning count",
+    "cargo audit vulnerability count",
+    "cargo audit yanked count",
+    "clippy pass status",
+    "check pass status",
+    "UTC timestamp"]
+
+def fleetProbeDeltaFieldCount : Nat := fleetProbeDeltaFieldNames.length
+
+def fleetProbeDeltaCarriesPayload : Bool := true
+
+def fixtureFleetProbeDelta : FleetProbeDelta where
+  repositoryIdentifier := "unspecified"
+  gitRevision := "unspecified"
+  rustToolchainVersion := "unspecified"
+  leanToolchainVersion := "unspecified"
+  cargoAuditWarningCount := 0
+  cargoAuditVulnerabilityCount := 0
+  cargoAuditYankedCount := 0
+  clippyPassStatus := false
+  checkPassStatus := false
+  utcTimestamp := "1970-01-01T00:00:00Z"
+
+def fixtureFleetProbeEnvelope : FleetProbeEnvelope where
+  kind := fleetProbeKind
+  seq := 0
+  origin := 0
+  delta := fixtureFleetProbeDelta
+  lengthPrefixBytes := fleetProbeFramePrefixWidthBytes
+  payloadBytes := 0
+
+def fleetProbeEnvelopeMeetsFrozenPayload (row : FleetProbeEnvelope) : Prop :=
+  row.kind = fleetProbeKind ∧
+    fleetProbeOriginAllowed row.origin = true ∧
+    row.lengthPrefixBytes = fleetProbeFramePrefixWidthBytes ∧
+    fleetProbeFrameLengthIsUnsignedBigEndian = true ∧
+    row.payloadBytes ≤ fleetProbePayloadCapBytes
+
+def fleetProbeSeqIncreases : Prop :=
+  fleetProbeSeqFollows 0 1 = true ∧
+    fleetProbeSeqFollows 1 1 = false
+
+def fleetProbeDeltaFieldsComplete : Prop :=
+  fleetProbeDeltaFieldCount = 10 ∧
+    fleetProbeDeltaFieldNames.length = 10 ∧
+    fleetProbeDeltaFieldNames =
+      ["repository identifier",
+        "git revision",
+        "Rust toolchain version",
+        "Lean toolchain version",
+        "cargo audit warning count",
+        "cargo audit vulnerability count",
+        "cargo audit yanked count",
+        "clippy pass status",
+        "check pass status",
+        "UTC timestamp"]
+
+def fleetProbeEnvelopeLock : Prop :=
+  fleetProbeKind = "fleet-probe" ∧
+    fleetProbeOriginBound = 1 ∧
+    fleetProbeOriginBound = originDepthBound ∧
+    fleetProbeOriginAllowed 0 = true ∧
+    fleetProbeOriginAllowed 1 = false ∧
+    fleetProbeFramePrefixWidthBytes = 4 ∧
+    fleetProbeFramePrefixWidthBytes = framePrefixWidthBytes ∧
+    fleetProbeFrameLengthIsUnsignedBigEndian = true ∧
+    fleetProbePayloadCapBytes = 64 * 1024 ∧
+    fleetProbePayloadCapBytes = payloadCapBytes ∧
+    fleetProbeEnvelopeOwnerSpecNumber = 15 ∧
+    fleetProbeDeltaCarriesPayload = true ∧
+    fleetProbeDeltaFieldsComplete ∧
+    fleetProbeSeqIncreases ∧
+    postcardIsSocketWire = true ∧
+    postcardIsRelayProbeWire = true ∧
+    toonIsSocketWire = false
+
+def fleetProbeCompletenessHolds : Bool :=
+  fleetProbeKind == "fleet-probe" &&
+    fleetProbeOriginBound == 1 &&
+    fleetProbeOriginBound == originDepthBound &&
+    fleetProbeOriginAllowed 0 &&
+    !fleetProbeOriginAllowed 1 &&
+    fleetProbeFramePrefixWidthBytes == 4 &&
+    fleetProbeFramePrefixWidthBytes == framePrefixWidthBytes &&
+    fleetProbeFrameLengthIsUnsignedBigEndian &&
+    fleetProbePayloadCapBytes == 65536 &&
+    fleetProbePayloadCapBytes == payloadCapBytes &&
+    fleetProbeEnvelopeOwnerSpecNumber == 15 &&
+    fleetProbeDeltaCarriesPayload &&
+    fleetProbeDeltaFieldCount == 10 &&
+    fleetProbeDeltaFieldNames ==
+      ["repository identifier",
+        "git revision",
+        "Rust toolchain version",
+        "Lean toolchain version",
+        "cargo audit warning count",
+        "cargo audit vulnerability count",
+        "cargo audit yanked count",
+        "clippy pass status",
+        "check pass status",
+        "UTC timestamp"] &&
+    fleetProbeSeqFollows 0 1 &&
+    !fleetProbeSeqFollows 1 1 &&
+    postcardIsRelayProbeWire
+
+/-- Claiming an eleventh fleet-probe delta field. Completeness is ten fields. -/
+def mashFleetProbeHasOtherDeltaField : Prop :=
+  fleetProbeDeltaFieldCount = 11
+
+def mashFleetProbeHasOtherDeltaFieldIsFalse : Prop :=
+  mashFleetProbeHasOtherDeltaField → False
+
+/-- Clause 4.18. This document names that process a headless L1 daemon. -/
+def headlessL1DaemonNamed : Bool := true
+
+def headlessL1OwnsUnixSocket : Bool := true
+
+def headlessL1RequiresTextUi : Bool := false
+
+def headlessL1UsesFramedPostcard : Bool := true
+
+def headlessL1OpensNetworkListener : Bool := false
+
+def headlessL1AppliesSameUserCheck : Bool := true
+
+/-- Clause 4.19. This document names that path token-streaming. -/
+def tokenStreamingNamed : Bool := true
+
+def tokenStreamingEmitsAsProduced : Bool := true
+
+def tokenStreamingWaitsForTurnEnd : Bool := false
+
+def tokenStreamingUsesSameFrame : Bool := true
+
+/-- Clause 4.20. This document names that program a wire-inspector. -/
+def wireInspectorNamed : Bool := true
+
+def wireInspectorDecodesPostcard : Bool := true
+
+def wireInspectorUsesSameFrame : Bool := true
+
+def wireInspectorIsSessionBusServer : Bool := false
+
+def wireInspectorOpensNetworkListener : Bool := false
+
+def wireInspectorAppliesSameUserCheck : Bool := true
+
+def namedHeadlessStreamingInspectorHolds : Bool :=
+  headlessL1DaemonNamed &&
+    headlessL1OwnsUnixSocket &&
+    !headlessL1RequiresTextUi &&
+    headlessL1UsesFramedPostcard &&
+    !headlessL1OpensNetworkListener &&
+    headlessL1AppliesSameUserCheck &&
+    tokenStreamingNamed &&
+    tokenStreamingEmitsAsProduced &&
+    !tokenStreamingWaitsForTurnEnd &&
+    tokenStreamingUsesSameFrame &&
+    wireInspectorNamed &&
+    wireInspectorDecodesPostcard &&
+    wireInspectorUsesSameFrame &&
+    !wireInspectorIsSessionBusServer &&
+    !wireInspectorOpensNetworkListener &&
+    wireInspectorAppliesSameUserCheck
+
+/-- Clause 4.9 live socket lock. Postcard on the socket. TOON is not the socket MUST. -/
+def postcardSocketLockHolds : Bool :=
+  wireSchemaChosen &&
+    postcardIsSocketWire &&
+    postcardIsRelayProbeWire &&
+    !toonIsSocketWire &&
+    !toonIsWireFormat &&
+    toonAtModelBoundary &&
+    toonIsNamedAlternativeAtLlmMcp &&
+    !postcardForm1PinPresent &&
+    !postcardForm2PinPresent &&
+    !postcardPinnedInThisRepository &&
+    !payloadMustBeUtf8 &&
+    framePrefixWidthBytes == 4 &&
+    frameLengthIsBigEndian &&
+    payloadCapBytes == 65536 &&
+    payloadCapBytes == maxMessageBytes &&
+    rejectOversizeBeforePayload
+
 /-- Required conformance holds iff every listed conjunct holds. -/
 def requiredConformanceHolds : Bool :=
   sessionBusSpecNumber == 15 &&
@@ -866,15 +1157,7 @@ def requiredConformanceHolds : Bool :=
     maxMessageBytes * ringEventCount == ringByteBudget &&
     listenBacklog == 16 &&
     !systemdSocketActivationRequired &&
-    wireSchemaChosen &&
-    toonIsWireFormat &&
-    toonAtModelBoundary &&
-    framePrefixWidthBytes == 4 &&
-    frameLengthIsBigEndian &&
-    payloadCapBytes == 65536 &&
-    payloadCapBytes == maxMessageBytes &&
-    rejectOversizeBeforePayload &&
-    payloadMustBeUtf8 &&
+    postcardSocketLockHolds &&
     badFrameClosesConnection &&
     !badFrameTreatedAsUnknownKind &&
     payloadVersionField == 1 &&
@@ -998,6 +1281,9 @@ def requiredConformanceHolds : Bool :=
     !lookInterruptsLongBuild &&
     !restatesOneJobRule &&
     exitWithoutReportEventPresent &&
-    !statesExitWithoutReportIsNotFinished
+    !statesExitWithoutReportIsNotFinished &&
+    fleetProbeCompletenessHolds &&
+    namedHeadlessStreamingInspectorHolds &&
+    hostAgnosticFlag
 
 end SessionBusSpec

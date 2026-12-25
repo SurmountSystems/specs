@@ -13,6 +13,10 @@
   pin, or SOURCE dest is missing from disk. With no -o, the writer
   writes tech_tree.sstt under a new temporary directory. It refuses
   to write tech_tree.sstt into the repository root.
+  Nodes include a metadata field after the path. This writer emits
+  the empty string for metadata (CompactSize 0 and no payload bytes).
+  It does not require a host path in that field. The Lean `name`
+  label is not a Clause 4.2 byte. This writer leaves it empty.
 -/
 
 import Sstt
@@ -39,6 +43,8 @@ def usage : String :=
   "and a cyclic encoded graph still fail.\n" ++
   "With no -o, output is tech_tree.sstt under a new temporary directory.\n" ++
   "The writer refuses to write tech_tree.sstt into the repository root.\n" ++
+  "Each node record is identity, kind, path, then CompactSize metadata.\n" ++
+  "This writer writes CompactSize 0 and no metadata payload bytes.\n" ++
   "Environment: REPO_ROOT overrides the default discovery root.\n"
 
 def resolveRepoRoot : IO System.FilePath := do

@@ -161,8 +161,19 @@ def runCases : List Case :=
       (nodeKindOfCode (nodeKindCode .skill) == some .skill),
     expectTrue "otherCited kind code inverse"
       (nodeKindOfCode (nodeKindCode .otherCited) == some .otherCited),
+    expectTrue "repo kind code inverse"
+      (nodeKindOfCode (nodeKindCode .repo) == some .repo),
+    expectTrue "toolchain kind code inverse"
+      (nodeKindOfCode (nodeKindCode .toolchain) == some .toolchain),
+    expectTrue "upgradeWave kind code inverse"
+      (nodeKindOfCode (nodeKindCode .upgradeWave) == some .upgradeWave),
     expectTrue "node kind code 0 is none" (nodeKindOfCode 0 == none),
-    expectTrue "node kind code 7 is none" (nodeKindOfCode 7 == none),
+    expectTrue "node kind code 7 is repo" (nodeKindOfCode 7 == some .repo),
+    expectTrue "node kind code 8 is toolchain"
+      (nodeKindOfCode 8 == some .toolchain),
+    expectTrue "node kind code 9 is upgradeWave"
+      (nodeKindOfCode 9 == some .upgradeWave),
+    expectTrue "node kind code 10 is none" (nodeKindOfCode 10 == none),
     expectTrue "link edge kind code inverse"
       (edgeKindOfCode (edgeKindCode .link) == some .link),
     expectTrue "cites edge kind code inverse"
@@ -171,14 +182,63 @@ def runCases : List Case :=
       (edgeKindOfCode (edgeKindCode .siblingEncoding) == some .siblingEncoding),
     expectTrue "pin edge kind code inverse"
       (edgeKindOfCode (edgeKindCode .pin) == some .pin),
+    expectTrue "usesToolchain edge kind code inverse"
+      (edgeKindOfCode (edgeKindCode .usesToolchain) == some .usesToolchain),
+    expectTrue "tracksUpgrade edge kind code inverse"
+      (edgeKindOfCode (edgeKindCode .tracksUpgrade) == some .tracksUpgrade),
+    expectTrue "blocks edge kind code inverse"
+      (edgeKindOfCode (edgeKindCode .blocks) == some .blocks),
     expectTrue "edge kind code 0 is none" (edgeKindOfCode 0 == none),
-    expectTrue "edge kind code 5 is none" (edgeKindOfCode 5 == none),
+    expectTrue "edge kind code 5 is usesToolchain"
+      (edgeKindOfCode 5 == some .usesToolchain),
+    expectTrue "edge kind code 6 is tracksUpgrade"
+      (edgeKindOfCode 6 == some .tracksUpgrade),
+    expectTrue "edge kind code 7 is blocks" (edgeKindOfCode 7 == some .blocks),
+    expectTrue "edge kind code 8 is none" (edgeKindOfCode 8 == none),
+    expectTrue "empty metadata encodes as CompactSize 0"
+      (encodeLenBytes "" == [0]),
+    expectTrue "fixtureNode0 encoding appends empty metadata after path"
+      (encodeNode fixtureNode0 ==
+        [0, 1, 12] ++ bytesOfString "0000_spec.md" ++ [0]),
+    expectTrue "name is not in the node record bytes"
+      (encodeNode { fixtureNode0 with name := "label" } ==
+        encodeNode fixtureNode0),
+    expectTrue "decodeNode yields empty name"
+      (match decodeNode (encodeNode { fixtureNode0 with name := "label" }) with
+        | some (n, _) => n.name == ""
+        | none => false),
+    expectTrue "nonempty metadata node roundtrips"
+      (decodeNode (encodeNode fixtureNodeMeta) == some (fixtureNodeMeta, [])),
+    expectTrue "fixtureNodeMeta encoding appends metadata after path"
+      (encodeNode fixtureNodeMeta == fixtureNodeMetaBytes),
+    expectTrue "old node bytes without metadata are rejected"
+      (decodeNode oldNodeBytesWithoutMetadata == none),
+    expectTrue "nonempty metadata graph roundtrips"
+      (match encodeGraph [fixtureNodeMeta] [] with
+        | none => false
+        | some bs => decodeGraph bs == some ([fixtureNodeMeta], [])),
+    expectTrue "bytes that are not ASCII in metadata fail decodeNode"
+      (decodeNode (encodeNode nonAsciiMetadataNode) == none),
+    expectTrue "bytes that are not ASCII in metadata fail encodeGraph"
+      (encodeGraph [nonAsciiMetadataNode] [] == none),
+    expectTrue "new kind DAG is graphOk"
+      (graphOk fixtureNewKindNodes fixtureNewKindEdges),
+    expectTrue "new kind DAG roundtrips"
+      (match encodeGraph fixtureNewKindNodes fixtureNewKindEdges with
+        | none => false
+        | some bs =>
+          decodeGraph bs == some (fixtureNewKindNodes, fixtureNewKindEdges)),
+    expectTrue "usesToolchain loop encode fails"
+      (encodeGraph [fixtureNodeMeta, fixtureToolchainNode] fixtureNewKindLoop ==
+        none),
     expectFalse "duplicate node ids are not graphOk"
       (graphOk duplicateIdNodes fixtureChain),
     expectFalse "missing edge endpoint is not graphOk"
       (graphOk [fixtureNode0, fixtureNode5] missingEndpointEdges),
     expectFalse "non ASCII path is not graphOk"
       (graphOk [nonAsciiPathNode] []),
+    expectFalse "non ASCII metadata is not graphOk"
+      (graphOk [nonAsciiMetadataNode] []),
     expectTrue "well formed two node chain is graphOk"
       (graphOk [fixtureNode0, fixtureNode5] fixtureChain),
     expectTrue "leftover trailing byte after empty graph is rejected"

@@ -23,6 +23,9 @@
   (`0016_Structured_Hierarchical_Subagents.md`). It is not the session bus.
   Number 0017 is Schedula (`0017_Schedula.md`). It is not
   Structured Hierarchical Subagents. A conforming Schedula is not claimed.
+  Number 0018 is Surmount App (`0018_Surmount_App.md`). It is not Schedula.
+  A conforming Surmount App is not claimed. This sentence does not claim
+  that the gate passed.
   fargo and SSSP have no assigned numbers. Existing
   `ref/` pins remain; new pins are added when present.
 
@@ -68,6 +71,8 @@ def hierarchicalSubagentsSpecNumber : Nat := 16
 def hierarchicalSubagentsFileName : String := "0016_Structured_Hierarchical_Subagents.md"
 def schedulaSpecNumber : Nat := 17
 def schedulaFileName : String := "0017_Schedula.md"
+def surmountAppSpecNumber : Nat := 18
+def surmountAppFileName : String := "0018_Surmount_App.md"
 def unlicenseSpecNumber : Nat := 9
 def pdossSpecNumber : Nat := 9
 def unlicenseFileName : String := "0009_PDOSS.md"
@@ -145,6 +150,10 @@ def publishedEntries : List RegistryEntry :=
     , { number := 17
         fileName := "0017_Schedula.md"
         productName := "Schedula"
+        published := true }
+    , { number := 18
+        fileName := "0018_Surmount_App.md"
+        productName := "Surmount App"
         published := true } ]
 
 def plannedEntries : List RegistryEntry :=
@@ -192,6 +201,11 @@ def hierarchicalSubagentsAssignedNumber : Option Nat := some 16
 def schedulaAssigned : Bool := true
 
 def schedulaAssignedNumber : Option Nat := some 17
+
+/-- Surmount App is numbered specification 0018. -/
+def surmountAppAssigned : Bool := true
+
+def surmountAppAssignedNumber : Option Nat := some 18
 
 theorem spec_spec_is_0000 : specSpecNumber = 0 := rfl
 
@@ -389,6 +403,21 @@ theorem schedula_assigned : schedulaAssigned = true := rfl
 
 theorem schedula_number_some_17 : schedulaAssignedNumber = some 17 := rfl
 
+theorem surmount_app_is_0018 : surmountAppSpecNumber = 18 := rfl
+
+theorem surmount_app_file :
+    surmountAppFileName = "0018_Surmount_App.md" :=
+  rfl
+
+theorem surmount_app_assigned : surmountAppAssigned = true := rfl
+
+theorem surmount_app_number_some_18 : surmountAppAssignedNumber = some 18 :=
+  rfl
+
+theorem surmount_app_is_not_0017 : surmountAppSpecNumber ≠ 17 := by decide
+
+theorem schedula_is_not_0018 : schedulaSpecNumber ≠ 18 := by decide
+
 theorem ssss_is_not_spec_0002 : ssssSpecNumber ≠ 2 := by decide
 
 theorem ssss_is_not_spec_0003 : ssssSpecNumber ≠ 3 := by decide
@@ -405,13 +434,13 @@ theorem carbonado_not_assigned : carbonadoAssigned = false := rfl
 
 theorem carbonado_number_none : carbonadoAssignedNumber = none := rfl
 
-theorem published_count_eighteen : publishedEntries.length = 18 := rfl
+theorem published_count_nineteen : publishedEntries.length = 19 := rfl
 
 theorem planned_count_zero : plannedEntries.length = 0 := rfl
 
 theorem all_entry_numbers :
     allEntries.map (fun e => e.number) =
-      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] :=
+      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18] :=
   rfl
 
 theorem number_8_published :
@@ -502,6 +531,18 @@ theorem number_17_is_not_planned :
     (plannedEntries.any (fun e => e.number == 17)) = false :=
   rfl
 
+theorem number_18_published :
+    (allEntries.any (fun e => e.number == 18)) = true :=
+  rfl
+
+theorem number_18_is_published_file :
+    (publishedEntries.any (fun e => e.number == 18)) = true :=
+  rfl
+
+theorem number_18_is_not_planned :
+    (plannedEntries.any (fun e => e.number == 18)) = false :=
+  rfl
+
 /-- Encode helper: tests that every published file is present use this list. -/
 def publishedBasenames : List String :=
   publishedEntries.map (fun e => e.fileName)
@@ -518,7 +559,8 @@ theorem published_filenames :
         "0014_Anunnaki_Encoding.md",
         "0015_Session_Bus.md",
         "0016_Structured_Hierarchical_Subagents.md",
-        "0017_Schedula.md"] :=
+        "0017_Schedula.md",
+        "0018_Surmount_App.md"] :=
   rfl
 
 theorem published_basenames_are_entry_filenames :
@@ -727,6 +769,22 @@ theorem schedula_product_name :
     (publishedEntries.filter (fun e => e.number == 17)).map
         (fun e => e.productName) =
       ["Schedula"] :=
+  rfl
+
+theorem surmount_app_entry_published :
+    (allEntries.filter (fun e => e.number == 18)).map (fun e => e.published) =
+      [true] :=
+  rfl
+
+theorem surmount_app_entry_filename :
+    (allEntries.filter (fun e => e.number == 18)).map (fun e => e.fileName) =
+      ["0018_Surmount_App.md"] :=
+  rfl
+
+theorem surmount_app_product_name :
+    (publishedEntries.filter (fun e => e.number == 18)).map
+        (fun e => e.productName) =
+      ["Surmount App"] :=
   rfl
 
 theorem unlicense_entry_published :

@@ -317,6 +317,18 @@ def runCases : List Case :=
       SpecRegistry.sessionBusSpecNumber 15,
     expectEqNat "Session Bus module agrees with registry"
       Surmount.sessionBusSpecNumber SpecRegistry.sessionBusSpecNumber,
+    expectEqNat "Schedula is specification 0017"
+      Surmount.schedulaSpecNumber 17,
+    expectEqNat "registry Schedula is specification 0017"
+      SpecRegistry.schedulaSpecNumber 17,
+    expectEqNat "Schedula module agrees with registry"
+      Surmount.schedulaSpecNumber SpecRegistry.schedulaSpecNumber,
+    expectEqNat "Surmount App is specification 0018"
+      Surmount.surmountAppSpecNumber 18,
+    expectEqNat "registry Surmount App is specification 0018"
+      SpecRegistry.surmountAppSpecNumber 18,
+    expectEqNat "Surmount App module agrees with registry"
+      Surmount.surmountAppSpecNumber SpecRegistry.surmountAppSpecNumber,
     expectTrue "session bus approve is off by default"
       SessionBusSpec.approveOffByDefault,
     expectTrue "session bus deny is off by default"

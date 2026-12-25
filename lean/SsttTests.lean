@@ -102,6 +102,41 @@ def runCases : List Case :=
     expectEqString "extension is .sstt" Sstt.fileExtension ".sstt",
     expectTrue "empty graph roundtrip" emptyOk,
     expectTrue "chain roundtrip" chainOk,
+    expectTrue "nonempty metadata node roundtrips"
+      (match encodeGraph [fixtureNodeMeta] [] with
+        | none => false
+        | some bs => decodeGraph bs == some ([fixtureNodeMeta], [])),
+    expectTrue "nonempty metadata decodeNode roundtrips"
+      (decodeNode (encodeNode fixtureNodeMeta) == some (fixtureNodeMeta, [])),
+    expectTrue "fixtureNodeMeta encoding appends metadata after path"
+      (encodeNode fixtureNodeMeta == fixtureNodeMetaBytes),
+    expectTrue "old node bytes without metadata are rejected"
+      (decodeNode oldNodeBytesWithoutMetadata == none),
+    expectTrue "graphFailReason names metadata that is not ASCII"
+      (graphFailReason [nonAsciiMetadataNode] [] == "metadata is not ASCII"),
+    expectTrue "graphFailReason names a well formed node as ok"
+      (graphFailReason [fixtureNode0] [] == "ok"),
+    expectTrue "graphFailReason names a directed cycle"
+      (graphFailReason [fixtureNode0, fixtureNode5] fixtureLoop ==
+        "encoded graph has a directed cycle"),
+    expectTrue "repo kind code is 7" (nodeKindCode .repo == 7),
+    expectTrue "toolchain kind code is 8" (nodeKindCode .toolchain == 8),
+    expectTrue "upgradeWave kind code is 9" (nodeKindCode .upgradeWave == 9),
+    expectTrue "usesToolchain edge code is 5" (edgeKindCode .usesToolchain == 5),
+    expectTrue "tracksUpgrade edge code is 6" (edgeKindCode .tracksUpgrade == 6),
+    expectTrue "blocks edge code is 7" (edgeKindCode .blocks == 7),
+    expectTrue "new kind DAG roundtrips"
+      (match encodeGraph fixtureNewKindNodes fixtureNewKindEdges with
+        | none => false
+        | some bs =>
+          decodeGraph bs == some (fixtureNewKindNodes, fixtureNewKindEdges)),
+    expectTrue "usesToolchain loop encode fails"
+      (encodeGraph [fixtureNodeMeta, fixtureToolchainNode] fixtureNewKindLoop ==
+        none),
+    expectTrue "writer nodes emit empty metadata"
+      (nodes.all (fun n => n.metadata == "")),
+    expectTrue "writer nodes emit empty name"
+      (nodes.all (fun n => n.name == "")),
     expectTrue "wrong magic is rejected"
       (decodeGraph wrongMagicEmpty == none),
     expectTrue "wrong first magic byte is rejected"

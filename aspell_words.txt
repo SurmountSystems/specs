@@ -1,4 +1,4 @@
-personal_ws-1.1 en 296
+personal_ws-1.1 en 308
 ABI
 Abkhazia
 AbsInt
@@ -56,6 +56,7 @@ CompCert
 conformant
 Costa
 cryptoquick
+curation
 Curry
 d'Ivoire
 Darussalam
@@ -85,6 +86,7 @@ facto
 fargo
 Faroe
 Faso
+FastFlowLM
 FFI
 FG
 FilterScript
@@ -103,6 +105,7 @@ gitignored
 GitLab
 gitlinks
 GPL
+GPUI
 grainier
 grayscale
 Grok
@@ -138,6 +141,7 @@ Lake
 LanguageID
 LanguageIDs
 LCD
+leaderboards
 Lean
 Leone
 Leste
@@ -173,6 +177,7 @@ nixpkgs
 noncommercial
 nonconforming
 normative
+NPU
 NUL
 OAPI
 OLED
@@ -185,7 +190,9 @@ paternite
 PDFs
 PDOSS
 Perron
+pluggable
 POSIX
+postcard
 pre
 precommit
 Preflight
@@ -194,6 +201,7 @@ pursued
 QTT
 quantization
 quantize
+Radars
 Radicle
 RDPS
 README
@@ -213,6 +221,7 @@ RocksDB
 Rosetta
 RSI
 runtimeless
+Ryzen
 Sahrawi
 Sao
 SAR
@@ -254,12 +263,14 @@ th
 timechain
 TOC
 toc
+tokei
 Tokelau
 tokenize
 tokenized
 tokenizer
 tokenizes
 TOML
+toolchain
 TOON
 Transnistria
 trie
@@ -271,6 +282,7 @@ txt
 typecheck
 typechecking
 typechecks
+UI
 Unlicense
 unstack
 unterminated

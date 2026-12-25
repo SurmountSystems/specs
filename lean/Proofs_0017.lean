@@ -17,11 +17,10 @@ open SchedulaSpec
   `hasPositiveEigenvector` on `goodState` is the Perron statement, not `False`.
 -/
 
-private theorem natAddOneAdd (a b : Nat) : a + 1 + b = a + b + 1 := by
+private theorem natAddOneAdd (a b : Nat) : a + 1 + b = a + (b + 1) := by
   rw [Nat.add_assoc, Nat.add_comm 1 b, ← Nat.add_assoc]
 
-/-- Length splits across `take` and `drop` without walking a concrete encoding. -/
-private theorem length_take_add_drop {α : Type} (xs : List α) (n : Nat) :
+private theorem length_take_add_drop {α : Type _} (xs : List α) (n : Nat) :
     xs.length = (xs.take n).length + (xs.drop n).length := by
   induction xs generalizing n with
   | nil =>
@@ -33,78 +32,114 @@ private theorem length_take_add_drop {α : Type} (xs : List α) (n : Nat) :
       rw [List.length_nil]
       exact (Nat.zero_add ((a :: xs).length)).symm
     | succ n =>
-      simp only [List.take, List.drop, List.length]
+      simp only [List.take, List.drop, List.length_cons]
       rw [ih n]
       exact (natAddOneAdd (xs.take n).length (xs.drop n).length).symm
 
-private theorem length_eq_take_drop {α : Type} (xs : List α) (n k : Nat)
-    (ht : (xs.take n).length = n) (hd : (xs.drop n).length = k) :
+private theorem length_eq_take_drop {α : Type _} (xs : List α) (n k : Nat)
+    (hn : (xs.take n).length = n)
+    (hk : (xs.drop n).length = k) :
     xs.length = n + k := by
-  rw [length_take_add_drop xs n, ht, hd]
+  rw [length_take_add_drop xs n, hn, hk]
 
-theorem encoded_size : «0017_Schedula».encodedLines.size = 318 := by
-  -- One `decide` on all 318 lines recurses past the limit. Each step
-  -- decides a take of 32 lines, then simplifies one `drop` so the next
-  -- step does not nest another walk.
-  rw [show «0017_Schedula».encodedLines.size =
-      «0017_Schedula».encodedLines.toList.length from rfl]
-  have hnum : (318 : Nat) = 32 + 286 := by decide
-  rw [hnum]
-  apply length_eq_take_drop (n := 32) (k := 286)
-  · decide
-  · unfold «0017_Schedula».encodedLines
-    dsimp only [List.toArray]
-    repeat rw [List.drop_succ_cons]
-    rw [List.drop_zero]
-    have hnum : (286 : Nat) = 32 + 254 := by decide
-    rw [hnum]
-    apply length_eq_take_drop (n := 32) (k := 254)
-    · decide
-    · repeat rw [List.drop_succ_cons]
-      rw [List.drop_zero]
-      have hnum : (254 : Nat) = 32 + 222 := by decide
-      rw [hnum]
-      apply length_eq_take_drop (n := 32) (k := 222)
+private theorem array_len_take_drop {α : Type _} (xs : Array α) (n k : Nat)
+    (hn : (xs.toList.take n).length = n)
+    (hk : (xs.toList.drop n).length = k) :
+    xs.size = n + k := by
+  change xs.toList.length = n + k
+  exact length_eq_take_drop xs.toList n k hn hk
+
+private theorem drop_length_of_length {α : Type _} (xs : List α) (n k : Nat)
+    (h : xs.length = n + k) :
+    (xs.drop n).length = k := by
+  rw [List.length_drop, h, Nat.add_sub_cancel_left]
+
+private theorem add_chunk_sizes {n m : Nat} (hn : n = 200) (hm : m = 147) :
+    n + m = 32 + 315 := by
+  rw [hn, hm]
+
+/-- 200 = 6 times 32 plus 8. Each hypothesis is a take of 32 or a remainder of 8. -/
+private theorem list_len_200 {α : Type _} (xs : List α)
+    (h0 : (xs.take 32).length = 32)
+    (h1 : ((xs.drop 32).take 32).length = 32)
+    (h2 : (((xs.drop 32).drop 32).take 32).length = 32)
+    (h3 : ((((xs.drop 32).drop 32).drop 32).take 32).length = 32)
+    (h4 : (((((xs.drop 32).drop 32).drop 32).drop 32).take 32).length = 32)
+    (h5 : ((((((xs.drop 32).drop 32).drop 32).drop 32).drop 32).take 32).length = 32)
+    (h6 : ((((((xs.drop 32).drop 32).drop 32).drop 32).drop 32).drop 32).length = 8) :
+    xs.length = 200 := by
+  have s0 : (200 : Nat) = 32 + 168 := by decide
+  have s1 : (168 : Nat) = 32 + 136 := by decide
+  have s2 : (136 : Nat) = 32 + 104 := by decide
+  have s3 : (104 : Nat) = 32 + 72 := by decide
+  have s4 : (72 : Nat) = 32 + 40 := by decide
+  have s5 : (40 : Nat) = 32 + 8 := by decide
+  rw [s0]
+  apply length_eq_take_drop (n := 32) (k := 168) (hn := h0)
+  rw [s1]
+  apply length_eq_take_drop (n := 32) (k := 136) (hn := h1)
+  rw [s2]
+  apply length_eq_take_drop (n := 32) (k := 104) (hn := h2)
+  rw [s3]
+  apply length_eq_take_drop (n := 32) (k := 72) (hn := h3)
+  rw [s4]
+  apply length_eq_take_drop (n := 32) (k := 40) (hn := h4)
+  rw [s5]
+  exact length_eq_take_drop (n := 32) (k := 8) (hn := h5) (hk := h6)
+
+/-- 147 = 4 times 32 plus 19. Each hypothesis is a take of 32 or a remainder of 19. -/
+private theorem list_len_147 {α : Type _} (xs : List α)
+    (h0 : (xs.take 32).length = 32)
+    (h1 : ((xs.drop 32).take 32).length = 32)
+    (h2 : (((xs.drop 32).drop 32).take 32).length = 32)
+    (h3 : ((((xs.drop 32).drop 32).drop 32).take 32).length = 32)
+    (h4 : ((((xs.drop 32).drop 32).drop 32).drop 32).length = 19) :
+    xs.length = 147 := by
+  have s0 : (147 : Nat) = 32 + 115 := by decide
+  have s1 : (115 : Nat) = 32 + 83 := by decide
+  have s2 : (83 : Nat) = 32 + 51 := by decide
+  have s3 : (51 : Nat) = 32 + 19 := by decide
+  rw [s0]
+  apply length_eq_take_drop (n := 32) (k := 115) (hn := h0)
+  rw [s1]
+  apply length_eq_take_drop (n := 32) (k := 83) (hn := h1)
+  rw [s2]
+  apply length_eq_take_drop (n := 32) (k := 51) (hn := h2)
+  rw [s3]
+  exact length_eq_take_drop (n := 32) (k := 19) (hn := h3) (hk := h4)
+
+/--
+  One `decide` on all 347 joined lines recurses past the limit.
+  Public `encodedLines` is walked as 347 = 32 + 315.
+  Unfold of the public join plus `Array.toList_append` yields a `List.append` of the two chunk lists. Private chunk names stay out of this source. One `decide` on the take of 32.
+  The remainder uses `List.length_drop` and the joined length (`List.length_append` of the two chunk lists) plus `347 - 32 = 315`.
+  Joined length is the two chunk lengths 200 and 147, not one `decide` on 347 cells or 315 cells. 200 is 6 times 32 plus 8. 147 is 4 times 32 plus 19. Each list `decide` sees at most 32 cells.
+-/
+theorem encoded_size : «0017_Schedula».encodedLines.size = 347 := by
+  have h347 : (347 : Nat) = 32 + 315 := by decide
+  rw [h347]
+  unfold «0017_Schedula».encodedLines
+  apply array_len_take_drop _ 32 315
+  · rw [Array.toList_append]
+    decide
+  · rw [Array.toList_append]
+    apply drop_length_of_length
+    rw [List.length_append]
+    apply add_chunk_sizes
+    · apply list_len_200
       · decide
-      · repeat rw [List.drop_succ_cons]
-        rw [List.drop_zero]
-        have hnum : (222 : Nat) = 32 + 190 := by decide
-        rw [hnum]
-        apply length_eq_take_drop (n := 32) (k := 190)
-        · decide
-        · repeat rw [List.drop_succ_cons]
-          rw [List.drop_zero]
-          have hnum : (190 : Nat) = 32 + 158 := by decide
-          rw [hnum]
-          apply length_eq_take_drop (n := 32) (k := 158)
-          · decide
-          · repeat rw [List.drop_succ_cons]
-            rw [List.drop_zero]
-            have hnum : (158 : Nat) = 32 + 126 := by decide
-            rw [hnum]
-            apply length_eq_take_drop (n := 32) (k := 126)
-            · decide
-            · repeat rw [List.drop_succ_cons]
-              rw [List.drop_zero]
-              have hnum : (126 : Nat) = 32 + 94 := by decide
-              rw [hnum]
-              apply length_eq_take_drop (n := 32) (k := 94)
-              · decide
-              · repeat rw [List.drop_succ_cons]
-                rw [List.drop_zero]
-                have hnum : (94 : Nat) = 32 + 62 := by decide
-                rw [hnum]
-                apply length_eq_take_drop (n := 32) (k := 62)
-                · decide
-                · repeat rw [List.drop_succ_cons]
-                  rw [List.drop_zero]
-                  have hnum : (62 : Nat) = 32 + 30 := by decide
-                  rw [hnum]
-                  apply length_eq_take_drop (n := 32) (k := 30)
-                  · decide
-                  · repeat rw [List.drop_succ_cons]
-                    rw [List.drop_zero]
-                    decide
+      · decide
+      · decide
+      · decide
+      · decide
+      · decide
+      · decide
+    · apply list_len_147
+      · decide
+      · decide
+      · decide
+      · decide
+      · decide
 
 private theorem ratLtOfLtOfLe {a b c : Rat} (hab : a < b) (hbc : b ≤ c) : a < c := by
   rw [Rat.lt_iff_le_and_ne] at hab ⊢
@@ -226,7 +261,7 @@ private theorem ratOneInv : (1 : Rat)⁻¹ = 1 := by
   rw [Rat.one_mul] at h
   exact h
 
-private theorem ratMulNatDiv (k a d : Nat) (hd : 0 < d) :
+private theorem ratMulNatDiv (k a d : Nat) (_hd : 0 < d) :
     (k : Rat) * ((a : Rat) / (d : Rat)) = ((k * a : Nat) : Rat) / (d : Rat) := by
   rw [← ratNatOverOne k, ← Rat.natCast_ofNat (a := 1), ratMulDivDiv, Nat.one_mul]
 
@@ -591,13 +626,13 @@ private theorem matrixA_fork_form (i j : NodeId) :
   simp only [List.foldl_cons, List.foldl_nil]
   cases h1 : (leftDepends.src == i && leftDepends.dst == j) <;>
     cases h2 : (rightDepends.src == i && rightDepends.dst == j) <;>
-    simp [h1, h2, Rat.zero_add, Rat.add_zero]
+    simp [Rat.zero_add, Rat.add_zero]
 
 private theorem matrixA_both_false (p q : Bool) (hp : p = false) (hq : q = false) :
     (if p then (1 : Rat) / 6 else 0) + (if q then (1 : Rat) / 6 else 0) = 0 := by
   rw [hp, hq]
   have hne : ¬ (false = true) := by decide
-  rw [if_neg hne]
+  rw [ite_eq_right hne]
   exact Rat.zero_add 0
 
 private theorem matrixA_left_only (q : Bool) (hq : q = false) :
@@ -605,14 +640,14 @@ private theorem matrixA_left_only (q : Bool) (hq : q = false) :
   rw [hq]
   have ht : true = true := rfl
   have hne : ¬ (false = true) := by decide
-  rw [if_pos ht, if_neg hne, Rat.add_zero]
+  rw [ite_eq_left ht, ite_eq_right hne, Rat.add_zero]
 
 private theorem matrixA_right_only (p : Bool) (hp : p = false) :
     (if p then (1 : Rat) / 6 else 0) + (if true then (1 : Rat) / 6 else 0) = (1 : Rat) / 6 := by
   rw [hp]
   have ht : true = true := rfl
   have hne : ¬ (false = true) := by decide
-  rw [if_neg hne, if_pos ht, Rat.zero_add]
+  rw [ite_eq_right hne, ite_eq_left ht, Rat.zero_add]
 
 private theorem matrixA_at (i j : NodeId) : matrixA sharedPrereqGraph i j =
     (if (⟨1⟩ : NodeId) == i && (⟨0⟩ : NodeId) == j then (1 : Rat) / 6 else 0) +
@@ -626,15 +661,15 @@ private theorem matrixA_fork_nonneg (i j : NodeId) : 0 ≤ matrixA sharedPrereqG
   cases hL : ((⟨1⟩ : NodeId) == i && (⟨0⟩ : NodeId) == j) <;>
     cases hR : ((⟨2⟩ : NodeId) == i && (⟨0⟩ : NodeId) == j)
   · have hne : ¬ (false = true) := by decide
-    rw [if_neg hne, Rat.zero_add]
+    rw [ite_eq_right hne, Rat.zero_add]
     exact Rat.le_refl
   · have hne : ¬ (false = true) := by decide
     have ht : true = true := rfl
-    rw [if_neg hne, if_pos ht, Rat.zero_add]
+    rw [ite_eq_right hne, ite_eq_left ht, Rat.zero_add]
     exact ratNatDivNonneg 1 6 (by decide) (by decide)
   · have ht : true = true := rfl
     have hne : ¬ (false = true) := by decide
-    rw [if_pos ht, if_neg hne, Rat.add_zero]
+    rw [ite_eq_left ht, ite_eq_right hne, Rat.add_zero]
     exact ratNatDivNonneg 1 6 (by decide) (by decide)
   · exact ratAddNonneg (ratNatDivNonneg 1 6 (by decide) (by decide))
       (ratNatDivNonneg 1 6 (by decide) (by decide))
@@ -1054,7 +1089,11 @@ theorem fork_equal_components (v : NodeId → Rat) (lam : Rat)
     have hxratio : v ⟨0⟩ = (2 / 3 : Rat) * v ⟨1⟩ := by
       have heq3 : (3 : Rat) * v ⟨0⟩ = (2 : Rat) * v ⟨1⟩ := ratSubEqZero hlin
       have hdiv3 := congrArg (fun x => x / (3 : Rat)) heq3
-      rw [Rat.mul_comm (3 : Rat) (v ⟨0⟩), Rat.mul_div_cancel (by simpa [Rat.natCast_ofNat] using ratCastNeZero 3 (by decide))] at hdiv3
+      rw [Rat.mul_comm (3 : Rat) (v ⟨0⟩)] at hdiv3
+      have hcancel : v ⟨0⟩ * (3 : Rat) / (3 : Rat) = v ⟨0⟩ := by
+        simp only [← Rat.natCast_ofNat (a := 3)]
+        exact Rat.mul_div_cancel (ratCastNeZero 3 (by decide))
+      rw [hcancel] at hdiv3
       have hmove : (2 : Rat) * v ⟨1⟩ / (3 : Rat) = (2 / 3 : Rat) * v ⟨1⟩ := by
         rw [Rat.div_def, Rat.div_def, Rat.mul_assoc, Rat.mul_comm (v ⟨1⟩) ((3 : Rat)⁻¹), ←
           Rat.mul_assoc]
@@ -1301,9 +1340,14 @@ def goodState : SchedulaState where
   damping := alpha
   hasPositiveEigenvector := isPositiveEigenvector sharedPrereqGraph forkVec (4 / 15)
 
+theorem shared_prereq_ingests_fleet_probe :
+    graphIngestsFleetProbeAsEvidence sharedPrereqGraph := by
+  refine ⟨prereqNode, ?_, rfl⟩
+  simp [sharedPrereqGraph]
+
 theorem good_graph : graphClause goodState := by
   unfold graphClause
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, rfl, ?_, ?_, rfl⟩
   · simpa [goodState, graphHasNoDirectedCycle] using fork_no_cycle
   · simpa [goodState] using fork_shared
   · intro e he
@@ -1336,7 +1380,8 @@ theorem good_graph : graphClause goodState := by
       exact ⟨Rat.natCast_nonneg, Rat.natCast_nonneg, by decide⟩
     · unfold rightNode
       exact ⟨Rat.natCast_nonneg, Rat.natCast_nonneg, by decide⟩
-  · rfl
+  · simpa [goodState] using shared_prereq_ingests_fleet_probe
+  · exact ⟨rfl, rfl, ⟨rfl, rfl, rfl, rfl, by decide⟩⟩
 
 theorem listed_zero_before_one : listedBefore [⟨0⟩, ⟨1⟩] ⟨0⟩ ⟨1⟩ := by
   unfold listedBefore
@@ -1354,7 +1399,7 @@ theorem score_cost_one_benefit_two : scoreOf benefitHigher = Score.finite 2 := b
   rw [h1, h2]
   rw [Rat.div_def, ratOneInv, Rat.mul_one]
   rw [← Rat.natCast_ofNat (a := 1)]
-  rw [if_pos (Rat.natCast_pos.mpr (by decide : (0 : Nat) < 1))]
+  rw [ite_eq_left (Rat.natCast_pos.mpr (by decide : (0 : Nat) < 1))]
 
 theorem score_cost_two_benefit_two : scoreOf benefitLower = Score.finite 1 := by
   unfold scoreOf mid benefitLower
@@ -1368,7 +1413,7 @@ theorem score_cost_two_benefit_two : scoreOf benefitLower = Score.finite 1 := by
     exact ratNatDivSelf 2 (by decide)
   rw [hdiv]
   rw [← Rat.natCast_ofNat (a := 2)]
-  rw [if_pos (Rat.natCast_pos.mpr (by decide : (0 : Nat) < 2))]
+  rw [ite_eq_left (Rat.natCast_pos.mpr (by decide : (0 : Nat) < 2))]
 
 theorem strictScoreOrder_finite_two_one :
     strictScoreOrder (Score.finite 2) (Score.finite 1) := by
@@ -1529,7 +1574,7 @@ theorem disagree_general (r : LedgerRecord)
 
 theorem good_ledger : ledgerClause goodState := by
   unfold ledgerClause
-  refine ⟨rfl, ?_, ?_⟩
+  refine ⟨rfl, rfl, rfl, ?_, ?_, ?_, ?_, rfl⟩
   · unfold goodState
     exact List.cons_ne_nil _ _
   · intro r hr
@@ -1539,6 +1584,8 @@ theorem good_ledger : ledgerClause goodState := by
     unfold honestRow
     exact ⟨Rat.natCast_nonneg, Rat.natCast_nonneg, Rat.natCast_nonneg,
       Rat.natCast_nonneg, Rat.natCast_nonneg⟩
+  · simpa [goodState] using shared_prereq_ingests_fleet_probe
+  · exact ⟨rfl, rfl, ⟨rfl, rfl, rfl, rfl, by decide⟩⟩
 
 theorem linear_pool_eq (old actual : Rat) :
     linearPool old actual = (old * 4 + actual) / 5 := by
@@ -1597,10 +1644,10 @@ theorem good_benchmarks : benchmarkClause goodState := by
     · unfold liveBench honestRow
       rfl
 
-theorem structural_cost_num : structuralCost schedulaMeasure = (330 : Rat) := by
+theorem structural_cost_num : structuralCost schedulaMeasure = (359 : Rat) := by
   unfold structuralCost schedulaMeasure
-  show ((11 + 318 + 1 : Nat) : Rat) = 330
-  have h : (11 + 318 + 1 : Nat) = 330 := by decide
+  show ((11 + 347 + 1 : Nat) : Rat) = 359
+  have h : (11 + 347 + 1 : Nat) = 359 := by decide
   rw [h]
   rfl
 
@@ -1629,7 +1676,8 @@ theorem measure_line_count :
 
 theorem good_views : viewsClause goodState := by
   unfold viewsClause
-  refine ⟨?_, ?_, rfl, rfl, rfl⟩
+  refine ⟨?_, ?_, rfl, ⟨rfl, rfl⟩, rfl, rfl, rfl, rfl,
+    ⟨rfl, rfl, ⟨rfl, rfl, rfl, rfl, by decide⟩⟩, rfl, rfl⟩
   · intro k
     cases k
     · unfold derivedViews
@@ -1647,6 +1695,9 @@ theorem good_views : viewsClause goodState := by
     · unfold derivedViews
       dsimp
       exact List.mem_cons_of_mem ViewKind.kanban (List.mem_cons_of_mem ViewKind.gantt (List.mem_cons_of_mem ViewKind.mermaid (List.mem_cons_of_mem ViewKind.ranked List.mem_cons_self)))
+    · unfold derivedViews
+      dsimp
+      exact List.mem_cons_of_mem ViewKind.kanban (List.mem_cons_of_mem ViewKind.gantt (List.mem_cons_of_mem ViewKind.mermaid (List.mem_cons_of_mem ViewKind.ranked (List.mem_cons_of_mem ViewKind.calibration List.mem_cons_self))))
   · unfold goodState
     rfl
 
@@ -1795,6 +1846,110 @@ theorem chain_fails_graph : ¬ graphClause chainState := by
   unfold graphClause at h
   obtain ⟨_, hshared, _⟩ := h
   exact chain_not_shared (by simpa [chainState] using hshared)
+
+theorem ledger_host_is_designated_server_host :
+    ledgerHostName = "the designated server host" :=
+  rfl
+
+theorem service_host_is_designated_server_host :
+    serviceHostName = "the designated server host" :=
+  rfl
+
+theorem designated_server_host_lock : designatedServerHostLock :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem spec_version_stays_010 : specVersionStays010 :=
+  rfl
+
+theorem no_network_listener : networkListenerPresent = false :=
+  rfl
+
+theorem service_may_not_add_network_listener :
+    serviceMayAddNetworkListener = false :=
+  rfl
+
+theorem no_network_listener_lock : noNetworkListenerLock :=
+  ⟨rfl, rfl, rfl⟩
+
+theorem fleet_compliance_view_from_same_stored_graph :
+    fleetComplianceViewFromSameStoredGraph :=
+  ⟨rfl, rfl⟩
+
+theorem fleet_compliance_view_lock : fleetComplianceViewLock :=
+  ⟨⟨rfl, rfl⟩, rfl, rfl, rfl⟩
+
+theorem fleet_probe_kind_is_fleet_probe : fleetProbeKind = "fleet-probe" :=
+  rfl
+
+theorem fleet_probe_origin_bound_is_one : fleetProbeOriginBound = 1 :=
+  rfl
+
+theorem fleet_probe_first_origin_allowed : fleetProbeOriginAllowed 0 = true :=
+  rfl
+
+theorem fleet_probe_later_origin_refused : fleetProbeOriginAllowed 1 = false :=
+  rfl
+
+theorem fleet_probe_frame_prefix_width_is_4 :
+    fleetProbeFramePrefixWidthBytes = 4 :=
+  rfl
+
+theorem fleet_probe_frame_length_is_unsigned_big_endian :
+    fleetProbeFrameLengthIsUnsignedBigEndian = true :=
+  rfl
+
+theorem fleet_probe_payload_cap_is_64_kib :
+    fleetProbePayloadCapBytes = 64 * 1024 :=
+  rfl
+
+theorem fleet_probe_envelope_owner_is_0015 :
+    fleetProbeEnvelopeOwnerSpecNumber = 15 :=
+  rfl
+
+theorem fleet_probe_delta_fields_complete : fleetProbeDeltaFieldsComplete :=
+  ⟨rfl, rfl, rfl⟩
+
+theorem fleet_probe_seq_increases : fleetProbeSeqIncreases :=
+  ⟨rfl, rfl⟩
+
+theorem fleet_probe_ingested_as_node_evidence_links :
+    fleetProbeIngestedAsNodeEvidenceLinks :=
+  ⟨rfl, rfl, ⟨rfl, rfl, rfl, rfl, by decide⟩⟩
+
+theorem fleet_probe_envelope_lock : fleetProbeEnvelopeLock :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ⟨rfl, rfl, rfl⟩, ⟨rfl, rfl⟩,
+    ⟨rfl, rfl, ⟨rfl, rfl, rfl, rfl, by decide⟩⟩⟩
+
+theorem clause_410_item2_science : clause410Item2Science :=
+  ⟨⟨⟨rfl, rfl⟩, rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl⟩⟩
+
+theorem conforming_schedula_not_claimed :
+    conformingSchedulaClaimed = false :=
+  rfl
+
+theorem encoded_line_count_is_live : encodedLineCountIsLive :=
+  rfl
+
+theorem structural_cost_is_live : structuralCostIsLive :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+theorem ingest_uses_stored_rows_not_socket_fact :
+    ingestUsesStoredRowsNotSocketFact :=
+  ⟨rfl, rfl⟩
+
+theorem residual_61_item12_fact : residual61Item12Fact :=
+  designated_server_host_lock
+
+theorem residual_61_item13_fact : residual61Item13Fact :=
+  ⟨no_network_listener_lock, fleet_probe_ingested_as_node_evidence_links,
+    ingest_uses_stored_rows_not_socket_fact⟩
+
+theorem residual_61_item14_fact : residual61Item14Fact :=
+  fleet_compliance_view_lock
+
+theorem fixture_node_evidence_is_fleet_probe :
+    fixtureNodeEvidenceIsFleetProbe :=
+  rfl
 
 def emptyBenchState : SchedulaState :=
   { goodState with benchmarks := [] }

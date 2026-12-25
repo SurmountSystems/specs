@@ -284,7 +284,7 @@ theorem read_live_byte_identity_claim_is_not_claimed_true :
   native_decide
 
 /-- A FastC waiver of byte identity yields False. The flag is the existing claimed-true flag. -/
-def claimingFastCWaivesByteIdentityYieldsFalse :
+theorem claimingFastCWaivesByteIdentityYieldsFalse :
     mashFastCWaivesByteIdentityIsFalse := by
   intro h
   exact Bool.noConfusion h
@@ -479,5 +479,56 @@ theorem ci_five_named_compilers_are_in_the_set :
 theorem ci_reference_target_does_not_satisfy_clause42_item6 :
     ciReferenceTargetSatisfiesClause42Item6 = false :=
   rfl
+
+theorem clause_410 : clause410 :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem clause_410_items : clause410Items :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem clause_411 : clause411 :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem clause_411_items : clause411Items :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem clause_410_this_repo_does_not_require_cargo :
+    clause410ThisRepoDoesNotRequireCargo = true :=
+  rfl
+
+theorem clause_411_this_repo_does_not_require_cargo_or_rustc :
+    clause411ThisRepoDoesNotRequireCargoOrRustc = true :=
+  rfl
+
+theorem clause_410_product_tree_not_claimed_implemented :
+    clause410ProductTreeClaimedImplemented = false :=
+  rfl
+
+theorem clause_411_product_tree_not_claimed_implemented :
+    clause411ProductTreeClaimedImplemented = false :=
+  rfl
+
+theorem clause_410_encodings_not_claimed_complete :
+    clause410EncodingsClaimedComplete = false :=
+  rfl
+
+theorem clause_411_encodings_not_claimed_complete :
+    clause411EncodingsClaimedComplete = false :=
+  rfl
+
+theorem mash_this_repo_requires_cargo_is_false :
+    mashThisRepoRequiresCargoIsFalse := by
+  intro h
+  exact Bool.noConfusion h
+
+theorem mash_clause_410_claimed_implemented_is_false :
+    mashClause410ClaimedImplementedIsFalse := by
+  intro h
+  exact Bool.noConfusion h
+
+theorem mash_clause_411_claimed_implemented_is_false :
+    mashClause411ClaimedImplementedIsFalse := by
+  intro h
+  exact Bool.noConfusion h
 
 end Ci

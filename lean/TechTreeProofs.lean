@@ -61,7 +61,21 @@ theorem majestic_memex_published :
 theorem node_kind_code_numbered_spec : nodeKindCode .numberedSpec = 1 :=
   rfl
 
+theorem node_kind_code_repo : nodeKindCode .repo = 7 := rfl
+
+theorem node_kind_code_toolchain : nodeKindCode .toolchain = 8 := rfl
+
+theorem node_kind_code_upgrade_wave : nodeKindCode .upgradeWave = 9 := rfl
+
 theorem edge_kind_code_cites : edgeKindCode .cites = 2 := rfl
+
+theorem edge_kind_code_uses_toolchain : edgeKindCode .usesToolchain = 5 :=
+  rfl
+
+theorem edge_kind_code_tracks_upgrade : edgeKindCode .tracksUpgrade = 6 :=
+  rfl
+
+theorem edge_kind_code_blocks : edgeKindCode .blocks = 7 := rfl
 
 theorem live_encodings_without_proofs :
     liveContainsSpecEncodings = true ∧
@@ -258,7 +272,7 @@ theorem node_kind_code_inverse (k : NodeKind) :
 
 theorem node_kind_code_0_none : nodeKindOfCode 0 = none := rfl
 
-theorem node_kind_code_7_none : nodeKindOfCode 7 = none := rfl
+theorem node_kind_code_10_none : nodeKindOfCode 10 = none := rfl
 
 theorem edge_kind_code_inverse (e : EdgeKind) :
     edgeKindOfCode (edgeKindCode e) = some e := by
@@ -266,7 +280,66 @@ theorem edge_kind_code_inverse (e : EdgeKind) :
 
 theorem edge_kind_code_0_none : edgeKindOfCode 0 = none := rfl
 
-theorem edge_kind_code_5_none : edgeKindOfCode 5 = none := rfl
+theorem edge_kind_code_8_none : edgeKindOfCode 8 = none := rfl
+
+theorem encode_len_bytes_empty : encodeLenBytes "" = [0] := rfl
+
+theorem encode_fixture_node0_empty_metadata :
+    encodeNode fixtureNode0 =
+      [0, 1, 12] ++ bytesOfString "0000_spec.md" ++ [0] := by
+  native_decide
+
+theorem name_not_in_node_bytes :
+    encodeNode { fixtureNode0 with name := "label" } = encodeNode fixtureNode0 :=
+  by native_decide
+
+theorem decode_encode_fixture_node0 :
+    decodeNode (encodeNode fixtureNode0) = some (fixtureNode0, []) := by
+  native_decide
+
+theorem nonempty_metadata_node_roundtrip :
+    decodeNode (encodeNode fixtureNodeMeta) = some (fixtureNodeMeta, []) := by
+  native_decide
+
+theorem encode_fixture_node_meta_appends_metadata :
+    encodeNode fixtureNodeMeta = fixtureNodeMetaBytes := by
+  native_decide
+
+theorem decode_non_ascii_metadata_node :
+    decodeNode (encodeNode nonAsciiMetadataNode) = none := by
+  native_decide
+
+theorem non_ascii_metadata_encode_is_none :
+    encodeGraph [nonAsciiMetadataNode] [] = none := by
+  native_decide
+
+theorem old_node_bytes_without_metadata_rejected :
+    decodeNode oldNodeBytesWithoutMetadata = none := by
+  native_decide
+
+theorem nonempty_metadata_graph_roundtrip :
+    decodeGraph ((encodeGraph [fixtureNodeMeta] []).getD []) =
+      some ([fixtureNodeMeta], []) := by
+  native_decide
+
+theorem new_kind_graph_ok :
+    graphOk fixtureNewKindNodes fixtureNewKindEdges = true := by
+  native_decide
+
+theorem new_kind_graph_roundtrip :
+    decodeGraph
+        ((encodeGraph fixtureNewKindNodes fixtureNewKindEdges).getD []) =
+      some (fixtureNewKindNodes, fixtureNewKindEdges) := by
+  native_decide
+
+theorem cyclic_new_kinds_encode_is_none :
+    encodeGraph [fixtureNodeMeta, fixtureToolchainNode] fixtureNewKindLoop =
+      none := by
+  native_decide
+
+theorem non_ascii_metadata_not_graph_ok :
+    graphOk [nonAsciiMetadataNode] [] = false := by
+  native_decide
 
 theorem duplicate_ids_not_graph_ok :
     graphOk duplicateIdNodes fixtureChain = false := by

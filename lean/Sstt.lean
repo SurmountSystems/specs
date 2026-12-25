@@ -122,7 +122,7 @@ def enumFrom (i : Nat) : List String → List (Nat × String)
 
 def assignNodes (paths : List String) : List Node :=
   (enumFrom 0 (sortPaths paths)).map fun (i, p) =>
-    { id := i, kind := classifyPath p, path := p }
+    { id := i, kind := classifyPath p, path := p, metadata := "", name := "" }
 
 def idOfPath (nodes : List Node) (p : String) : Option Nat :=
   match nodes.find? (fun n => n.path == p) with
@@ -250,6 +250,8 @@ def graphFailReason (nodes : List Node) (edges : List Edge) : String :=
     "edge endpoint missing"
   else if !pathsAreAscii nodes then
     "path is not ASCII"
+  else if !metadataAreAscii nodes then
+    "metadata is not ASCII"
   else if !isDag (nodeIds nodes) (edgePairs edges) then
     "encoded graph has a directed cycle"
   else

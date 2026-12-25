@@ -13,7 +13,7 @@ import FormalVibeficationSpec
 import SpecRegistry
 
 set_option maxRecDepth 10000
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 400000
 
 namespace Proofs_0011
 
@@ -56,15 +56,20 @@ theorem mash_encoding_and_proofs_nonconforming :
         markedAsProof := true } = false :=
   rfl
 
-theorem encoded_size : encodedLines.size = 310 := by native_decide
+theorem encoded_size : encodedLines.size = 328 := by native_decide
 
-theorem line_count : lineCount = 310 := by native_decide
+theorem line_count : lineCount = 328 := by native_decide
 
 theorem line_count_matches_array : lineCount = encodedLines.size := rfl
 
 theorem first_line :
     encodedLines[0]? =
       some { number := 1, text := "# Surmount Systems Tech Tree" } := by
+  native_decide
+
+theorem residual_line_296 :
+    encodedLines[295]? =
+      some { number := 296, text := "4. Companion encodings in `lean/TechTreeSpec.lean` include `Node.metadata`, node kind codes 7 through 9 (`repo`, `toolchain`, `upgradeWave`), and edge kind codes 5 through 7 (`usesToolchain`, `tracksUpgrade`, `blocks`). Encode writes identity, kind, path, then metadata. The Lake writer in `lean/Sstt.lean` uses that record and writes empty ASCII metadata. The sibling line encoding `0011_Surmount_Systems_Tech_Tree.lean` and proofs in `lean/Proofs_0011.lean` encode the physical lines of this markdown. A conforming Surmount product writer is still not claimed shipped." } := by
   native_decide
 
 /-- True when some encoded line text contains `needle` as a contiguous substring. -/
@@ -77,6 +82,16 @@ theorem contains_tech_tree : mentions "Surmount Systems Tech Tree" = true := by
 theorem mentions_sstt : mentions ".sstt" = true := by native_decide
 
 theorem mentions_magic : mentions "SSTECHTREE01" = true := by native_decide
+
+theorem mentions_upgradeWave : mentions "upgradeWave" = true := by native_decide
+
+theorem mentions_usesToolchain : mentions "usesToolchain" = true := by native_decide
+
+theorem mentions_tracksUpgrade : mentions "tracksUpgrade" = true := by native_decide
+
+theorem mentions_blocks : mentions "`blocks`" = true := by native_decide
+
+theorem mentions_metadata_length : mentions "metadata length" = true := by native_decide
 
 theorem mentions_compact_size : mentions "CompactSize" = true := by
   native_decide
