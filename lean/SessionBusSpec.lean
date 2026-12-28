@@ -17,7 +17,8 @@
   The act tier keys default to false. There is no network listener.
   The socket allows the same uid only. The transcript returns deltas only.
   The socket wire schema is postcard. TOON remains named at the LLM and
-  MCP boundary. Postcard is not a Form 1 pin or a Form 2 pin here.
+  MCP boundary. Postcard is a Form 1 pin at ref/postcard. It is not a
+  Form 2 pin.
 
   Comments in this module use the CATE leftover unstack floor. They do
   not claim every comment is a complete American English thought.
@@ -475,8 +476,8 @@ def toonAtModelBoundary : Bool := true
 
 def toonIsNamedAlternativeAtLlmMcp : Bool := true
 
-/-- Postcard is not a Form 1 pin or a Form 2 pin in this repository. -/
-def postcardForm1PinPresent : Bool := false
+/-- Residual 6.6 item 17. Postcard is a Form 1 pin at ref/postcard. -/
+def postcardForm1PinPresent : Bool := true
 
 def postcardForm2PinPresent : Bool := false
 
@@ -497,12 +498,12 @@ def mashToonIsSocketWire : Prop :=
 def mashToonIsSocketWireIsFalse : Prop :=
   mashToonIsSocketWire → False
 
-/-- Claiming a Form 1 or Form 2 postcard pin in this repository. -/
-def mashPostcardPinned : Prop :=
-  postcardPinnedInThisRepository = true
+/-- Claiming postcard is unpinned. Residual 6.6 item 17 records Form 1. -/
+def mashPostcardUnpinned : Prop :=
+  postcardPinnedInThisRepository = false
 
-def mashPostcardPinnedIsFalse : Prop :=
-  mashPostcardPinned → False
+def mashPostcardUnpinnedIsFalse : Prop :=
+  mashPostcardUnpinned → False
 
 /-- Clause 4.9. Frame is 4 bytes of unsigned big endian length, then payload. -/
 def framePrefixWidthBytes : Nat := 4
@@ -1057,9 +1058,9 @@ def postcardSocketLockHolds : Bool :=
     !toonIsWireFormat &&
     toonAtModelBoundary &&
     toonIsNamedAlternativeAtLlmMcp &&
-    !postcardForm1PinPresent &&
+    postcardForm1PinPresent &&
     !postcardForm2PinPresent &&
-    !postcardPinnedInThisRepository &&
+    postcardPinnedInThisRepository &&
     !payloadMustBeUtf8 &&
     framePrefixWidthBytes == 4 &&
     frameLengthIsBigEndian &&

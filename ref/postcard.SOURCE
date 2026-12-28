@@ -1,0 +1,49 @@
+postcard (Postcard binary codec)
+================================
+
+Canonical git repository:
+	https://github.com/jamesmunns/postcard.git
+
+Local path:
+	ref/postcard (git submodule)
+
+This metadata file:
+	ref/postcard.SOURCE (sibling of the submodule directory; not inside it)
+
+Pin recorded in this tree:
+	Tag:    postcard/v1.2.0 (lightweight)
+	Commit: f02e1047fb7fcab023000aa63ffca06fea44836e
+
+Why this pin:
+	Specification 0015 names this publisher git and names no crate version.
+	crates.io crate postcard max stable version is 1.2.0. This tree pins
+	that stable tag, not a 2.0.0-rc prerelease. The tag is lightweight:
+	git ls-remote of refs/tags/postcard/v1.2.0^{} printed nothing, so the
+	pin is the unpeeled tag object, which is the commit.
+
+Form:
+	Form 1 git submodule from the publisher repository.
+
+License:
+	MIT OR Apache-2.0. Upstream LICENSE-MIT and LICENSE-APACHE are in the
+	tree at this pin. Surmount does not own that text; this is a pin of
+	the publisher tree. This repository's Unlicense does not relicense
+	the pin.
+
+Accessed:
+	2026-12-28
+
+How to re-check the pin (from repo root; requires git permission when used
+by an agent):
+	1. git ls-remote https://github.com/jamesmunns/postcard.git 'refs/tags/postcard/v1.2.0^{}'
+	   (empty stdout: lightweight tag)
+	2. git ls-remote https://github.com/jamesmunns/postcard.git 'refs/tags/postcard/v1.2.0'
+	   stdout on 2026-12-28:
+	   f02e1047fb7fcab023000aa63ffca06fea44836e	refs/tags/postcard/v1.2.0
+	3. git -C ref/postcard describe --tags --always
+	4. git -C ref/postcard rev-parse HEAD
+
+Do not edit files inside this submodule. Cite the tag and commit instead.
+Do not place Surmount-only metadata inside the submodule working tree.
+Canonical upstream URL remains first-class; the submodule freezes the
+reviewed pin for this repository.

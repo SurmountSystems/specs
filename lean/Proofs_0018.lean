@@ -43,7 +43,11 @@ theorem product_name_is_surmount_app :
 
 theorem spec_version_is_010 : specVersion = "0.1.0" := rfl
 
-theorem spec_version_date : specVersionDate = "20261225" := rfl
+theorem spec_version_date : specVersionDate = "20261228" := rfl
+
+theorem first_publication_date :
+    firstPublicationDate = "20261225" :=
+  rfl
 
 theorem spec_is_not_0017 : specNumber ≠ 17 := by decide
 
@@ -233,6 +237,131 @@ theorem clause411_named_gate_cite : clause411NamedGateCite :=
 
 theorem clause411_holds : clause411Holds = true := rfl
 
+/-- Clause 4.12 named encoding. Personas are first class. No L4. -/
+theorem clause412_first_class_personas :
+    clause412FirstClassPersonas :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem clause412_holds : clause412Holds = true := rfl
+
+theorem personas_first_class : personasFirstClass = true := rfl
+
+theorem persona_is_not_a_layer : personaIsLayer = false := rfl
+
+theorem there_is_no_l4 : thereIsL4 = false := rfl
+
+theorem does_not_invent_persona_roster :
+    inventsPersonaRoster = false :=
+  rfl
+
+/-- Clause 4.13 named encoding. Shell engine cites specification 0004. -/
+theorem clause413_delta_engine_cites_0004 :
+    clause413DeltaEngineCites0004 :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem clause413_holds : clause413Holds = true := rfl
+
+theorem delta_engine_cites_0004 : deltaEngineCites0004 = true := rfl
+
+theorem does_not_restate_0004_must :
+    restates0004MustOrShall = false :=
+  rfl
+
+/-- Clause 4.14 named encoding. Inner desktop supersedes coordinator gui. -/
+theorem clause414_inner_desktop : clause414InnerDesktop :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+    rfl, rfl, rfl⟩
+
+theorem clause414_holds : clause414Holds = true := rfl
+
+theorem inner_desktop_supersedes_coordinator_gui :
+    innerDesktopSupersedesCoordinatorGui = true :=
+  rfl
+
+theorem inner_desktop_is_l0 : innerDesktopIsL0 = true := rfl
+
+theorem does_not_restate_bisection :
+    restatesBisectionAlgorithm = false :=
+  rfl
+
+/-- Clause 4.15 named encoding. Carbonado is unnumbered. -/
+theorem clause415_multi_device_transport :
+    clause415MultiDeviceTransport :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem clause415_holds : clause415Holds = true := rfl
+
+theorem carbonado_unnumbered : carbonadoAssigned = false := rfl
+
+theorem carbonado_is_trait_backend :
+    carbonadoIsTraitBackend = true :=
+  rfl
+
+/-- Clause 4.16 named encoding. Never pause on pinned model unavailability. -/
+theorem clause416_pinned_model_unavailability :
+    clause416PinnedModelUnavailability :=
+  ⟨rfl, rfl⟩
+
+theorem clause416_holds : clause416Holds = true := rfl
+
+theorem does_not_pause_on_pinned_model_unavailable :
+    pauseOnPinnedModelUnavailable = false :=
+  rfl
+
+/-- Clause 4.17 named encoding. FastFlowLM and Colibri on an XDNA NPU. -/
+theorem clause417_local_npu_inference :
+    clause417LocalNpuInference :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem clause417_holds : clause417Holds = true := rfl
+
+/-- Clause 4.18 named encoding. Embeds Memex. Magic owned by 0012. -/
+theorem clause418_embedded_memex : clause418EmbeddedMemex :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem clause418_holds : clause418Holds = true := rfl
+
+theorem memex_magic_is_majestic : memexMagic = "MAJESTIC" := rfl
+
+theorem memex_magic_version_byte_is_one :
+    memexMagicVersionByte = 1 :=
+  rfl
+
+/-- Clause 4.19 named encoding. F(v) weights sum to 100. H(v) in {0, 1}. -/
+theorem fitness_hard_gate_range : fitnessHardGateRange :=
+  ⟨rfl, rfl⟩
+
+theorem fitness_weights_sum_is_100 : fitnessWeightsSum = 100 := rfl
+
+theorem promotion_margin_is_3 : promotionMargin = 3 := rfl
+
+theorem clause419_fitness : clause419Fitness :=
+  ⟨fitness_hard_gate_range, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+    rfl, rfl, rfl⟩
+
+theorem clause419_holds : clause419Holds = true := rfl
+
+theorem fargo_is_specification_0019 :
+    fargoIsSpecification0019 = true :=
+  rfl
+
+theorem does_not_steal_0019 : steals0019 = false := rfl
+
+/-- Residual 6.1 item 10. Fargo is 0019. Carbonado stays unnumbered. -/
+theorem residual_item_10_fargo_carbonado :
+    residualItem10FargoCarbonado :=
+  ⟨rfl, rfl, rfl⟩
+
+theorem residual_item_10_holds : residualItem10Holds = true := rfl
+
+theorem slix_is_residual_os_bootstrap :
+    slixIsResidualOsBootstrap = true :=
+  rfl
+
+theorem slix_not_claimed_as_product :
+    slixClaimedAsProduct = false :=
+  rfl
+
 theorem named_gate_cite_is_0007_ci_clause_41 :
     namedGateCiteFile = "0007_CI.md" ∧ namedGateCiteClause = "4.1" :=
   ⟨rfl, rfl⟩
@@ -294,6 +423,14 @@ theorem required_conformance : requiredConformance :=
     clause49_monitor_fleet_probe_grid,
     clause410_radars_nix_offline_cron,
     clause411_named_gate_cite,
+    clause412_first_class_personas,
+    clause413_delta_engine_cites_0004,
+    clause414_inner_desktop,
+    clause415_multi_device_transport,
+    clause416_pinned_model_unavailability,
+    clause417_local_npu_inference,
+    clause418_embedded_memex,
+    clause419_fitness,
     spec_identity_holds,
     this_repo_separates,
     rfl,

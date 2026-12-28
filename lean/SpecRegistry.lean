@@ -26,7 +26,12 @@
   Number 0018 is Surmount App (`0018_Surmount_App.md`). It is not Schedula.
   A conforming Surmount App is not claimed. This sentence does not claim
   that the gate passed.
-  fargo and SSSP have no assigned numbers. Existing
+  Number 0019 is Fargo (`0019_Fargo.md`). A conforming Fargo is not claimed.
+  Number 0020 is SUDAX (`0020_SUDAX.md`). A conforming SUDAX is not claimed.
+  Number 0021 is Slix (`0021_Slix.md`). A conforming Slix is not claimed.
+  Number 0022 is Draconian Spatial Encoding
+  (`0022_Draconian_Spatial_Encoding.md`). A conforming encoder is not claimed.
+  SSSP has no assigned number. Carbonado has no assigned number. Existing
   `ref/` pins remain; new pins are added when present.
 
   Residual honesty: do not assert that a named product never started.
@@ -73,6 +78,14 @@ def schedulaSpecNumber : Nat := 17
 def schedulaFileName : String := "0017_Schedula.md"
 def surmountAppSpecNumber : Nat := 18
 def surmountAppFileName : String := "0018_Surmount_App.md"
+def fargoSpecNumber : Nat := 19
+def fargoFileName : String := "0019_Fargo.md"
+def sudaxSpecNumber : Nat := 20
+def sudaxFileName : String := "0020_SUDAX.md"
+def slixSpecNumber : Nat := 21
+def slixFileName : String := "0021_Slix.md"
+def draconianSpatialSpecNumber : Nat := 22
+def draconianSpatialFileName : String := "0022_Draconian_Spatial_Encoding.md"
 def unlicenseSpecNumber : Nat := 9
 def pdossSpecNumber : Nat := 9
 def unlicenseFileName : String := "0009_PDOSS.md"
@@ -154,6 +167,22 @@ def publishedEntries : List RegistryEntry :=
     , { number := 18
         fileName := "0018_Surmount_App.md"
         productName := "Surmount App"
+        published := true }
+    , { number := 19
+        fileName := "0019_Fargo.md"
+        productName := "Fargo"
+        published := true }
+    , { number := 20
+        fileName := "0020_SUDAX.md"
+        productName := "SUDAX"
+        published := true }
+    , { number := 21
+        fileName := "0021_Slix.md"
+        productName := "Slix"
+        published := true }
+    , { number := 22
+        fileName := "0022_Draconian_Spatial_Encoding.md"
+        productName := "Draconian Spatial Encoding"
         published := true } ]
 
 def plannedEntries : List RegistryEntry :=
@@ -167,10 +196,10 @@ def carbonadoAssigned : Bool := false
 
 def carbonadoAssignedNumber : Option Nat := none
 
-/-- fargo has no assigned specification number. -/
-def fargoAssigned : Bool := false
+/-- Fargo is numbered specification 0019. -/
+def fargoAssigned : Bool := true
 
-def fargoAssignedNumber : Option Nat := none
+def fargoAssignedNumber : Option Nat := some 19
 
 /-- Surmount Systems System Prompt is named, not specified. -/
 def ssspAssigned : Bool := false
@@ -206,6 +235,21 @@ def schedulaAssignedNumber : Option Nat := some 17
 def surmountAppAssigned : Bool := true
 
 def surmountAppAssignedNumber : Option Nat := some 18
+
+/-- SUDAX is numbered specification 0020. -/
+def sudaxAssigned : Bool := true
+
+def sudaxAssignedNumber : Option Nat := some 20
+
+/-- Slix is numbered specification 0021. -/
+def slixAssigned : Bool := true
+
+def slixAssignedNumber : Option Nat := some 21
+
+/-- Draconian Spatial Encoding is numbered specification 0022. -/
+def draconianSpatialAssigned : Bool := true
+
+def draconianSpatialAssignedNumber : Option Nat := some 22
 
 theorem spec_spec_is_0000 : specSpecNumber = 0 := rfl
 
@@ -339,15 +383,19 @@ theorem cate_is_not_0000 : cateSpecNumber ≠ 0 := by decide
 
 theorem cate_is_not_rsi : cateSpecNumber ≠ rsiSpecNumber := by decide
 
-theorem fargo_not_assigned : fargoAssigned = false := rfl
+theorem fargo_assigned : fargoAssigned = true := rfl
 
-theorem fargo_number_none : fargoAssignedNumber = none := rfl
+theorem fargo_number_some_19 : fargoAssignedNumber = some 19 := rfl
 
-theorem fargo_is_not_0005 : cateSpecNumber = 5 ∧ fargoAssigned = false :=
-  And.intro cate_is_0005 fargo_not_assigned
+theorem fargo_is_0019 : fargoSpecNumber = 19 := rfl
 
-theorem fargo_is_not_0006 : rsiSpecNumber = 6 ∧ fargoAssigned = false :=
-  And.intro rsi_is_0006 fargo_not_assigned
+theorem fargo_file : fargoFileName = "0019_Fargo.md" := rfl
+
+theorem fargo_is_not_0005 : cateSpecNumber = 5 ∧ fargoSpecNumber = 19 :=
+  And.intro cate_is_0005 fargo_is_0019
+
+theorem fargo_is_not_0006 : rsiSpecNumber = 6 ∧ fargoSpecNumber = 19 :=
+  And.intro rsi_is_0006 fargo_is_0019
 
 theorem sssp_not_assigned : ssspAssigned = false := rfl
 
@@ -418,6 +466,44 @@ theorem surmount_app_is_not_0017 : surmountAppSpecNumber ≠ 17 := by decide
 
 theorem schedula_is_not_0018 : schedulaSpecNumber ≠ 18 := by decide
 
+theorem sudax_is_0020 : sudaxSpecNumber = 20 := rfl
+
+theorem sudax_file : sudaxFileName = "0020_SUDAX.md" := rfl
+
+theorem sudax_assigned : sudaxAssigned = true := rfl
+
+theorem sudax_number_some_20 : sudaxAssignedNumber = some 20 := rfl
+
+theorem slix_is_0021 : slixSpecNumber = 21 := rfl
+
+theorem slix_file : slixFileName = "0021_Slix.md" := rfl
+
+theorem slix_assigned : slixAssigned = true := rfl
+
+theorem slix_number_some_21 : slixAssignedNumber = some 21 := rfl
+
+theorem draconian_spatial_is_0022 : draconianSpatialSpecNumber = 22 := rfl
+
+theorem draconian_spatial_file :
+    draconianSpatialFileName = "0022_Draconian_Spatial_Encoding.md" :=
+  rfl
+
+theorem draconian_spatial_assigned : draconianSpatialAssigned = true := rfl
+
+theorem draconian_spatial_number_some_22 :
+    draconianSpatialAssignedNumber = some 22 :=
+  rfl
+
+theorem fargo_is_not_0018 : fargoSpecNumber ≠ 18 := by decide
+
+theorem sudax_is_not_0019 : sudaxSpecNumber ≠ 19 := by decide
+
+theorem slix_is_not_0020 : slixSpecNumber ≠ 20 := by decide
+
+theorem draconian_spatial_is_not_0021 :
+    draconianSpatialSpecNumber ≠ 21 := by
+  decide
+
 theorem ssss_is_not_spec_0002 : ssssSpecNumber ≠ 2 := by decide
 
 theorem ssss_is_not_spec_0003 : ssssSpecNumber ≠ 3 := by decide
@@ -434,13 +520,14 @@ theorem carbonado_not_assigned : carbonadoAssigned = false := rfl
 
 theorem carbonado_number_none : carbonadoAssignedNumber = none := rfl
 
-theorem published_count_nineteen : publishedEntries.length = 19 := rfl
+theorem published_count_twenty_three : publishedEntries.length = 23 := rfl
 
 theorem planned_count_zero : plannedEntries.length = 0 := rfl
 
 theorem all_entry_numbers :
     allEntries.map (fun e => e.number) =
-      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18] :=
+      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+        19, 20, 21, 22] :=
   rfl
 
 theorem number_8_published :
@@ -543,6 +630,54 @@ theorem number_18_is_not_planned :
     (plannedEntries.any (fun e => e.number == 18)) = false :=
   rfl
 
+theorem number_19_published :
+    (allEntries.any (fun e => e.number == 19)) = true :=
+  rfl
+
+theorem number_19_is_published_file :
+    (publishedEntries.any (fun e => e.number == 19)) = true :=
+  rfl
+
+theorem number_19_is_not_planned :
+    (plannedEntries.any (fun e => e.number == 19)) = false :=
+  rfl
+
+theorem number_20_published :
+    (allEntries.any (fun e => e.number == 20)) = true :=
+  rfl
+
+theorem number_20_is_published_file :
+    (publishedEntries.any (fun e => e.number == 20)) = true :=
+  rfl
+
+theorem number_20_is_not_planned :
+    (plannedEntries.any (fun e => e.number == 20)) = false :=
+  rfl
+
+theorem number_21_published :
+    (allEntries.any (fun e => e.number == 21)) = true :=
+  rfl
+
+theorem number_21_is_published_file :
+    (publishedEntries.any (fun e => e.number == 21)) = true :=
+  rfl
+
+theorem number_21_is_not_planned :
+    (plannedEntries.any (fun e => e.number == 21)) = false :=
+  rfl
+
+theorem number_22_published :
+    (allEntries.any (fun e => e.number == 22)) = true :=
+  rfl
+
+theorem number_22_is_published_file :
+    (publishedEntries.any (fun e => e.number == 22)) = true :=
+  rfl
+
+theorem number_22_is_not_planned :
+    (plannedEntries.any (fun e => e.number == 22)) = false :=
+  rfl
+
 /-- Encode helper: tests that every published file is present use this list. -/
 def publishedBasenames : List String :=
   publishedEntries.map (fun e => e.fileName)
@@ -560,7 +695,11 @@ theorem published_filenames :
         "0015_Session_Bus.md",
         "0016_Structured_Hierarchical_Subagents.md",
         "0017_Schedula.md",
-        "0018_Surmount_App.md"] :=
+        "0018_Surmount_App.md",
+        "0019_Fargo.md",
+        "0020_SUDAX.md",
+        "0021_Slix.md",
+        "0022_Draconian_Spatial_Encoding.md"] :=
   rfl
 
 theorem published_basenames_are_entry_filenames :
@@ -785,6 +924,70 @@ theorem surmount_app_product_name :
     (publishedEntries.filter (fun e => e.number == 18)).map
         (fun e => e.productName) =
       ["Surmount App"] :=
+  rfl
+
+theorem fargo_entry_published :
+    (allEntries.filter (fun e => e.number == 19)).map (fun e => e.published) =
+      [true] :=
+  rfl
+
+theorem fargo_entry_filename :
+    (allEntries.filter (fun e => e.number == 19)).map (fun e => e.fileName) =
+      ["0019_Fargo.md"] :=
+  rfl
+
+theorem fargo_product_name :
+    (publishedEntries.filter (fun e => e.number == 19)).map
+        (fun e => e.productName) =
+      ["Fargo"] :=
+  rfl
+
+theorem sudax_entry_published :
+    (allEntries.filter (fun e => e.number == 20)).map (fun e => e.published) =
+      [true] :=
+  rfl
+
+theorem sudax_entry_filename :
+    (allEntries.filter (fun e => e.number == 20)).map (fun e => e.fileName) =
+      ["0020_SUDAX.md"] :=
+  rfl
+
+theorem sudax_product_name :
+    (publishedEntries.filter (fun e => e.number == 20)).map
+        (fun e => e.productName) =
+      ["SUDAX"] :=
+  rfl
+
+theorem slix_entry_published :
+    (allEntries.filter (fun e => e.number == 21)).map (fun e => e.published) =
+      [true] :=
+  rfl
+
+theorem slix_entry_filename :
+    (allEntries.filter (fun e => e.number == 21)).map (fun e => e.fileName) =
+      ["0021_Slix.md"] :=
+  rfl
+
+theorem slix_product_name :
+    (publishedEntries.filter (fun e => e.number == 21)).map
+        (fun e => e.productName) =
+      ["Slix"] :=
+  rfl
+
+theorem draconian_spatial_entry_published :
+    (allEntries.filter (fun e => e.number == 22)).map (fun e => e.published) =
+      [true] :=
+  rfl
+
+theorem draconian_spatial_entry_filename :
+    (allEntries.filter (fun e => e.number == 22)).map (fun e => e.fileName) =
+      ["0022_Draconian_Spatial_Encoding.md"] :=
+  rfl
+
+theorem draconian_spatial_product_name :
+    (publishedEntries.filter (fun e => e.number == 22)).map
+        (fun e => e.productName) =
+      ["Draconian Spatial Encoding"] :=
   rfl
 
 theorem unlicense_entry_published :

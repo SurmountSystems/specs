@@ -1,0 +1,55 @@
+Lix (lix.systems)
+=================
+
+Canonical git repository:
+	https://git.lix.systems/lix-project/lix.git
+
+Publisher page:
+	https://lix.systems/
+
+Local path:
+	ref/lix (git submodule)
+
+This metadata file:
+	ref/lix.SOURCE (sibling of the submodule directory; not inside it)
+
+Pin recorded in this tree:
+	Tag:              2.96.0 (annotated)
+	Unpeeled tag object: 2419b9f2c1a94eb45038612f538dc16ecdaadd97
+	Peeled commit:    f67b34faf17756bac7b30d7946f70d9bea92ae2d
+
+Why this pin:
+	Publisher git named by lix.systems. Specification 0021 names Lix as
+	prior art at lix.systems and names no version. This pin is the latest
+	2.9x release tag sampled on 2026-12-28. git ls-remote on this
+	publisher URL succeeded, so Form 1 applies. Do not pin
+	https://github.com/lix-project/lix.git as canonical. That GitHub
+	description starts with [MIRROR.
+
+Form:
+	Form 1 git submodule from the lix.systems publisher repository.
+
+License:
+	GNU Lesser General Public License Version 2.1 (COPYING at this tag).
+	Surmount does not own that text; this is a pin of the publisher
+	tree. This repository's Unlicense does not relicense the pin.
+
+Accessed:
+	2026-12-28
+
+How to re-check the pin (from repo root; requires git permission when used
+by an agent):
+	1. git ls-remote https://git.lix.systems/lix-project/lix.git 'refs/tags/2.96.0^{}'
+	   stdout on 2026-12-28:
+	   f67b34faf17756bac7b30d7946f70d9bea92ae2d	refs/tags/2.96.0^{}
+	2. git ls-remote https://git.lix.systems/lix-project/lix.git 'refs/tags/2.96.0'
+	   stdout on 2026-12-28:
+	   2419b9f2c1a94eb45038612f538dc16ecdaadd97	refs/tags/2.96.0
+	3. git -C ref/lix describe --tags --always
+	4. git -C ref/lix rev-parse HEAD
+
+Do not pin https://github.com/lix-project/lix.git as canonical.
+Do not edit files inside this submodule. Cite the tag and peeled commit
+instead. Do not place Surmount-only metadata inside the submodule working
+tree. Canonical upstream URL remains first-class; the submodule freezes
+the reviewed pin for this repository.

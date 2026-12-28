@@ -846,6 +846,17 @@ theorem lean_machine_is_spec_0013 : leanMachineSpecNumber = 13 := rfl
 theorem lean_machine_specified_in_0013_lean_machine :
     leanMachineSpecFileName = "0013_Lean_Machine.md" := rfl
 
+theorem fargo_is_spec_0019 : fargoSpecNumber = 19 := rfl
+
+theorem fargo_specified_in_0019_fargo :
+    fargoSpecFileName = "0019_Fargo.md" := rfl
+
+theorem fargo_has_spec_number : fargoHasSpecNumber = true := rfl
+
+theorem systems_lean_does_not_steal_fargo_number :
+    systemsLeanSpecNumber ≠ fargoSpecNumber := by
+  decide
+
 theorem compcert_is_not_unlicense : compCertIsUnlicense = false := rfl
 
 theorem spec_check_is_not_meaning_spec_encoding :
@@ -1259,9 +1270,6 @@ theorem heap_omega_as_owner_rejected :
 
 theorem heap_omega_reject_not_collapsed_into_bits_trivial :
     heapOmegaRejectCollapsedIntoBitsTrivial = false := rfl
-
-theorem fargo_has_no_spec_number :
-    fargoHasSpecNumber = false := rfl
 
 theorem llvm_cc_path_not_called_compcert_proved :
     llvmCcPathCalledCompCertProved = false := rfl

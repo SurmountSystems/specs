@@ -70,7 +70,10 @@ def runCases : List Case :=
     expectTrue "SSSSS is not specification 0003" (ssssSpecNumber != 3),
     expectEqNat "RSI is specification 0006" rsiSpecNumber 6,
     expectEqNat "CATE is specification 0005" cateSpecNumber 5,
-    expectFalse "fargo is not assigned" fargoAssigned,
+    expectTrue "fargo is assigned" fargoAssigned,
+    expectEqNat "fargo is specification 0019" fargoSpecNumber 19,
+    expectTrue "fargo assigned number is some 19"
+      (fargoAssignedNumber == some 19),
     expectFalse "Carbonado is not assigned" carbonadoAssigned,
     expectFalse "this spec does not claim an implementation exists"
       specClaimsImplementationExists,

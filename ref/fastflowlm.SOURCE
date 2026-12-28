@@ -1,0 +1,57 @@
+FastFlowLM (AMD ROCm local inference)
+=====================================
+
+Canonical git repository:
+	https://github.com/ROCm/FastFlowLM.git
+
+Older URL (HTTP 301 to the canonical git):
+	https://github.com/FastFlowLM/FastFlowLM
+
+Local path:
+	ref/fastflowlm (git submodule)
+
+This metadata file:
+	ref/fastflowlm.SOURCE (sibling of the submodule directory; not inside it)
+
+Pin recorded in this tree:
+	Tag:              v1.0.17 (annotated)
+	Unpeeled tag object: cf422e896d4c6892c55e7722cb3ec861530da990
+	Peeled commit:    4ea2b6c71d697e6b8514b27a2c655684e220766f
+
+Why this pin:
+	AMD/ROCm publisher git for FastFlowLM. Specification 0018 names
+	FastFlowLM and names no version. This pin is the latest library
+	release tag sampled on 2026-12-28. Do not pin a community fork.
+
+Form:
+	Form 1 git submodule from the AMD/ROCm publisher repository.
+
+License:
+	MIT. README License section at this tag says all of FastFlowLM is
+	MIT. THIRD_PARTY_NOTICES.txt at this tag includes the MIT License,
+	copyright 2026 Advanced Micro Devices, Inc. There is no root LICENSE
+	file at this tag. Surmount does not own that text; this is a pin of
+	the publisher tree. This repository's Unlicense does not relicense
+	the pin.
+
+Homepage:
+	https://fastflowlm.com/
+
+Accessed:
+	2026-12-28
+
+How to re-check the pin (from repo root; requires git permission when used
+by an agent):
+	1. git ls-remote https://github.com/ROCm/FastFlowLM.git 'refs/tags/v1.0.17^{}'
+	   stdout on 2026-12-28:
+	   4ea2b6c71d697e6b8514b27a2c655684e220766f	refs/tags/v1.0.17^{}
+	2. git ls-remote https://github.com/ROCm/FastFlowLM.git 'refs/tags/v1.0.17'
+	   stdout on 2026-12-28:
+	   cf422e896d4c6892c55e7722cb3ec861530da990	refs/tags/v1.0.17
+	3. git -C ref/fastflowlm describe --tags --always
+	4. git -C ref/fastflowlm rev-parse HEAD
+
+Do not edit files inside this submodule. Cite the tag and peeled commit
+instead. Do not place Surmount-only metadata inside the submodule working
+tree. Canonical upstream URL remains first-class; the submodule freezes
+the reviewed pin for this repository.

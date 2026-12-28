@@ -1,11 +1,13 @@
-personal_ws-1.1 en 308
+personal_ws-1.1 en 330
 ABI
+AbiCompat
 Abkhazia
 AbsInt
 ACID
 Acknowledgments
 ACP
 affine
+agentic
 Aland
 ANSI
 Anunnaki
@@ -31,12 +33,14 @@ bitstream
 blockquote
 blockquotes
 bootstrapped
+BorrowOrOwned
 Burkina
 Cabo
 cachix
 Carbonado
 cargo
 CATE
+catfooding
 ccomp
 Changelog
 changelog
@@ -49,6 +53,7 @@ CLI
 COCOMO
 codebase
 codec
+Colibri
 collectivities
 commit
 CompactSize
@@ -67,6 +72,7 @@ deterministic
 DIN
 direnv
 DOGE
+Draconian
 droit
 ECMA
 Ecma
@@ -83,7 +89,9 @@ equalities
 Eswatini
 excused
 facto
+Fargo
 fargo
+FargoLlvm
 Faroe
 Faso
 FastFlowLM
@@ -140,6 +148,7 @@ KV
 Lake
 LanguageID
 LanguageIDs
+LayoutCompat
 LCD
 leaderboards
 Lean
@@ -150,6 +159,7 @@ LF
 libbeastdb
 linter
 linux
+Lix
 LLVM
 LMDB
 lockfile
@@ -160,7 +170,9 @@ McBride
 McLelland
 MCP
 md
+Memex
 memex
+Menhera
 Mermaid
 meta
 midtones
@@ -180,23 +192,28 @@ normative
 NPU
 NUL
 OAPI
+ObjectCow
+octree
 OLED
 OpenTimeStamps
 Ossetia
 PageRank
 Palau
 Papua
+Pareto
 paternite
 PDFs
 PDOSS
 Perron
 pluggable
 POSIX
+PosixFork
 postcard
 pre
 precommit
 Preflight
 premultiplied
+pubtime
 pursued
 QTT
 quantization
@@ -233,6 +250,7 @@ SemVer
 SGR
 SIMD
 Slake
+Slix
 Somaliland
 SPDX
 spec
@@ -252,6 +270,7 @@ subdirectory
 submodule
 submodules
 subpixel
+SUDAX
 Supercompiler
 supercompiler
 Surmount
@@ -295,6 +314,8 @@ validator
 validators
 Vibefication
 Viet
+voxel
+VTableCompat
 waivable
 WEO
 Whitespace
@@ -304,6 +325,7 @@ WordIDs
 wordlist
 WordNet
 WPP
+XDNA
 YAML
 YouTube
 zerocopy

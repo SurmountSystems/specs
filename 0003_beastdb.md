@@ -6,7 +6,7 @@
 
 ## 1. Scope
 
-This document specifies beastdb, the durable ordered store required by Surmount high assurance components. The Smart Symbolic Supercompiler is specified in [0004_SSSSS.md](0004_SSSSS.md). Recursive Self Improvement is specified in [0006_RSI.md](0006_RSI.md). Interoperability through fargo is specified later. fargo has no assigned specification number. That specification has not been published and this document does not assign it a shipped version.
+This document specifies beastdb, the durable ordered store required by Surmount high assurance components. The Smart Symbolic Supercompiler is specified in [0004_SSSSS.md](0004_SSSSS.md). Interoperability through Fargo is specified in [0019_Fargo.md](0019_Fargo.md). This document does not claim a conforming Fargo exists.
 
 The product name is always the lowercase form beastdb.
 
@@ -27,7 +27,7 @@ This subsection is informative. It records how this specification relates to mac
 In languages with dependent types, a specification (what must be true) and a proof (how a model establishes those claims) are separable artifacts. Formal Vibefication, as specified in [0008_Formal_Vibefication.md](0008_Formal_Vibefication.md), requires that the specification also be encoded in Lean as declarations of what must be true, and that proofs of those declarations live in separate Lean modules. Numbered markdown remains the contract humans read. It is not a substitute for those encodings. Lean proofs are not the specification.
 
 1. The numbered markdown at the repository root is the contract implementers and reviewers read.
-2. Companion Lean modules under `lean/` (the beastdb meaning model, distinct from the `spec_check` form checker) encode selected claims such as the lowercase product name, the freestanding library name libbeastdb, Systems Lean and Slake bootstrap typecheck, proven ACID and tries that do not use locks as required, mandatory schema with two modes, interoperability through fargo rather than a traditional foreign function interface, the scope of a store that is local first with network features out of scope, and this document's identity as specification 0003.
+2. Companion Lean modules under `lean/` (the beastdb meaning model, distinct from the `spec_check` form checker) encode selected claims such as the lowercase product name, the freestanding library name libbeastdb, Systems Lean and Slake bootstrap typecheck, proven ACID and tries that do not use locks as required, mandatory schema with two modes, interoperability through Fargo as specified in [0019_Fargo.md](0019_Fargo.md) rather than a traditional foreign function interface, the scope of a store that is local first with network features out of scope, and this document's identity as specification 0003.
 3. A Lean registry under `lean/` encodes published and planned specification numbers, file names, and product names, and the form checker scans numbered markdown so wrong numbers, file name mismatches, and wrong capitalization of beastdb fail `nix flake check`.
 4. Those modules prove facts about the model. They do not replace this document. This document does not replace those modules.
 5. Mechanical form of this file (ASCII, tabs, RFC 2119 citation, spelling, and related rules in [0000_spec.md](0000_spec.md)) remains the job of Lean `spec_check`. Meaning proofs MUST NOT be treated as a second markdown form checker.
@@ -44,7 +44,7 @@ In languages with dependent types, a specification (what must be true) and a pro
 1. Form rules remain [0000_spec.md](0000_spec.md).
 2. Systems Lean and Slake remain [0002_Systems_Lean.md](0002_Systems_Lean.md).
 3. The Smart Symbolic Supercompiler remains [0004_SSSSS.md](0004_SSSSS.md).
-4. fargo remains a later specification. fargo has no assigned specification number. That specification has not been published.
+4. Fargo is specified in [0019_Fargo.md](0019_Fargo.md). This document does not claim a conforming Fargo exists.
 5. Network peering, replication, high availability, and distribution are out of scope here. Those topics belong to the Carbonado Network Protocol, which has no numbered specification in this repository and no assigned number (see Clause 6).
 
 ## 2. Normative references
@@ -126,9 +126,9 @@ A schema declared before data that uses it is written.
 
 A schema derived from stored data and then declared so later access and migration can be proved against it. Inferred is a mode of mandatory schema, not a license to remain without a schema.
 
-### 3.13 fargo
+### 3.13 Fargo
 
-The Surmount interoperability layer to be specified in a later numbered specification. fargo has no assigned specification number. That specification has not been published and this document does not assign it a shipped version. Compatibility with other stores and language ecosystems SHALL go through fargo (Clause 4.5). The owning clause for that interoperability is [0002_Systems_Lean.md](0002_Systems_Lean.md) Clause 3.47, and that clause does not assign fargo a specification number.
+The Surmount interoperability layer specified in [0019_Fargo.md](0019_Fargo.md). Compatibility with other stores and language ecosystems SHALL go through Fargo (Clause 4.5). This document does not claim a conforming Fargo exists.
 
 ### 3.14 LanguageID
 
@@ -156,7 +156,7 @@ Compilation of the freestanding C emit by CompCert (`ccomp`) such that the gener
 
 ### 3.20 Traditional foreign function interface
 
-A language native binding layer that calls into libbeastdb (or a shim) through the host platform calling convention as the primary interoperability path. This document forbids that path as the interoperability path (Clause 4.5). fargo is the interoperability path.
+A language native binding layer that calls into libbeastdb (or a shim) through the host platform calling convention as the primary interoperability path. This document forbids that path as the interoperability path (Clause 4.5). Fargo is the interoperability path.
 
 ## 4. Core requirements
 
@@ -199,10 +199,10 @@ A language native binding layer that calls into libbeastdb (or a shim) through t
 1. A conforming implementation MUST provide access by ordered keys and values.
 2. A conforming implementation MUST provide time series access.
 3. A conforming implementation MUST provide vector access.
-4. Compatibility with SQLite, RocksDB, and other stores named as prior art in Clause 2.3, and compatibility with other language ecosystems, SHALL be expressed through fargo (Clause 3.13; unpublished; no assigned specification number) as required by [0002_Systems_Lean.md](0002_Systems_Lean.md) Clause 3.47.
-5. A conforming implementation MUST NOT use a traditional foreign function interface (Clause 3.20) as the interoperability path. There is no traditional foreign function binding layer in this design. Interoperability goes through fargo, as [0002_Systems_Lean.md](0002_Systems_Lean.md) Clause 3.47 states, and fargo has no assigned specification number.
+4. Compatibility with SQLite, RocksDB, and other stores named as prior art in Clause 2.3, and compatibility with other language ecosystems, SHALL be expressed through Fargo as specified in [0019_Fargo.md](0019_Fargo.md) (Clause 3.13).
+5. A conforming implementation MUST NOT use a traditional foreign function interface (Clause 3.20) as the interoperability path. There is no traditional foreign function binding layer in this design. Interoperability goes through Fargo as specified in [0019_Fargo.md](0019_Fargo.md).
 6. Exact layout of time series points and vectors is defined by the implementation provided items 1 through 3 hold.
-7. Items 1 through 5 are requirements. This document does not claim access by ordered keys and values, time series access, vector access, or fargo shims are implemented. fargo itself has no numbered specification file in this repository.
+7. Items 1 through 5 are requirements. This document does not claim access by ordered keys and values, time series access, vector access, or Fargo shims are implemented. Fargo is specified in [0019_Fargo.md](0019_Fargo.md). A conforming Fargo is not claimed here.
 
 ### 4.6 Stack role
 
@@ -228,7 +228,7 @@ A beastdb implementation or libbeastdb product conforms to this specification if
 3. It provides proven ACID transactions, tries that do not use locks, SWMR, and structural operations fenced by generation (Clause 4.2 items 1, 2, 3, and 5). More than one writer on disjoint leaves MAY be present (Clause 4.2 item 4) and is not required.
 4. It uses mmap, SIMD as required, and zerocopy reads, and it persists LanguageID, WordID, and a representable Rosetta mapping (Clause 4.3).
 5. Schema is mandatory, both predefined and inferred modes are supported, inferred schema becomes declared, and every migration is proven (Clause 4.4).
-6. It provides access by ordered keys and values, time series access, and vector access; interoperability goes through fargo and not through a traditional foreign function interface; and high assurance persistent storage that claims this stack role targets libbeastdb (Clauses 4.5 and 4.6).
+6. It provides access by ordered keys and values, time series access, and vector access; interoperability goes through Fargo as specified in [0019_Fargo.md](0019_Fargo.md) and not through a traditional foreign function interface; and high assurance persistent storage that claims this stack role targets libbeastdb (Clauses 4.5 and 4.6).
 
 Optional access by more than one writer on disjoint leaves (Clause 4.2 item 4) is not required for conformance.
 
@@ -243,7 +243,7 @@ This section is normative for residual honesty of this document. It does not add
 ### 6.1 Related specifications and unassigned numbers
 
 1. The Smart Symbolic Supercompiler is specified in [0004_SSSSS.md](0004_SSSSS.md). That specification does not claim a conforming SSSSS implementation exists.
-2. fargo has no assigned specification number. A previous plan that assigned number 0005 to fargo is withdrawn. Number 0005 is Concise American Technical English ([0005_CATE.md](0005_CATE.md)). Number 0006 is Recursive Self Improvement ([0006_RSI.md](0006_RSI.md)). This document does not invent a new number for fargo. Clause 4.5 names fargo as the interoperability path; that is a requirement on a future product, not a claim that fargo is specified or implemented.
+2. Fargo is specified in [0019_Fargo.md](0019_Fargo.md). A previous plan that assigned number 0005 to fargo is withdrawn. Number 0005 is Concise American Technical English ([0005_CATE.md](0005_CATE.md)). Clause 4.5 names Fargo as the interoperability path; that is a requirement on a future product, not a claim that Fargo shims are implemented.
 3. The Carbonado Network Protocol has no numbered specification file in this repository. It has no assigned specification number. Discussion has mentioned [0006](0006_RSI.md) as a possible later number. That mention is not an assignment. This document does not create a file for it.
 
 ### 6.2 Unpinned prior art
@@ -273,7 +273,7 @@ This document specifies beastdb. The product is real, incomplete, and not ready 
 11. Mandatory schema with predefined and inferred modes remains a requirement (Clause 4.4). This document does not claim schema proofs exist. Treating inferred schema as a license to remain without a schema is Cons False in the beastdb proofs module.
 12. Proven migrations remain a requirement (Clause 4.4 item 4). This document does not claim those proofs exist.
 13. Access by ordered keys and values, time series access, and vector access remain requirements (Clause 4.5 items 1 through 3). This document does not claim those access patterns are implemented.
-14. Compatibility shims through fargo remain a requirement (Clause 4.5 item 4). fargo has no assigned specification number. Treating a traditional foreign function interface as the interoperability path is Cons False in the beastdb proofs module.
+14. Compatibility shims through Fargo remain a requirement (Clause 4.5 item 4). Fargo is specified in [0019_Fargo.md](0019_Fargo.md). This document does not claim those shims are implemented. Treating a traditional foreign function interface as the interoperability path is Cons False in the beastdb proofs module.
 15. A freestanding `libbeastdb` built by a bootstrapped Slake that fully typechecks and compiled with CompCert remains a requirement (Clause 4.1). This document does not claim that library exists as a shipped product.
 16. beastdb is a real product, incomplete, and not ready for use. Claiming that beastdb never started is Cons False in the beastdb proofs module. Claiming that beastdb is ready for use is Cons False in that same module.
 17. Encodings of leftover not done flags and Cons fixtures belong in `lean/BeastDbSpec.lean` and proofs belong in `lean/BeastDbProofs.lean`. A mash of those modules is nonconforming. Companion proofs that those fixtures are False are not a claim that beastdb is ready for use. A theorem closed with `sorry` MUST NOT be counted as success.
@@ -293,7 +293,7 @@ This document specifies beastdb. The product is real, incomplete, and not ready 
 
 Current version line is 0.1.0 by operator order. Changelog history records that a 1.0.0 line existed.
 
-This 0.1.0 entry also records leftover depth on proven ACID, tries that do not use locks, `mmap`, mandatory schema, and fargo as the interoperability path. fargo has no assigned specification number. Clause 6.4 items 1 through 18 name those requirements as not done work, name Cons False for clashes this specification already states, keep the [0002](0002_Systems_Lean.md) and 0003 boundary on specification [0002](0002_Systems_Lean.md), and record that beastdb is real, incomplete, and not ready for use. Version remains 0.1.0. These sentences do not publish a new SemVer.
+This 0.1.0 entry also records leftover depth on proven ACID, tries that do not use locks, `mmap`, mandatory schema, and Fargo as the interoperability path as specified in [0019_Fargo.md](0019_Fargo.md). A conforming Fargo is not claimed here. Clause 6.4 items 1 through 18 name those requirements as not done work, name Cons False for clashes this specification already states, keep the [0002](0002_Systems_Lean.md) and 0003 boundary on specification [0002](0002_Systems_Lean.md), and record that beastdb is real, incomplete, and not ready for use. Version remains 0.1.0. These sentences do not publish a new SemVer.
 
 ### 1.0.0 - 20260824
 

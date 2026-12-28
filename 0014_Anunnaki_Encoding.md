@@ -280,10 +280,10 @@ This section is normative for residual honesty of this document. Silence about a
 
 1. RDPS is unpublished. This document does not assign RDPS a number and does not create a numbered file for it.
 2. FilterScript is unpublished. This document does not assign FilterScript a number and does not create a numbered file for it.
-3. The Carbonado Network Protocol has no numbered specification file in this repository. It has no assigned specification number. This document does not create a file for Carbonado.
+3. The Carbonado Network Protocol has no numbered specification file in this repository. It has no assigned specification number. This document does not create a file for Carbonado. A Form 1 pin of the archival format git lives at `ref/carbonado` (publisher git https://github.com/bitmask-stack/carbonado.git, `main` HEAD `9426e79f5dc4d0017d2d2da45644fcb7e713ac18`, no release tag). That pin does not assign a specification number.
 4. Number [0015](0015_Session_Bus.md) is Session Bus and is not this specification. This document MUST NOT steal number [0015](0015_Session_Bus.md), number [0016](0016_Structured_Hierarchical_Subagents.md), or number [0017](0017_Schedula.md).
 5. ENKI has no numbered specification. This document MUST NOT be read as creating `NNNN_ENKI.md`.
-6. fargo has no numbered specification and no assigned number.
+6. Fargo is numbered specification [0019_Fargo.md](0019_Fargo.md). This document does not rewrite that file. A conforming Fargo is not claimed.
 7. Lake wiring for this specification is in this repository: encodings in `lean/AnunnakiSpec.lean`, proofs in `lean/AnunnakiProofs.lean`, sibling `0014_Anunnaki_Encoding.lean`, and the `anunnaki_tests` check. Catalog tokens Anunnaki, bitstream, and ENKI live in [0005_CATE.md](0005_CATE.md) and `aspell_words.txt`. This specification does not claim a conforming encoder.
 
 ### 6.2 Product that is not implemented

@@ -13,6 +13,7 @@
   A row whose status is "do not invent a link" is not a record.
   Specification 0017 is not an edge.
   Specification 0018 is likewise not an invented edge.
+  Numbers 0019 through 0022 are assigned and are not invented citedPairs edges.
   This file does not invent cited pairs for specification 0017 or specification 0018.
 -/
 
@@ -27,6 +28,23 @@ def liveContainsProofsOfThoseEncodings : Bool := false
 def specNumberLo : Nat := 0
 
 def specNumberHi : Nat := 16
+
+/-- Assigned specification numbers that are not citedPairs edges. -/
+def numberNineteenAssigned : Bool := true
+
+def numberTwentyAssigned : Bool := true
+
+def numberTwentyOneAssigned : Bool := true
+
+def numberTwentyTwoAssigned : Bool := true
+
+theorem number_nineteen_assigned : numberNineteenAssigned = true := rfl
+
+theorem number_twenty_assigned : numberTwentyAssigned = true := rfl
+
+theorem number_twenty_one_assigned : numberTwentyOneAssigned = true := rfl
+
+theorem number_twenty_two_assigned : numberTwentyTwoAssigned = true := rfl
 
 /-- One cited ordered pair. `source` cites `target`. -/
 structure CitedPair where

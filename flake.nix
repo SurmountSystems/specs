@@ -647,6 +647,34 @@
 						description = "Lean tests for specification 0018 encodings and separate proofs. A conforming Surmount App is not claimed. The gate is not claimed passed.";
 					};
 
+					fargo_tests = mkLeanBin {
+						pname = "fargo_tests";
+						lakeTarget = "fargo_tests";
+						binName = "fargo_tests";
+						description = "Lean tests for specification 0019 encodings and separate proofs. A conforming Fargo is not claimed. The gate is not claimed passed.";
+					};
+
+					sudax_tests = mkLeanBin {
+						pname = "sudax_tests";
+						lakeTarget = "sudax_tests";
+						binName = "sudax_tests";
+						description = "Lean tests for specification 0020 encodings and separate proofs. A conforming SUDAX is not claimed. The gate is not claimed passed.";
+					};
+
+					slix_tests = mkLeanBin {
+						pname = "slix_tests";
+						lakeTarget = "slix_tests";
+						binName = "slix_tests";
+						description = "Lean tests for specification 0021 encodings and separate proofs. A conforming Slix is not claimed. The gate is not claimed passed.";
+					};
+
+					draconian_spatial_tests = mkLeanBin {
+						pname = "draconian_spatial_tests";
+						lakeTarget = "draconian_spatial_tests";
+						binName = "draconian_spatial_tests";
+						description = "Lean tests for specification 0022 encodings and separate proofs. A conforming encoder is not claimed. The gate is not claimed passed.";
+					};
+
 					spec_interactions_tests = mkLeanBin {
 						pname = "spec_interactions_tests";
 						lakeTarget = "spec_interactions_tests";
@@ -821,7 +849,7 @@
 					mathlib = (leanBitsFor system).mathlib;
 				in
 				{
-					inherit spec_check spec_check_tests systems_lean_tests beastdb_tests sssss_tests cate_tests rsi_tests ci_tests vocab_aspell_tests surmount_tests formal_vibefication_tests unlicense_tests tech_tree_tests memex_tests lean_machine_tests anunnaki_tests session_bus_tests hierarchical_subagents_tests schedula_tests surmount_app_tests spec_interactions_tests sstt_tests sstt_write repo_links_tests repo_links_check line_encodings_tests line_encodings_check word_stats_tests word_stats inconsistency_report_tests inconsistency_report inventory_rank_tests inventory_rank residual_claims_tests simd_evidence_tests lean4 mathlib;
+					inherit spec_check spec_check_tests systems_lean_tests beastdb_tests sssss_tests cate_tests rsi_tests ci_tests vocab_aspell_tests surmount_tests formal_vibefication_tests unlicense_tests tech_tree_tests memex_tests lean_machine_tests anunnaki_tests session_bus_tests hierarchical_subagents_tests schedula_tests surmount_app_tests fargo_tests sudax_tests slix_tests draconian_spatial_tests spec_interactions_tests sstt_tests sstt_write repo_links_tests repo_links_check line_encodings_tests line_encodings_check word_stats_tests word_stats inconsistency_report_tests inconsistency_report inventory_rank_tests inventory_rank residual_claims_tests simd_evidence_tests lean4 mathlib;
 					default = spec_check;
 				}
 			);
@@ -1170,6 +1198,58 @@
 								echo ok > "$out/result"
 							'';
 
+					fargo_tests =
+						pkgs.runCommand "fargo_tests"
+							{
+								nativeBuildInputs = [
+									self.packages.${system}.fargo_tests
+								];
+							}
+							''
+								fargo_tests
+								mkdir -p "$out"
+								echo ok > "$out/result"
+							'';
+
+					sudax_tests =
+						pkgs.runCommand "sudax_tests"
+							{
+								nativeBuildInputs = [
+									self.packages.${system}.sudax_tests
+								];
+							}
+							''
+								sudax_tests
+								mkdir -p "$out"
+								echo ok > "$out/result"
+							'';
+
+					slix_tests =
+						pkgs.runCommand "slix_tests"
+							{
+								nativeBuildInputs = [
+									self.packages.${system}.slix_tests
+								];
+							}
+							''
+								slix_tests
+								mkdir -p "$out"
+								echo ok > "$out/result"
+							'';
+
+					draconian_spatial_tests =
+						pkgs.runCommand "draconian_spatial_tests"
+							{
+								nativeBuildInputs = [
+									self.packages.${system}.draconian_spatial_tests
+								];
+							}
+							''
+								draconian_spatial_tests
+								mkdir -p "$out"
+								echo ok > "$out/result"
+							'';
+
 					spec_interactions_tests =
 						pkgs.runCommand "spec_interactions_tests"
 							{
@@ -1416,6 +1496,10 @@
 						hierarchical_subagents_tests
 						schedula_tests
 						surmount_app_tests
+						fargo_tests
+						sudax_tests
+						slix_tests
+						draconian_spatial_tests
 						spec_interactions_tests
 						sstt_tests
 						sstt_write

@@ -104,7 +104,7 @@ def line0036 : MdLine := { number := 36, text := "### 3.3 Pure 3 bit RGB" }
 
 def line0037 : MdLine := { number := 37, text := "" }
 
-def line0038 : MdLine := { number := 38, text := "A color model in which each of the red, green, and blue channels is restricted to the extreme values 0 or 255 (1 bit per channel). The resulting eight combinations are the only permitted colors. No grayscale colors or other shades are permitted, for reasons including efficiency on more limited experimental hardware stacks, and the understanding that display brightness is best toggled for visibility." }
+def line0038 : MdLine := { number := 38, text := "A color model in which each of the red, green, and blue channels is restricted to the extreme values 0 or 255 (1 bit per channel). The resulting eight combinations are the only permitted colors. No grayscale colors or other shades are permitted. Display brightness is toggled by lighting a channel fully or not at all." }
 
 def line0039 : MdLine := { number := 39, text := "" }
 
@@ -166,7 +166,7 @@ def line0067 : MdLine := { number := 67, text := "4. No other alpha behavior is 
 
 def line0068 : MdLine := { number := 68, text := "" }
 
-def line0069 : MdLine := { number := 69, text := "This specification addresses the physical characteristics of emissive display hardware rather than internal software implementation details." }
+def line0069 : MdLine := { number := 69, text := "This clause is about the displayed color on emissive hardware. It is not a software compositing API." }
 
 def line0070 : MdLine := { number := 70, text := "" }
 

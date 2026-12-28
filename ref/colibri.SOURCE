@@ -1,0 +1,57 @@
+Colibri (operator-published git)
+================================
+
+Canonical git repository for this pin:
+	https://github.com/SurmountSystems/colibri.git
+
+Local path:
+	ref/colibri (git submodule)
+
+This metadata file:
+	ref/colibri.SOURCE (sibling of the submodule directory; not inside it)
+
+Pin recorded in this tree:
+	Tag:    none on this remote
+	Named default branch HEAD: main
+	Commit: e0db083cdc9e563e0766cc6fc661ef23c32298e0
+
+Why this pin:
+	This is the publisher git the operator actually publishes. GitHub
+	marks https://github.com/SurmountSystems/colibri.git as a fork of
+	https://github.com/JustVugg/colibri.git (original engine, homepage
+	https://justvugg.github.io/colibri). There is no release tag on the
+	SurmountSystems remote. This pin is named default branch HEAD from
+	git ls-remote. Do not invent a third GitHub organization.
+
+Upstream original engine (not this pin URL):
+	https://github.com/JustVugg/colibri.git
+	Latest tag v2.5.0 peels to 250de8cee0a18a2fb5c4fb6ce5cf5a0d8532b5ca
+	(git ls-remote https://github.com/JustVugg/colibri.git 'refs/tags/v2.5.0^{}'
+	stdout on 2026-12-28:
+	250de8cee0a18a2fb5c4fb6ce5cf5a0d8532b5ca	refs/tags/v2.5.0^{}).
+
+Form:
+	Form 1 git submodule from the operator-published repository.
+
+License:
+	Apache License 2.0. Surmount does not own upstream JustVugg text
+	beyond this fork pin. This repository's Unlicense does not
+	relicense the pin.
+
+Accessed:
+	2026-12-28
+
+How to re-check the pin (from repo root; requires git permission when used
+by an agent):
+	1. git ls-remote --tags https://github.com/SurmountSystems/colibri.git
+	   (empty stdout on 2026-12-28: no release tag)
+	2. git ls-remote https://github.com/SurmountSystems/colibri.git HEAD refs/heads/main
+	   stdout on 2026-12-28:
+	   e0db083cdc9e563e0766cc6fc661ef23c32298e0	HEAD
+	   e0db083cdc9e563e0766cc6fc661ef23c32298e0	refs/heads/main
+	3. git -C ref/colibri rev-parse HEAD
+
+Do not edit files inside this submodule. Cite the commit instead.
+Do not place Surmount-only metadata inside the submodule working tree.
+Canonical upstream URL remains first-class; the submodule freezes the
+reviewed pin for this repository.

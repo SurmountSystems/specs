@@ -208,11 +208,11 @@ theorem toon_at_model_boundary : toonAtModelBoundary = true := rfl
 
 theorem wire_schema_is_chosen : wireSchemaChosen = true := rfl
 
-theorem postcard_not_form1 : postcardForm1PinPresent = false := rfl
+theorem postcard_is_form1 : postcardForm1PinPresent = true := rfl
 
 theorem postcard_not_form2 : postcardForm2PinPresent = false := rfl
 
-theorem postcard_unpinned : postcardPinnedInThisRepository = false := rfl
+theorem postcard_is_pinned : postcardPinnedInThisRepository = true := rfl
 
 theorem frame_prefix_width_is_4 : framePrefixWidthBytes = 4 := rfl
 
@@ -547,12 +547,12 @@ theorem mash_toon_is_socket_wire_is_false :
   intro h
   exact Bool.noConfusion h
 
-theorem mash_postcard_pinned_is_false :
-    mashPostcardPinnedIsFalse := by
+theorem mash_postcard_unpinned_is_false :
+    mashPostcardUnpinnedIsFalse := by
   intro h
-  unfold mashPostcardPinned at h
-  have hfalse : postcardPinnedInThisRepository = false := rfl
-  rw [hfalse] at h
+  unfold mashPostcardUnpinned at h
+  have htrue : postcardPinnedInThisRepository = true := rfl
+  rw [htrue] at h
   exact Bool.noConfusion h
 
 theorem mash_fleet_probe_has_other_delta_field_is_false :

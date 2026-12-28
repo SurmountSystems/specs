@@ -656,6 +656,11 @@ def runCases : List Case :=
     expectEqNat "Lean Machine is specification 0013" leanMachineSpecNumber 13,
     expectEqString "Lean Machine file is 0013_Lean_Machine.md"
       leanMachineSpecFileName "0013_Lean_Machine.md",
+    expectEqNat "Fargo is specification 0019" fargoSpecNumber 19,
+    expectEqString "Fargo file is 0019_Fargo.md"
+      fargoSpecFileName "0019_Fargo.md",
+    expectTrue "Fargo has specification number 0019"
+      fargoHasSpecNumber,
     expectFalse "CompCert is not Unlicense" compCertIsUnlicense,
     expectFalse "spec_check is not a meaning spec encoding"
       specCheckIsMeaningSpecEncoding,
@@ -924,8 +929,8 @@ def runCases : List Case :=
       heapOmegaAsOwnerRejected,
     expectFalse "heap omega reject is not Bits Trivial"
       heapOmegaRejectCollapsedIntoBitsTrivial,
-    expectFalse "fargo has no specification number"
-      fargoHasSpecNumber,
+    expectTrue "fargo is specified in 0019_Fargo.md"
+      (fargoHasSpecNumber && fargoSpecNumber == 19),
     expectFalse "LLVM or cc path is not called CompCert proved"
       llvmCcPathCalledCompCertProved,
     expectTrue "Slake primary emit is freestanding C"

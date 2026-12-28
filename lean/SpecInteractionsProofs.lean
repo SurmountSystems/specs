@@ -6,6 +6,7 @@
   Numbered markdown remains the contract humans read.
   Specification 0017 is not an edge.
   Specification 0018 is likewise not an invented edge.
+  Numbers 0019 through 0022 are assigned and are not invented citedPairs edges.
   This file does not invent cited pairs for specification 0017 or specification 0018.
 -/
 
@@ -16,6 +17,20 @@ namespace SpecInteractionsProofs
 open SpecInteractions
 
 theorem citedPairs_length : citedPairs.length = 162 := by native_decide
+
+theorem number_nineteen_assigned : numberNineteenAssigned = true := rfl
+
+theorem number_twenty_assigned : numberTwentyAssigned = true := rfl
+
+theorem number_twenty_one_assigned : numberTwentyOneAssigned = true := rfl
+
+theorem number_twenty_two_assigned : numberTwentyTwoAssigned = true := rfl
+
+def pairTouchesSeventeen (p : CitedPair) : Bool :=
+  p.source == 17 || p.target == 17
+
+theorem citedPairs_not_seventeen :
+    citedPairs.any pairTouchesSeventeen = false := by native_decide
 
 def pairInRange (p : CitedPair) : Bool :=
   decide (p.source ≤ specNumberHi) && decide (p.target ≤ specNumberHi)

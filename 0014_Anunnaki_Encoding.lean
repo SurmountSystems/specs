@@ -318,7 +318,7 @@ def encodedLines : Array MdLine := #[
   { number := 283, text := "3. The Carbonado Network Protocol has no numbered specification file in this repository. It has no assigned specification number. This document does not create a file for Carbonado." },
   { number := 284, text := "4. Number [0015](0015_Session_Bus.md) is Session Bus and is not this specification. This document MUST NOT steal number [0015](0015_Session_Bus.md), number [0016](0016_Structured_Hierarchical_Subagents.md), or number [0017](0017_Schedula.md)." },
   { number := 285, text := "5. ENKI has no numbered specification. This document MUST NOT be read as creating `NNNN_ENKI.md`." },
-  { number := 286, text := "6. fargo has no numbered specification and no assigned number." },
+  { number := 286, text := "6. Fargo is numbered specification [0019_Fargo.md](0019_Fargo.md). This document does not rewrite that file. A conforming Fargo is not claimed." },
   { number := 287, text := "7. Lake wiring for this specification is in this repository: encodings in `lean/AnunnakiSpec.lean`, proofs in `lean/AnunnakiProofs.lean`, sibling `0014_Anunnaki_Encoding.lean`, and the `anunnaki_tests` check. Catalog tokens Anunnaki, bitstream, and ENKI live in [0005_CATE.md](0005_CATE.md) and `aspell_words.txt`. This specification does not claim a conforming encoder." },
   { number := 288, text := "" },
   { number := 289, text := "### 6.2 Product that is not implemented" },

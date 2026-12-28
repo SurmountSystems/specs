@@ -32,12 +32,16 @@ theorem cate_is_0005 : SpecRegistry.cateSpecNumber = 5 :=
 theorem rsi_is_0006 : SpecRegistry.rsiSpecNumber = 6 :=
   SpecRegistry.rsi_is_0006
 
-theorem fargo_not_assigned : SpecRegistry.fargoAssigned = false :=
-  SpecRegistry.fargo_not_assigned
+theorem fargo_assigned : SpecRegistry.fargoAssigned = true :=
+  SpecRegistry.fargo_assigned
+
+theorem fargo_number_some_19 :
+    SpecRegistry.fargoAssignedNumber = some 19 :=
+  SpecRegistry.fargo_number_some_19
 
 theorem fargo_is_not_spec_0007 :
-    SpecRegistry.fargoAssigned = false ∧ specNumber = 7 :=
-  And.intro fargo_not_assigned spec_is_0007
+    SpecRegistry.fargoSpecNumber = 19 ∧ specNumber = 7 :=
+  And.intro SpecRegistry.fargo_is_0019 spec_is_0007
 
 theorem fargo_unspecified_here : fargoSpecifiedHere = false := rfl
 

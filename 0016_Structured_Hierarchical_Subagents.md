@@ -2,7 +2,7 @@
 
 > v0.1.0 - 20261026
 >
-> How a laptop coordinator, a main session, a coordinator, and a specialist divide work
+> How an inner desktop, a main session, a coordinator, and a specialist divide work
 
 ## 1. Scope
 
@@ -26,7 +26,7 @@ A conforming hierarchical subagent program is not claimed. This document does no
 6. Formal Vibefication is specified in [0008_Formal_Vibefication.md](0008_Formal_Vibefication.md). That document is specification 0008. That document is not this specification.
 7. Public Domain Open Source Software is specified in [0009_PDOSS.md](0009_PDOSS.md). That document is specification 0009. That document is not this specification. Unlicense remains the license.
 8. The session bus is specified in [0015_Session_Bus.md](0015_Session_Bus.md). That document is specification 0015. Number 0016 is not the session bus.
-9. fargo has no assigned specification number. The Carbonado Network Protocol has no assigned specification number. This document does not assign 0016 to fargo or to Carbonado.
+9. Fargo is numbered specification [0019_Fargo.md](0019_Fargo.md). The Carbonado Network Protocol has no assigned specification number. This document does not assign 0016 to Fargo or to Carbonado. A conforming Fargo is not claimed.
 10. This document does not steal specification numbers [0005](0005_CATE.md) through [0015](0015_Session_Bus.md).
 
 ### 1.2 Spec and proof (informative)
@@ -50,7 +50,7 @@ In languages with dependent types, a specification (what has to be true) and a p
 4. Continuous integration as a numbered specification remains [0007_CI.md](0007_CI.md). This document does not claim that file states the long build rule in Clause 4.10.
 5. Formal Vibefication remains [0008_Formal_Vibefication.md](0008_Formal_Vibefication.md).
 6. Public Domain Open Source Software remains [0009_PDOSS.md](0009_PDOSS.md). Unlicense remains the license.
-7. The session bus remains [0015_Session_Bus.md](0015_Session_Bus.md). This document does not steal number 0015.
+7. The session bus remains [0015_Session_Bus.md](0015_Session_Bus.md). This document does not steal number 0015. The inner desktop remains [0018_Surmount_App.md](0018_Surmount_App.md). This document does not restate the GPUI contract.
 
 ## 2. Normative references
 
@@ -63,12 +63,12 @@ The following documents are indispensable for the application of this specificat
 5. Surmount specification [0006_RSI.md](0006_RSI.md).
 6. Surmount specification [0008_Formal_Vibefication.md](0008_Formal_Vibefication.md).
 7. Surmount specification [0009_PDOSS.md](0009_PDOSS.md).
-8. Surmount specification [0015_Session_Bus.md](0015_Session_Bus.md).
+8. Surmount specification [0015_Session_Bus.md](0015_Session_Bus.md). Surmount specification [0018_Surmount_App.md](0018_Surmount_App.md).
 
 ## 3. Terms
 
-1. `L0` means the laptop coordinator. The crate name is `surmount-coordinator-gui`. `L0` queues prompts. `L0` is not a nested agent.
-2. The call name `grok-oss gui` is an informative name for that same coordinator. It matches the crate.
+1. `L0` means the inner desktop specified in [0018_Surmount_App.md](0018_Surmount_App.md). The crate name `surmount-coordinator-gui` is superseded. `L0` queues prompts. `L0` is not a nested agent. This document does not restate the GPUI contract.
+2. The call name `grok-oss gui` is an informative name for that same inner desktop. The crate name `surmount-coordinator-gui` is superseded.
 3. `L1` means the main session.
 4. `L2` means the coordinator. In this specification the word coordinator means `L2` only.
 5. `L3` means the specialist. In this specification the word specialist means `L3` only.
@@ -87,8 +87,8 @@ The keywords MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, REC
 
 ### 4.1 Layers
 
-1. `L0` SHALL be the laptop coordinator whose crate name is `surmount-coordinator-gui`. `L0` SHALL queue prompts. `L0` SHALL NOT be a nested agent.
-2. The call name `grok-oss gui` is informative and matches that crate. This specification SHALL NOT state that `L0` merges into a pager dashboard.
+1. `L0` SHALL be the inner desktop specified in [0018_Surmount_App.md](0018_Surmount_App.md). This specification SHALL NOT restate the GPUI contract. `L0` SHALL queue prompts. `L0` SHALL NOT be a nested agent.
+2. The call name `grok-oss gui` is informative. The crate name `surmount-coordinator-gui` is superseded. This specification SHALL NOT state that `L0` merges into a pager dashboard.
 3. `L1` SHALL be the main session. `L1` is the context where the agent talks to the operator.
 4. `L2` SHALL be the coordinator. The word coordinator SHALL mean `L2` only.
 5. `L3` SHALL be the specialist. The word specialist SHALL mean `L3` only.
@@ -226,7 +226,7 @@ Required conformance to this specification holds if and only if every item in th
 15. A conforming hierarchical subagent program is not claimed (Clause 1).
 16. Numbered markdown remains the contract humans read. Lean spec encodings and their proofs stay in separate modules. A mash of those encodings and their proofs does not conform (Clause 1.2).
 17. This document does not restate the session bus protocol (Clause 1).
-18. [Issue 224](https://github.com/SurmountSystems/grok-oss/issues/224) calls `L0` the dashboard, one level above `L1`, and `L0` remains the laptop coordinator whose crate name is `surmount-coordinator-gui`. Layers can talk to the layer above and the layer below (Clause 4.1).
+18. [Issue 224](https://github.com/SurmountSystems/grok-oss/issues/224) calls `L0` the dashboard, one level above `L1`, and `L0` remains the inner desktop specified in [0018_Surmount_App.md](0018_Surmount_App.md). The crate name `surmount-coordinator-gui` is superseded. Layers can talk to the layer above and the layer below (Clause 4.1).
 19. Complexity is hard to estimate early, so the default is that `L1` spawns an `L2` and that `L2` spawns and manages `L3`s. Hierarchical subagents are the default way `grok-oss` does work (Clause 4.3).
 20. Every token counted for an `L3` contributes to the token cost of its `L2`. An `L2` token total is at least the sum of its `L3` token totals. Discarded `L2` and `L3` contexts do not have to be compacted into `L1`. They report up. That is the token efficiency. An `L2` can restart and compact its `L3`s when those `L3`s are doing well (Clause 4.5).
 21. The product `grok-oss` writes this contract in `FORK.md`, in skills, in workflows, and in the `user-guide`. The recorded test names in Clause 4.15 are records. This document does not claim those tests were run from this repository (Clause 4.15).
@@ -241,9 +241,9 @@ This section is normative for residual honesty of this document. Silence about a
 
 ### 6.1 Unpublished specifications and unassigned numbers
 
-1. fargo has no numbered specification and no assigned number. This document does not create a numbered file for fargo.
+1. Fargo is numbered specification [0019_Fargo.md](0019_Fargo.md). This document does not rewrite that file. A conforming Fargo is not claimed.
 2. The Carbonado Network Protocol has no numbered specification and no assigned number. This document does not create a Carbonado file.
-3. Number 0016 is Structured Hierarchical Subagents. This document does not steal numbers [0005](0005_CATE.md) through [0015](0015_Session_Bus.md). It does not assign 0016 to fargo or to Carbonado.
+3. Number 0016 is Structured Hierarchical Subagents. This document does not steal numbers [0005](0005_CATE.md) through [0015](0015_Session_Bus.md). It does not assign 0016 to Fargo or to Carbonado.
 4. The stack list in `AGENTS.md` and the registry in `lean/SpecRegistry.lean` name this file as specification 0016. That naming is not a second specification. This document does not edit that list. Lake and flake wiring for a tests executable is not claimed.
 5. This document does not invent a specification number after 0016.
 

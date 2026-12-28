@@ -40,13 +40,20 @@ theorem cate_is_not_this_spec : cateSpecNumber ≠ specNumber := by
 theorem cate_is_not_rsi_number : cateSpecNumber ≠ 6 :=
   SpecRegistry.cate_is_not_0006
 
-theorem fargo_is_not_spec_0005 :
-    SpecRegistry.fargoAssigned = false :=
-  SpecRegistry.fargo_not_assigned
+theorem fargo_assigned : SpecRegistry.fargoAssigned = true :=
+  SpecRegistry.fargo_assigned
 
-theorem fargo_number_none :
-    SpecRegistry.fargoAssignedNumber = none :=
-  SpecRegistry.fargo_number_none
+theorem fargo_is_not_spec_0005 :
+    SpecRegistry.cateSpecNumber = 5 ∧ SpecRegistry.fargoSpecNumber = 19 :=
+  SpecRegistry.fargo_is_not_0005
+
+theorem fargo_is_not_spec_0006 :
+    SpecRegistry.rsiSpecNumber = 6 ∧ SpecRegistry.fargoSpecNumber = 19 :=
+  SpecRegistry.fargo_is_not_0006
+
+theorem fargo_number_some_19 :
+    SpecRegistry.fargoAssignedNumber = some 19 :=
+  SpecRegistry.fargo_number_some_19
 
 /-- Surmount Systems System Prompt is named, not specified. -/
 theorem sssp_not_specified : ssspSpecified = false := rfl

@@ -36,7 +36,9 @@
   19. Framing cap is 64 KiB. FAIL if payloadCapBytes is not 65536.
   20. Headless L1, token-streaming, and wire-inspector are named. FAIL
       if those named flags are false.
-  21. Postcard is unpinned. FAIL if postcardPinnedInThisRepository is true.
+  21. Postcard is a Form 1 pin. FAIL if postcardPinnedInThisRepository
+      is false. FAIL if postcardForm1PinPresent is false. Form 2 stays
+      absent. Mash of still unpinned is False.
 
   This file does not import SpecRegistry or a sibling line encoding.
   Lake and flake wiring are not edited here.
@@ -417,9 +419,9 @@ def runCases : List Case :=
     expectTrue "TOON remains at the model boundary" toonAtModelBoundary,
     expectTrue "the wire schema is chosen" wireSchemaChosen,
     expectTrue "postcard socket lock holds" postcardSocketLockHolds,
-    expectFalse "postcard is not Form 1" postcardForm1PinPresent,
+    expectTrue "postcard is Form 1" postcardForm1PinPresent,
     expectFalse "postcard is not Form 2" postcardForm2PinPresent,
-    expectFalse "postcard is not pinned in this repository"
+    expectTrue "postcard is pinned in this repository"
       postcardPinnedInThisRepository,
     expectConsFalse
       "socket MUST be TOON and socket MUST be postcard cannot both hold"
@@ -436,12 +438,12 @@ def runCases : List Case :=
       rfl
       mash_toon_is_socket_wire_is_false,
     expectConsFalse
-      "claiming a Form 1 or Form 2 postcard pin is Cons False"
-      postcardPinnedInThisRepository
-      mashPostcardPinned
-      mashPostcardPinnedIsFalse
+      "claiming postcard is still unpinned is Cons False"
+      (!postcardPinnedInThisRepository)
+      mashPostcardUnpinned
+      mashPostcardUnpinnedIsFalse
       rfl
-      mash_postcard_pinned_is_false,
+      mash_postcard_unpinned_is_false,
     -- Intended FAIL if the prefix is not 4 bytes.
     expectEqNat "the length prefix is 4 bytes" framePrefixWidthBytes 4,
     expectTrue "the length is unsigned big endian" frameLengthIsBigEndian,

@@ -14,7 +14,13 @@
   5. Mash of encodings and proofs is False.
   6. A conforming Surmount App is not claimed.
   7. This document names no builder host and no laptop.
-  8. Eleven locked Clause 4 encodings hold.
+  8. Nineteen locked Clause 4 encodings hold.
+  9. F(v) default weights sum to 100. H(v) is only 0 or 1.
+  10. Inner desktop supersedes surmount-coordinator-gui.
+  11. Carbonado is unnumbered. Personas are first class.
+  12. The delta engine cites specification 0004.
+  13. Residual item 10: Fargo is specification 0019, this document
+      does not steal 0019, and Carbonado stays unnumbered.
 -/
 
 import SurmountAppSpec
@@ -78,6 +84,62 @@ theorem clause410_radars_nix_offline_cron :
 theorem clause411_named_gate_cite : clause411NamedGateCite :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
+theorem clause412_first_class_personas :
+    clause412FirstClassPersonas :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem clause413_delta_engine_cites_0004 :
+    clause413DeltaEngineCites0004 :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem clause414_inner_desktop : clause414InnerDesktop :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+    rfl, rfl, rfl⟩
+
+theorem clause415_multi_device_transport :
+    clause415MultiDeviceTransport :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem clause416_pinned_model_unavailability :
+    clause416PinnedModelUnavailability :=
+  ⟨rfl, rfl⟩
+
+theorem clause417_local_npu_inference :
+    clause417LocalNpuInference :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem clause418_embedded_memex : clause418EmbeddedMemex :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem fitness_hard_gate_range : fitnessHardGateRange :=
+  ⟨rfl, rfl⟩
+
+theorem fitness_weights_sum_is_100 : fitnessWeightsSum = 100 := rfl
+
+theorem clause419_fitness : clause419Fitness :=
+  ⟨fitness_hard_gate_range, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+    rfl, rfl, rfl⟩
+
+theorem conforming_app_not_claimed :
+    conformingSurmountAppClaimed = false :=
+  rfl
+
+theorem names_no_builder_host : namesBuilderHost = false := rfl
+
+theorem names_no_laptop : namesLaptop = false := rfl
+
+theorem personas_first_class : personasFirstClass = true := rfl
+
+theorem inner_desktop_supersedes_coordinator_gui :
+    innerDesktopSupersedesCoordinatorGui = true :=
+  rfl
+
+theorem carbonado_unnumbered : carbonadoAssigned = false := rfl
+
+theorem residual_item_10_holds : residualItem10Holds = true := rfl
+
+theorem delta_engine_cites_0004 : deltaEngineCites0004 = true := rfl
+
 theorem required_conformance_holds :
     requiredConformanceHolds = true :=
   rfl
@@ -118,6 +180,9 @@ def runCases : List Case :=
     expectEqString "product name is Surmount App"
       productName "Surmount App",
     expectEqString "version is 0.1.0" specVersion "0.1.0",
+    expectEqString "version date is 20261228" specVersionDate "20261228",
+    expectEqString "first publication date is 20261225"
+      firstPublicationDate "20261225",
     expectEqString "toolkit is GPUI" uiToolkit "GPUI",
     expectEqString "GPUI version is 0.3.0" gpuiVersion "0.3.0",
     expectEqString "license is Unlicense" appLicense "Unlicense",
@@ -155,6 +220,17 @@ def runCases : List Case :=
     expectTrue "clause49 Monitor fleet-probe grid holds" clause49Holds,
     expectTrue "clause410 Radars Nix offline cron holds" clause410Holds,
     expectTrue "clause411 named gate cite holds" clause411Holds,
+    expectTrue "clause412 first class personas hold" clause412Holds,
+    expectTrue "clause413 delta engine cites 0004 holds"
+      clause413Holds,
+    expectTrue "clause414 inner desktop holds" clause414Holds,
+    expectTrue "clause415 multi device transport holds"
+      clause415Holds,
+    expectTrue "clause416 pinned model unavailability holds"
+      clause416Holds,
+    expectTrue "clause417 local NPU inference holds" clause417Holds,
+    expectTrue "clause418 embedded Memex holds" clause418Holds,
+    expectTrue "clause419 fitness F(v) holds" clause419Holds,
     expectTrue "switcher covers Chat" (switcherCovers "Chat"),
     expectTrue "switcher covers Code" (switcherCovers "Code"),
     expectTrue "switcher covers Plan" (switcherCovers "Plan"),
@@ -260,6 +336,81 @@ def runCases : List Case :=
     expectTrue "justfile remote recipe is the convenience path"
       justfileRemoteRecipeIsConveniencePath,
     expectFalse "does not restate a 0007 MUST" restates0007MustOrShall,
+    expectTrue "personas are first class" personasFirstClass,
+    expectFalse "a persona is not a layer" personaIsLayer,
+    expectFalse "there is no L4" thereIsL4,
+    expectFalse "does not invent a persona roster"
+      inventsPersonaRoster,
+    expectTrue "delta engine cites specification 0004"
+      deltaEngineCites0004,
+    expectFalse "does not restate a 0004 MUST"
+      restates0004MustOrShall,
+    expectTrue "inner desktop supersedes surmount-coordinator-gui"
+      innerDesktopSupersedesCoordinatorGui,
+    expectTrue "inner desktop is L0" innerDesktopIsL0,
+    expectFalse "does not restate the bisection algorithm"
+      restatesBisectionAlgorithm,
+    expectTrue "cites specification 0022 Clause 4.6"
+      cites0022Clause46,
+    expectTrue "multi device transport sits behind shared traits"
+      multiDeviceBehindSharedTraits,
+    expectTrue "peer to peer with post quantum cryptography"
+      backendPeerToPeerPostQuantumCryptography,
+    expectFalse "Carbonado is unnumbered" carbonadoAssigned,
+    expectTrue "Carbonado is a storage and sync trait backend"
+      carbonadoIsTraitBackend,
+    expectFalse "does not pin Carbonado as a Clause 12 pin"
+      carbonadoIsClause12Pin,
+    expectFalse "does not pause when a pinned model is unavailable"
+      pauseOnPinnedModelUnavailable,
+    expectTrue "fails loudly or follows routing that does not block"
+      failLoudlyOrRoutingThatDoesNotBlock,
+    expectTrue "local inference includes Colibri"
+      localInferenceIncludesColibri,
+    expectTrue "local inference on an XDNA NPU"
+      localInferenceOnXdnaNpu,
+    expectFalse "does not pin Colibri as a Clause 12 pin"
+      colibriIsClause12Pin,
+    expectFalse "does not pin XDNA as a Clause 12 pin"
+      xdnaIsClause12Pin,
+    expectTrue "embeds Memex per specification 0012"
+      embedsMemexPer0012,
+    expectEqString "Memex magic is MAJESTIC" memexMagic "MAJESTIC",
+    expectEqNat "Memex magic version byte is 1"
+      memexMagicVersionByte 1,
+    expectEqNat "F(v) weight for rule compliance is 35"
+      fitnessWeightRuleCompliance 35,
+    expectEqNat "F(v) weight for primary source accuracy is 25"
+      fitnessWeightPrimarySourceAccuracy 25,
+    expectEqNat
+      "F(v) weight for pollution defense after turn 50 is 15"
+      fitnessWeightAntiPollutionAfterTurn50 15,
+    expectEqNat "F(v) weight for latency is 10"
+      fitnessWeightLatency 10,
+    expectEqNat "F(v) weight for cost is 5" fitnessWeightCost 5,
+    expectEqNat "F(v) weight for operator ground truth is 10"
+      fitnessWeightOperatorGroundTruth 10,
+    expectEqNat "F(v) weights sum to 100" fitnessWeightsSum 100,
+    expectTrue "H(v) 0 is in {0, 1}" (fitnessHardGateIsBinary 0),
+    expectTrue "H(v) 1 is in {0, 1}" (fitnessHardGateIsBinary 1),
+    expectFalse "H(v) 2 is not in {0, 1}"
+      (fitnessHardGateIsBinary 2),
+    expectEqNat "promotion margin is 3" promotionMargin 3,
+    expectTrue "live canary rollback" liveCanaryRollback,
+    expectTrue "scoring conflict adds another dimension"
+      scoringConflictAddsDimension,
+    expectFalse "exact conflict detector is not claimed implemented"
+      conflictDetectorClaimedImplemented,
+    expectTrue "Fargo is specification 0019"
+      fargoIsSpecification0019,
+    expectFalse "does not steal 0019" steals0019,
+    expectTrue
+      "residual item 10 Fargo is 0019, does not steal 0019, Carbonado unnumbered"
+      residualItem10Holds,
+    expectTrue "specification 0021 is residual OS bootstrap"
+      slixIsResidualOsBootstrap,
+    expectFalse "does not claim specification 0021 as a product"
+      slixClaimedAsProduct,
     expectTrue "required conformance holds" requiredConformanceHolds
   ]
 

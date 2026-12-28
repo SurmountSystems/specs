@@ -1,0 +1,51 @@
+TOON Format Specification
+=========================
+
+Canonical git repository:
+	https://github.com/toon-format/spec.git
+
+Local path:
+	ref/toon (git submodule)
+
+This metadata file:
+	ref/toon.SOURCE (sibling of the submodule directory; not inside it)
+
+Pin recorded in this tree:
+	Tag:              v4.4.0 (annotated)
+	Unpeeled tag object: 4bf71f491ba8474b405710e8926ea8268700d36f
+	Peeled commit:    d09c3d33e37389345a74bd96981eb96dd9be6c5e
+
+Why this pin:
+	Specification 0005 catalog T_13 and specification 0015 name the TOON
+	Format Specification Version 4.4 and this specification git at tag
+	v4.4.0. This pin is that specification repository. It is not MCP.
+	It is not https://github.com/toon-format/toon.git (the implementation
+	repository). Product path util/toon in grok-oss is unverified against
+	Version 4.4.
+
+Form:
+	Form 1 git submodule from the publisher specification repository.
+
+License:
+	MIT. Surmount does not own that text; this is a pin of the publisher
+	tree. This repository's Unlicense does not relicense the pin.
+
+Accessed:
+	2026-12-28
+
+How to re-check the pin (from repo root; requires git permission when used
+by an agent):
+	1. git ls-remote https://github.com/toon-format/spec.git 'refs/tags/v4.4.0^{}'
+	   stdout on 2026-12-28:
+	   d09c3d33e37389345a74bd96981eb96dd9be6c5e	refs/tags/v4.4.0^{}
+	2. git ls-remote https://github.com/toon-format/spec.git 'refs/tags/v4.4.0'
+	   stdout on 2026-12-28:
+	   4bf71f491ba8474b405710e8926ea8268700d36f	refs/tags/v4.4.0
+	3. git -C ref/toon describe --tags --always
+	4. git -C ref/toon rev-parse HEAD
+
+Do not pin MCP as TOON. Do not pin toon-format/toon as this specification.
+Do not edit files inside this submodule. Cite the tag and peeled commit
+instead. Do not place Surmount-only metadata inside the submodule working
+tree. Canonical upstream URL remains first-class; the submodule freezes
+the reviewed pin for this repository.

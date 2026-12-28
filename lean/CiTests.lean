@@ -103,9 +103,12 @@ def runCases : List Case :=
     expectEqNat "CATE is specification 0005" cateSpecNumber 5,
     expectFalse "CATE is not specification 0006" (cateSpecNumber == 6),
     expectEqNat "RSI is specification 0006" rsiSpecNumber 6,
-    expectFalse "fargo is not assigned" fargoAssigned,
+    expectTrue "fargo is assigned" fargoAssigned,
+    expectEqNat "fargo is specification 0019" fargoSpecNumber 19,
+    expectTrue "fargo assigned number is some 19"
+      (fargoAssignedNumber == some 19),
     expectTrue "fargo is not specification 0007"
-      (!fargoAssigned && specNumber == 7),
+      (fargoSpecNumber != 7 && specNumber == 7),
     expectFalse "fargo is not specified here" fargoSpecifiedHere,
     expectFalse "SSSP is not specified" ssspSpecified,
     expectEqString "this repository named gate"

@@ -37,8 +37,12 @@
   session bus. Number 0016 is Structured Hierarchical Subagents. A conforming
   hierarchical subagent program is not claimed. Number 0017 is Schedula.
   A conforming Schedula is not claimed. Number 0018 is Surmount App.
-  A conforming Surmount App is not claimed. This sentence does not claim
-  that the gate passed.
+  A conforming Surmount App is not claimed. Number 0019 is Fargo.
+  A conforming Fargo is not claimed. Number 0020 is SUDAX.
+  A conforming SUDAX is not claimed. Number 0021 is Slix.
+  A conforming Slix is not claimed. Number 0022 is Draconian Spatial
+  Encoding. A conforming encoder is not claimed. This sentence does not
+  claim that the gate passed.
 -/
 
 import SpecRegistry
@@ -79,6 +83,10 @@ import HierarchicalSubagentsProofs
 import SpecInteractionsProofs
 import SchedulaSpec
 import SurmountAppSpec
+import FargoSpec
+import SudaxSpec
+import SlixSpec
+import DraconianSpatialSpec
 import «0010_Surmount_Systems»
 import «0009_PDOSS»
 import «0011_Surmount_Systems_Tech_Tree»
@@ -89,6 +97,10 @@ import «0015_Session_Bus»
 import «0016_Structured_Hierarchical_Subagents»
 import «0017_Schedula»
 import «0018_Surmount_App»
+import «0019_Fargo»
+import «0020_SUDAX»
+import «0021_Slix»
+import «0022_Draconian_Spatial_Encoding»
 import «0002_Systems_Lean»
 import «0007_CI»
 import SystemsLeanSpec
@@ -134,6 +146,18 @@ def schedulaSpecNumber : Nat := 17
 
 /-- Identity of numbered specification 0018. -/
 def surmountAppSpecNumber : Nat := 18
+
+/-- Identity of numbered specification 0019. -/
+def fargoSpecNumber : Nat := 19
+
+/-- Identity of numbered specification 0020. -/
+def sudaxSpecNumber : Nat := 20
+
+/-- Identity of numbered specification 0021. -/
+def slixSpecNumber : Nat := 21
+
+/-- Identity of numbered specification 0022. -/
+def draconianSpatialSpecNumber : Nat := 22
 
 /-- Catalog ownership: CATE, specification 0005. Number 0009 is PDOSS. -/
 def vocabularySpecNumber : Nat := 5
@@ -311,6 +335,73 @@ theorem surmount_app_agrees_encoding :
 theorem surmount_app_is_not_0017 : surmountAppSpecNumber ≠ 17 := by decide
 
 theorem schedula_is_not_0018 : schedulaSpecNumber ≠ 18 := by decide
+
+theorem fargo_is_0019 : fargoSpecNumber = 19 := rfl
+
+theorem sibling_encoding_file_is_spec_0019 :
+    «0019_Fargo».siblingEncodingFileName = "0019_Fargo.lean" :=
+  rfl
+
+theorem fargo_agrees_registry :
+    fargoSpecNumber = SpecRegistry.fargoSpecNumber :=
+  rfl
+
+theorem fargo_agrees_encoding :
+    fargoSpecNumber = FargoSpec.specNumber :=
+  rfl
+
+theorem fargo_is_not_0018 : fargoSpecNumber ≠ 18 := by decide
+
+theorem sudax_is_0020 : sudaxSpecNumber = 20 := rfl
+
+theorem sibling_encoding_file_is_spec_0020 :
+    «0020_SUDAX».siblingEncodingFileName = "0020_SUDAX.lean" :=
+  rfl
+
+theorem sudax_agrees_registry :
+    sudaxSpecNumber = SpecRegistry.sudaxSpecNumber :=
+  rfl
+
+theorem sudax_agrees_encoding :
+    sudaxSpecNumber = SudaxSpec.specNumber :=
+  rfl
+
+theorem sudax_is_not_0019 : sudaxSpecNumber ≠ 19 := by decide
+
+theorem slix_is_0021 : slixSpecNumber = 21 := rfl
+
+theorem sibling_encoding_file_is_spec_0021 :
+    «0021_Slix».siblingEncodingFileName = "0021_Slix.lean" :=
+  rfl
+
+theorem slix_agrees_registry :
+    slixSpecNumber = SpecRegistry.slixSpecNumber :=
+  rfl
+
+theorem slix_agrees_encoding :
+    slixSpecNumber = SlixSpec.specNumber :=
+  rfl
+
+theorem slix_is_not_0020 : slixSpecNumber ≠ 20 := by decide
+
+theorem draconian_spatial_is_0022 : draconianSpatialSpecNumber = 22 := rfl
+
+theorem sibling_encoding_file_is_spec_0022 :
+    «0022_Draconian_Spatial_Encoding».siblingEncodingFileName =
+      "0022_Draconian_Spatial_Encoding.lean" :=
+  rfl
+
+theorem draconian_spatial_agrees_registry :
+    draconianSpatialSpecNumber = SpecRegistry.draconianSpatialSpecNumber :=
+  rfl
+
+theorem draconian_spatial_agrees_encoding :
+    draconianSpatialSpecNumber = DraconianSpatialSpec.specNumber :=
+  rfl
+
+theorem draconian_spatial_is_not_0021 :
+    draconianSpatialSpecNumber ≠ 21 := by
+  decide
 
 theorem vocabulary_is_0005 : vocabularySpecNumber = 5 := rfl
 
@@ -688,6 +779,125 @@ theorem number_eighteen_assignment_matches_published_file :
       numberEighteenPublishedFileExists = true :=
   And.intro rfl rfl
 
+/-- The Operator assigned number 0019 to Fargo. -/
+def numberNineteenAssignedToFargo : Bool := true
+
+theorem number_nineteen_assigned_to_fargo :
+    numberNineteenAssignedToFargo = true :=
+  rfl
+
+/--
+  True because the sibling line encoding names `0019_Fargo.md`
+  and that encoding's specification number is 19, and because
+  `SpecRegistry.fargoFileName` names the same file. This is not
+  a constant false while that file is in the tree. A conforming
+  Fargo is not claimed.
+-/
+def numberNineteenPublishedFileExists : Bool :=
+  «0019_Fargo».specFileName == "0019_Fargo.md" &&
+    «0019_Fargo».specNumber == 19 &&
+    SpecRegistry.fargoFileName == "0019_Fargo.md"
+
+theorem number_nineteen_published_file_exists :
+    numberNineteenPublishedFileExists = true :=
+  rfl
+
+/-- Assignment of number 0019 and the published file both hold. -/
+theorem number_nineteen_assignment_matches_published_file :
+    numberNineteenAssignedToFargo = true ∧
+      numberNineteenPublishedFileExists = true :=
+  And.intro rfl rfl
+
+/-- The Operator assigned number 0020 to SUDAX. -/
+def numberTwentyAssignedToSudax : Bool := true
+
+theorem number_twenty_assigned_to_sudax :
+    numberTwentyAssignedToSudax = true :=
+  rfl
+
+/--
+  True because the sibling line encoding names `0020_SUDAX.md`
+  and that encoding's specification number is 20, and because
+  `SpecRegistry.sudaxFileName` names the same file. This is not
+  a constant false while that file is in the tree. A conforming
+  SUDAX is not claimed.
+-/
+def numberTwentyPublishedFileExists : Bool :=
+  «0020_SUDAX».specFileName == "0020_SUDAX.md" &&
+    «0020_SUDAX».specNumber == 20 &&
+    SpecRegistry.sudaxFileName == "0020_SUDAX.md"
+
+theorem number_twenty_published_file_exists :
+    numberTwentyPublishedFileExists = true :=
+  rfl
+
+/-- Assignment of number 0020 and the published file both hold. -/
+theorem number_twenty_assignment_matches_published_file :
+    numberTwentyAssignedToSudax = true ∧
+      numberTwentyPublishedFileExists = true :=
+  And.intro rfl rfl
+
+/-- The Operator assigned number 0021 to Slix. -/
+def numberTwentyOneAssignedToSlix : Bool := true
+
+theorem number_twenty_one_assigned_to_slix :
+    numberTwentyOneAssignedToSlix = true :=
+  rfl
+
+/--
+  True because the sibling line encoding names `0021_Slix.md`
+  and that encoding's specification number is 21, and because
+  `SpecRegistry.slixFileName` names the same file. This is not
+  a constant false while that file is in the tree. A conforming
+  Slix is not claimed.
+-/
+def numberTwentyOnePublishedFileExists : Bool :=
+  «0021_Slix».specFileName == "0021_Slix.md" &&
+    «0021_Slix».specNumber == 21 &&
+    SpecRegistry.slixFileName == "0021_Slix.md"
+
+theorem number_twenty_one_published_file_exists :
+    numberTwentyOnePublishedFileExists = true :=
+  rfl
+
+/-- Assignment of number 0021 and the published file both hold. -/
+theorem number_twenty_one_assignment_matches_published_file :
+    numberTwentyOneAssignedToSlix = true ∧
+      numberTwentyOnePublishedFileExists = true :=
+  And.intro rfl rfl
+
+/-- The Operator assigned number 0022 to Draconian Spatial Encoding. -/
+def numberTwentyTwoAssignedToDraconianSpatial : Bool := true
+
+theorem number_twenty_two_assigned_to_draconian_spatial :
+    numberTwentyTwoAssignedToDraconianSpatial = true :=
+  rfl
+
+/--
+  True because the sibling line encoding names
+  `0022_Draconian_Spatial_Encoding.md` and that encoding's
+  specification number is 22, and because
+  `SpecRegistry.draconianSpatialFileName` names the same file. This
+  is not a constant false while that file is in the tree. A conforming
+  encoder is not claimed.
+-/
+def numberTwentyTwoPublishedFileExists : Bool :=
+  «0022_Draconian_Spatial_Encoding».specFileName ==
+      "0022_Draconian_Spatial_Encoding.md" &&
+    «0022_Draconian_Spatial_Encoding».specNumber == 22 &&
+    SpecRegistry.draconianSpatialFileName ==
+      "0022_Draconian_Spatial_Encoding.md"
+
+theorem number_twenty_two_published_file_exists :
+    numberTwentyTwoPublishedFileExists = true :=
+  rfl
+
+/-- Assignment of number 0022 and the published file both hold. -/
+theorem number_twenty_two_assignment_matches_published_file :
+    numberTwentyTwoAssignedToDraconianSpatial = true ∧
+      numberTwentyTwoPublishedFileExists = true :=
+  And.intro rfl rfl
+
 theorem anunnaki_is_not_0015 : anunnakiSpecNumber ≠ 15 := by decide
 
 theorem surmount_is_not_0015 : surmountSpecNumber ≠ 15 := by decide
@@ -908,6 +1118,22 @@ def companionMeaningModelsSplit : Bool :=
     !SurmountAppSpec.liveContainsProofsOfThoseEncodings &&
     SurmountAppSpec.markedAsSpecEncoding &&
     !SurmountAppSpec.markedAsProof &&
+    FargoSpec.liveContainsSpecEncodings &&
+    !FargoSpec.liveContainsProofsOfThoseEncodings &&
+    FargoSpec.markedAsSpecEncoding &&
+    !FargoSpec.markedAsProof &&
+    SudaxSpec.liveContainsSpecEncodings &&
+    !SudaxSpec.liveContainsProofsOfThoseEncodings &&
+    SudaxSpec.markedAsSpecEncoding &&
+    !SudaxSpec.markedAsProof &&
+    SlixSpec.liveContainsSpecEncodings &&
+    !SlixSpec.liveContainsProofsOfThoseEncodings &&
+    SlixSpec.markedAsSpecEncoding &&
+    !SlixSpec.markedAsProof &&
+    DraconianSpatialSpec.liveContainsSpecEncodings &&
+    !DraconianSpatialSpec.liveContainsProofsOfThoseEncodings &&
+    DraconianSpatialSpec.markedAsSpecEncoding &&
+    !DraconianSpatialSpec.markedAsProof &&
     !FormalVibeficationSpec.conformingThisRepo
       FormalVibeficationSpec.mashedFixture
 
@@ -955,6 +1181,34 @@ theorem surmount_app_companion_split :
       SurmountAppSpec.liveContainsProofsOfThoseEncodings = false ∧
       SurmountAppSpec.markedAsSpecEncoding = true ∧
       SurmountAppSpec.markedAsProof = false :=
+  And.intro rfl (And.intro rfl (And.intro rfl rfl))
+
+theorem fargo_companion_split :
+    FargoSpec.liveContainsSpecEncodings = true ∧
+      FargoSpec.liveContainsProofsOfThoseEncodings = false ∧
+      FargoSpec.markedAsSpecEncoding = true ∧
+      FargoSpec.markedAsProof = false :=
+  And.intro rfl (And.intro rfl (And.intro rfl rfl))
+
+theorem sudax_companion_split :
+    SudaxSpec.liveContainsSpecEncodings = true ∧
+      SudaxSpec.liveContainsProofsOfThoseEncodings = false ∧
+      SudaxSpec.markedAsSpecEncoding = true ∧
+      SudaxSpec.markedAsProof = false :=
+  And.intro rfl (And.intro rfl (And.intro rfl rfl))
+
+theorem slix_companion_split :
+    SlixSpec.liveContainsSpecEncodings = true ∧
+      SlixSpec.liveContainsProofsOfThoseEncodings = false ∧
+      SlixSpec.markedAsSpecEncoding = true ∧
+      SlixSpec.markedAsProof = false :=
+  And.intro rfl (And.intro rfl (And.intro rfl rfl))
+
+theorem draconian_spatial_companion_split :
+    DraconianSpatialSpec.liveContainsSpecEncodings = true ∧
+      DraconianSpatialSpec.liveContainsProofsOfThoseEncodings = false ∧
+      DraconianSpatialSpec.markedAsSpecEncoding = true ∧
+      DraconianSpatialSpec.markedAsProof = false :=
   And.intro rfl (And.intro rfl (And.intro rfl rfl))
 
 /--
@@ -1042,6 +1296,10 @@ def stackIntegrates : Bool :=
     SpecRegistry.publishedEntries.any (fun e => e.number == 16) &&
     SpecRegistry.publishedEntries.any (fun e => e.number == 17) &&
     SpecRegistry.publishedEntries.any (fun e => e.number == 18) &&
+    SpecRegistry.publishedEntries.any (fun e => e.number == 19) &&
+    SpecRegistry.publishedEntries.any (fun e => e.number == 20) &&
+    SpecRegistry.publishedEntries.any (fun e => e.number == 21) &&
+    SpecRegistry.publishedEntries.any (fun e => e.number == 22) &&
     memexSpecNumber == SpecRegistry.memexSpecNumber &&
     MemexSpec.specNumber == SpecRegistry.memexSpecNumber &&
     SpecRegistry.anunnakiSpecNumber == 14 &&
@@ -1068,6 +1326,26 @@ def stackIntegrates : Bool :=
     SurmountAppSpec.specNumber == SpecRegistry.surmountAppSpecNumber &&
     SurmountAppSpec.surmountAppSpecNumber ==
       SpecRegistry.surmountAppSpecNumber &&
+    SpecRegistry.fargoSpecNumber == 19 &&
+    fargoSpecNumber == SpecRegistry.fargoSpecNumber &&
+    FargoSpec.specNumber == SpecRegistry.fargoSpecNumber &&
+    FargoSpec.fargoSpecNumber ==
+      SpecRegistry.fargoSpecNumber &&
+    SpecRegistry.sudaxSpecNumber == 20 &&
+    sudaxSpecNumber == SpecRegistry.sudaxSpecNumber &&
+    SudaxSpec.specNumber == SpecRegistry.sudaxSpecNumber &&
+    SudaxSpec.sudaxSpecNumber ==
+      SpecRegistry.sudaxSpecNumber &&
+    SpecRegistry.slixSpecNumber == 21 &&
+    slixSpecNumber == SpecRegistry.slixSpecNumber &&
+    SlixSpec.specNumber == SpecRegistry.slixSpecNumber &&
+    SlixSpec.slixSpecNumber ==
+      SpecRegistry.slixSpecNumber &&
+    SpecRegistry.draconianSpatialSpecNumber == 22 &&
+    draconianSpatialSpecNumber == SpecRegistry.draconianSpatialSpecNumber &&
+    DraconianSpatialSpec.specNumber == SpecRegistry.draconianSpatialSpecNumber &&
+    DraconianSpatialSpec.draconianSpatialSpecNumber ==
+      SpecRegistry.draconianSpatialSpecNumber &&
     !VocabularySpec.numberNinePublished &&
     Cate.specNumber == SpecRegistry.cateSpecNumber &&
     Cate.ownsVocabularyCatalog &&
@@ -1091,7 +1369,7 @@ def stackIntegrates : Bool :=
     UnlicenseSpec.ideasNotRivalrous &&
     !UnlicenseSpec.conformingThisRepo UnlicenseSpec.mashedFixture &&
     VocabularySpec.specNumber == SpecRegistry.vocabularySpecNumber &&
-    !SpecRegistry.fargoAssigned &&
+    SpecRegistry.fargoAssigned &&
     !SpecRegistry.ssspAssigned &&
     !Cate.HyphenRepair.leftoverUnstack.conforming &&
     leanSpecEncodingsAreCateOnLeftoverUnstackFloor &&
@@ -1271,6 +1549,14 @@ def stackIntegrates : Bool :=
     numberSeventeenPublishedFileExists &&
     numberEighteenAssignedToSurmountApp &&
     numberEighteenPublishedFileExists &&
+    numberNineteenAssignedToFargo &&
+    numberNineteenPublishedFileExists &&
+    numberTwentyAssignedToSudax &&
+    numberTwentyPublishedFileExists &&
+    numberTwentyOneAssignedToSlix &&
+    numberTwentyOnePublishedFileExists &&
+    numberTwentyTwoAssignedToDraconianSpatial &&
+    numberTwentyTwoPublishedFileExists &&
     !(anunnakiSpecNumber == 15) &&
     !(surmountSpecNumber == 15) &&
     !(anunnakiSpecNumber == 16) &&

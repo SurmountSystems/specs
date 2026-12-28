@@ -1,0 +1,61 @@
+Agent Client Protocol (ACP)
+===========================
+
+Canonical git repository:
+	https://github.com/agentclientprotocol/agent-client-protocol.git
+
+Older URL (HTTP 301 to the canonical git):
+	https://github.com/zed-industries/agent-client-protocol
+
+Local path:
+	ref/acp (git submodule)
+
+This metadata file:
+	ref/acp.SOURCE (sibling of the submodule directory; not inside it)
+
+Pin recorded in this tree:
+	Tag:              v1.23.1 (annotated)
+	Unpeeled tag object: b04a7529fa05658ce7091de424deaecacf64d3e5
+	Peeled commit:    791a6153d3299e40d4e86e3a92e2e336c0ea7e77
+
+Why this pin:
+	Specification 0005 catalog A_6 and specification 0015 name this
+	publisher git at tag v1.23.1 and commit
+	791a6153d3299e40d4e86e3a92e2e336c0ea7e77. Live latest tag sampled
+	2026-12-28 is v1.26.1; this pin stays on the cited tag. This pin is
+	not MCP. This pin is not the rust-sdk crate repository
+	https://github.com/agentclientprotocol/rust-sdk.git .
+
+Form:
+	Form 1 git submodule from the publisher protocol repository.
+
+License:
+	Apache License 2.0. Surmount does not own that text; this is a pin of
+	the publisher tree. This repository's Unlicense does not relicense
+	the pin.
+
+Site:
+	https://agentclientprotocol.com/
+
+Informative origin:
+	https://zed.dev/acp
+
+Accessed:
+	2026-12-28
+
+How to re-check the pin (from repo root; requires git permission when used
+by an agent):
+	1. git ls-remote https://github.com/agentclientprotocol/agent-client-protocol.git 'refs/tags/v1.23.1^{}'
+	   stdout on 2026-12-28:
+	   791a6153d3299e40d4e86e3a92e2e336c0ea7e77	refs/tags/v1.23.1^{}
+	2. git ls-remote https://github.com/agentclientprotocol/agent-client-protocol.git 'refs/tags/v1.23.1'
+	   stdout on 2026-12-28:
+	   b04a7529fa05658ce7091de424deaecacf64d3e5	refs/tags/v1.23.1
+	3. git -C ref/acp describe --tags --always
+	4. git -C ref/acp rev-parse HEAD
+
+Do not pin MCP as ACP. Do not pin agentclientprotocol/rust-sdk.
+Do not edit files inside this submodule. Cite the tag and peeled commit
+instead. Do not place Surmount-only metadata inside the submodule working
+tree. Canonical upstream URL remains first-class; the submodule freezes
+the reviewed pin for this repository.

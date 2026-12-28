@@ -12,16 +12,16 @@ The Lean program word_stats writes this file and fails when this file is stale.
 
 ## Headline
 
-Unique word count: 4686
-Proven unique count: 303
-Percent of unique words that are proven: 6.47%
-Total occurrence count: 165720
-Proven occurrence count: 23739
-Percent by prevalence: 14.32%
+Unique word count: 4828
+Proven unique count: 323
+Percent of unique words that are proven: 6.69%
+Total occurrence count: 182481
+Proven occurrence count: 27330
+Percent by prevalence: 14.98%
 
-CATE catalog token count (case sensitive): 308
-Folded catalog unique count: 297
-Proven set size after union with RFC 2119 keywords: 304
+CATE catalog token count (case sensitive): 330
+Folded catalog unique count: 317
+Proven set size after union with RFC 2119 keywords: 324
 
 ## Files scanned
 
@@ -44,6 +44,10 @@ Proven set size after union with RFC 2119 keywords: 304
 0016_Structured_Hierarchical_Subagents.md
 0017_Schedula.md
 0018_Surmount_App.md
+0019_Fargo.md
+0020_SUDAX.md
+0021_Slix.md
+0022_Draconian_Spatial_Encoding.md
 AGENTS.md
 README.md
 VOCABULARY.md
@@ -53,7 +57,8 @@ VOCABULARY.md
 Each line is the lowercased token, a space, the occurrence count, and the word proven when that token is in the proven set.
 
 ```text
-a 5146
+a 5666
+aa 3
 aarch 2
 ab 1
 aba 1
@@ -62,18 +67,19 @@ abbreviated 1
 abbreviation 1
 abbreviations 2
 abi 8 proven
-abicompat 3
+abicompat 16 proven
 abkhazia 5 proven
 able 8
 abort 1
-about 85
+about 90
 above 13
 absence 10
 absent 25
 absint 5 proven
 abstract 3
+ac 5
 academic 1
-accept 15
+accept 14
 acceptable 2
 acceptance 9
 accepted 52
@@ -84,12 +90,13 @@ accessed 43
 accomplishment 1
 account 6
 accounting 6
+accuracy 2
 acid 31 proven
 acknowledgments 30 proven
-acp 29 proven
+acp 31 proven
 acquire 2
 acronym 3
-across 59
+across 60
 act 138
 action 18
 actions 12
@@ -99,22 +106,22 @@ activity 1
 acts 12
 actual 4
 actually 9
-acyclic 2
+acyclic 3
 ad 1
 adaptation 1
 adapts 3
-add 83
+add 105
 added 9
 addend 1
-adding 21
+adding 27
 addition 3
 additional 15
 additions 1
-address 25
-addresses 6
+address 30
+addresses 10
 addressing 2
 addrspacecast 1
-adds 37
+adds 41
 adjacent 2
 adjective 1
 adjectives 1
@@ -124,29 +131,31 @@ admits 1
 adopt 1
 adopted 2
 advancing 1
-aeneas 1
+ae 2
+aeneas 2
 affine 17 proven
 affineunlock 5
 afghanistan 1
 africa 2
 african 2
-after 116
+after 121
 again 11
-against 28
-agent 113
-agentclientprotocol 7
-agents 106
+against 30
+agent 114
+agentclientprotocol 6
+agentic 18 proven
+agents 110
 aggregate 1
 agreement 21
 ahead 17
-ai 11
+ai 12
 aim 3
 aims 2
 al 1
 aland 4 proven
 albania 1
 algeria 1
-algorithm 5
+algorithm 12
 algorithms 3
 alias 12
 aliases 2
@@ -155,26 +164,26 @@ alienated 1
 alienates 1
 alienation 2
 align 4
-aligned 5
+aligned 7
 alignedbuf 2
 alignment 11
 aligns 1
-all 48
+all 50
 alloca 1
 allocates 1
 allocation 7
 allocator 11
 allocators 1
-allow 55
+allow 54
 allowed 42
 allows 19
 alone 23
 along 3
 alongside 1
-alpha 20
-already 169
-also 145
-alt 10
+alpha 21
+already 177
+also 148
+alt 12
 alteration 1
 altered 1
 alternate 1
@@ -186,15 +195,16 @@ ambiguity 8
 ambiguous 7
 amended 2
 amending 1
-america 6
-american 105
-among 23
+amendments 1
+america 7
+american 115
+among 24
 amount 1
-an 693
+an 733
 analogy 1
 analysis 1
 anchor 1
-and 4188
+and 4471
 andean 3
 andorra 1
 andorran 1
@@ -203,33 +213,34 @@ angola 1
 annex 17
 anon 1
 anonymous 3
-another 36
+another 48
 ansi 3 proven
 answer 21
 answered 1
 answers 7
 antigua 1
-anunnaki 154 proven
+anunnaki 205 proven
 anunnakiproofs 17 proven
 anunnakispec 21 proven
 anunnakispecnumber 1
-any 120
-anyone 23
+any 132
+anyone 27
 anything 3
 aot 7
 apache 32
 apachetwo 1
+api 1
 apis 3 proven
 apology 1
-app 124
+app 253
 appear 22
 appears 15
 apple 1
-application 40
+application 44
 applications 1
 applied 9
-applies 56
-apply 22
+applies 63
+apply 29
 applying 1
 approval 14
 approve 25
@@ -240,12 +251,13 @@ aprile 2
 arab 4
 arabia 1
 arbitrary 5
-arc 4
+arc 5
 architecture 3
 architectures 1
-archive 31
+archival 2
+archive 33
 archives 10
-are 1231
+are 1300
 arena 10
 arenas 1
 argentina 1
@@ -261,22 +273,22 @@ arranging 1
 array 2
 arrival 2
 arrive 6
-art 97
+art 114
 article 81
 articles 10
 artifact 20
 artifacts 32
 artists 1
 arts 16
-as 1763
+as 1914
 ascendants 1
-ascii 100 proven
+ascii 102 proven
 aside 4
 ask 10
 asked 23
 asking 4
-asks 8
-aspell 85 proven
+asks 10
+aspell 87 proven
 aspelldicts 1
 aspellwithdicts 12 proven
 assembly 11
@@ -286,12 +298,12 @@ assertion 1
 asserts 2
 assessment 3
 assets 2
-assign 38
+assign 41
 assignable 2
-assigned 264
+assigned 219
 assignee 1
 assigning 3
-assignment 42
+assignment 50
 assigns 4
 assistance 2
 assists 1
@@ -301,7 +313,7 @@ assumed 6
 assumption 3
 assumptions 4
 assurance 38
-at 351
+at 395
 atkey 4 proven
 atlantic 1
 atom 1
@@ -325,14 +337,14 @@ attempts 1
 attending 1
 attends 1
 attention 1
-attestation 7
+attestation 5
 attests 1
-attribute 10
+attribute 11
 attributed 3
 attributes 1
 attribution 52
 audience 1
-audit 23
+audit 24
 australia 1
 austria 1
 auteurswet 2
@@ -343,7 +355,7 @@ authoritative 14
 authority 8
 authorization 1
 authorize 2
-authors 183
+authors 220
 authorship 21
 auto 1
 automated 8
@@ -354,16 +366,22 @@ autor 7
 autovectorization 1
 auxiliary 5
 availability 8
-available 16
+available 15
 avoid 1
 avx 13
 aware 2
 away 1
+axes 3
 axioms 1
+axis 15
 azerbaijan 1
-b 54
-back 62
+b 75
+ba 3
+bac 2
+back 63
 backed 4
+backend 3
+backends 4
 background 9
 backlink 3
 backlog 3
@@ -373,7 +391,7 @@ bahamas 1
 bahrain 1
 bailiwick 1
 balance 16
-ban 24
+ban 25
 bangladesh 1
 bangui 17
 bank 1
@@ -383,7 +401,7 @@ bao 4
 bar 7
 barbados 1
 barbuda 1
-bare 14
+bare 16
 barrier 2
 barriers 3
 base 13
@@ -393,28 +411,29 @@ basename 15 proven
 basenames 2 proven
 bash 31
 baz 3
-bb 2
+bb 3
 bc 1
-bd 4
-be 792
+bd 6
+be 901
+bea 2
 beast 16
-beastdb 375 proven
+beastdb 374 proven
 beastdbproofs 4
 beastdbspec 11
 beatitudes 5 proven
-because 68
-become 5
+because 70
+become 7
 becomes 5
 becoming 1
-been 27
-before 129
+been 24
+before 133
 begin 5
 beginning 1
 begins 1
 behave 1
 behaves 4
-behavior 42
-behind 3
+behavior 44
+behind 13
 being 39
 belarus 1
 belgian 1
@@ -429,9 +448,9 @@ benchmark 7
 benefit 21
 benin 1
 bentnib 1
-beside 10
-besides 3
-best 24
+beside 12
+besides 4
+best 23
 better 6
 between 29
 beyond 19
@@ -442,59 +461,62 @@ big 9
 billion 3
 bin 19 proven
 binaries 8
-binary 66
+binary 88
 bind 3
 binding 12
 binds 4
 bio 3
 bips 6 proven
+bisection 19
 bissau 1
-bit 56
+bit 65
 bitcoin 24
 bitdevs 4 proven
 bitmap 1
-bitmask 21 proven
-bits 47
-bitstream 16 proven
+bitmask 24 proven
+bits 64
+bitstream 23 proven
+bitstreams 5
 bitter 1
-black 7
+black 8
 blake 2
 blank 6
 blanket 6
 bleed 3
 blobs 3
-block 49
+block 52
 blocked 3
 blocker 7
 blockquote 4 proven
 blockquotes 4 proven
 blocks 21
-blue 6
+blue 7
 bmi 11
 board 6
 body 15
 bolivia 1
-bool 7
+bool 8
 boolean 1
-bootstrap 26
+bootstrap 47
 bootstrapped 40 proven
 bootstrapping 6
-borroworowned 13
+borroworowned 41 proven
 bosnia 1
 bot 17
-both 69
+both 74
 botswana 1
 bounce 2
-bound 18
-boundary 22
+bound 23
+boundaries 2
+boundary 38
 bounded 3
 bounds 6
-box 1
-branch 2
-branches 2
+box 4
+branch 5
+branches 3
 brand 1
 brazil 1
-break 16
+break 17
 breaks 5
 briefly 12
 bright 7
@@ -503,16 +525,16 @@ british 6
 broken 4
 broker 2
 brunei 2
-btc 56
+btc 57
 btcverified 2
 bubblewrap 4
 buddy 1
 budget 3
-buffer 7
+buffer 8
 buffers 1
 bug 2
-build 126
-builder 51
+build 131
+builder 84
 builders 2
 building 11
 builds 19
@@ -527,16 +549,16 @@ bundled 2
 burkina 5 proven
 bursts 2
 burundi 1
-bus 302
+bus 330
 bush 5
 bust 2
 busy 1
 but 16
-by 522
-byte 146
-bytes 87
+by 555
+byte 155
+bytes 90
 bzhi 1
-c 193
+c 226
 cabo 4 proven
 cache 17
 cached 7
@@ -544,8 +566,8 @@ caches 1
 cachix 2 proven
 calendar 1
 calibration 3
-call 43
-called 14
+call 45
+called 15
 callee 4
 callers 2
 calling 6
@@ -553,20 +575,21 @@ calls 23
 cambodia 1
 camelcase 1
 cameroon 1
-can 153
+can 157
 canada 2
+canary 4
 cancel 1
-candidate 14
+candidate 15
 candidates 1
 canned 1
-cannot 133
+cannot 135
 canon 6
-canonical 100
-cap 37
+canonical 102
+cap 38
 capabilities 2
 capability 6
 capable 2
-capacity 9
+capacity 10
 capital 9
 capitalization 12
 capitalized 1
@@ -574,43 +597,45 @@ capped 2
 caption 1
 captions 5
 capture 2
-carbonado 159 proven
+carbonado 212 proven
 card 1
 cards 1
 cares 1
-cargo 37 proven
+cargo 45 proven
 carriage 2
 carried 6
-carries 21
-carry 28
+carries 22
+carry 29
 carves 1
 cas 2
-case 40
+case 41
 cases 4
 cast 1
-catalog 194
+catalog 208
 catalogue 1
-cate 711 proven
+cate 771 proven
 category 1
 cateproofs 13
 catespec 19
 catespecnumber 2
+catfooding 12 proven
 caused 1
 causes 1
-cc 42
+cc 44
 ccomp 128 proven
 cd 1
-cell 14
-cells 1
+cdc 2
+cell 15
+cells 6
 central 1
 centrality 5
-cf 2
+cf 3
 cgroup 3
 chad 1
-chain 4
+chain 10
 change 63
 changed 12
-changelog 64 proven
+changelog 68 proven
 changes 17
 changing 3
 channel 16
@@ -618,33 +643,32 @@ channels 4
 chapter 7
 char 1
 character 29
-characteristics 1
 characterization 2
 characters 13
-charon 1
-chart 6
-chat 29
+charon 2
+chart 7
+chat 30
 chatgpt 1
 chats 1
 cheaper 1
-check 452 proven
+check 463 proven
 checkability 5 proven
-checkable 42 proven
+checkable 43 proven
 checkbytes 2
-checked 54
-checker 179
+checked 56
+checker 181
 checkers 12
 checking 8
 checklist 7
 checklists 2
 checkout 4
 checkpoint 4
-checks 154 proven
+checks 162 proven
 checksum 9
 checksummed 4 proven
 cheri 2
-child 18
-children 3
+child 29
+children 23
 chile 1
 china 2
 choice 23
@@ -652,16 +676,18 @@ choices 1
 choose 9
 chooses 5
 choosing 2
-chosen 4
-ci 214
+chord 1
+chords 1
+chosen 5
+ci 238
 ciproofs 10
 circumstances 15
 cispec 15
 citation 57
 citations 48
-cite 36
-cited 58
-cites 47
+cite 58
+cited 62
+cites 69
 citing 10
 citizens 2
 citizenship 8
@@ -669,63 +695,65 @@ city 1
 civil 4
 civilization 3
 civilizations 1
-claim 375
-claimed 273
+claim 459
+claimed 442
 claiming 48
-claims 179
+claims 187
 clamped 3
 clarification 3
 clarifications 2
 clarified 1
-clarifies 3
+clarifies 4
 clarify 2
 clarifying 1
 clash 21
 clashes 16
-class 37
-classes 15
+class 44
+classes 16
 classic 5
 classification 9
 classified 8
 classifies 4
 classify 1
-clause 1522
-clauses 43
-clean 15
+clause 1709
+clauses 50
+clean 24
 cleaned 2
 cleanly 1
 clear 17
 clearly 8
 cli 3 proven
-client 74
+client 73
 clients 5
 clippy 10
 clock 10
 cloexec 2
 clone 7
-cloned 1
+cloned 2
 clones 1
 close 4
 closed 20
 closing 6
 cloud 3
 cmpxchg 1
+cockpit 4
 cocomo 19 proven
-code 180
+code 196
 codebase 3 proven
-codec 4 proven
+codec 11 proven
 coded 1
 coder 1
-codes 21
+codes 22
 codigo 3
 coding 14
 coefficients 2
 coin 1
 coined 2
-colibri 2
-collapse 4
+colibri 22 proven
+collapse 5
 collapsed 2
 collapses 2
+collapsing 3
 collected 1
 collection 16
 collectivities 4 proven
@@ -735,24 +763,25 @@ collides 1
 collision 18
 collisions 1
 colombia 1
-color 21
-colors 39
+color 22
+colors 36
 column 27
-com 133
-combination 5
+com 141
+combination 6
 combinations 1
+combine 3
 combined 37
-combines 3
+combines 7
 come 7
 comes 4
-command 107
+command 109
 commandments 2
 commands 5
 comment 12
 commentary 2
 comments 19
-commercial 20
-commit 101 proven
+commercial 24
+commit 121 proven
 commits 15
 committed 12
 committing 1
@@ -760,13 +789,13 @@ common 11
 communication 1
 community 11
 comoros 1
-compact 28
+compact 33
 compacted 6
 compacting 1
 compaction 1
 compacts 1
-compactsize 54 proven
-companion 160
+compactsize 55 proven
+companion 170
 comparable 4
 comparative 1
 compare 30
@@ -774,34 +803,35 @@ compared 4
 compares 4
 comparing 1
 comparison 24
-compatibility 16
+compatibility 31
 compatible 4
-compcert 185 proven
+compcert 188 proven
 compcertfragment 14
 compcertrefines 4
 compcerttso 21
 compete 1
 competes 2
 compilation 49
-compile 30
-compiled 66
-compiler 94
+compile 34
+compiled 71
+compiler 96
 compilers 23
 compiles 5
 complement 4
 complete 71
-completed 7
+completed 8
 completeness 2
 completes 1
 completion 15
 complexity 3
-compliance 6
+compliance 8
 component 30
 components 46
-compose 9
+compose 11
 composed 5
 composes 6
 composing 1
+compositing 1
 composition 52
 compound 2
 compounds 5
@@ -811,11 +841,11 @@ computed 1
 computer 8
 computing 11
 concatenates 1
-concept 62
+concept 63
 concepts 2
 concern 2
 concerns 5
-concise 69
+concise 79
 concurrency 8
 concurrent 3
 condition 19
@@ -831,23 +861,24 @@ config 8
 configuration 14
 configurations 2
 configure 1
-configured 2
+configured 4
 confine 1
 confined 1
 confining 1
 confirmation 1
 confirmed 4
+conflict 13
 conflicts 1
-conform 65
-conformance 127
+conform 68
+conformance 141
 conformant 4 proven
-conforming 270
+conforming 454
 conformingscience 1
 conforms 29
 congo 2
-conjunct 17
+conjunct 26
 conjunction 2
-conjuncts 3
+conjuncts 4
 connection 5
 cons 138
 consecutive 5
@@ -867,24 +898,25 @@ constructive 1
 constructor 21
 constructors 8
 constructs 1
-consume 5
+consults 3
+consume 6
 consumed 3
-consumes 15
-contain 59
+consumes 17
+contain 64
 container 9
 containing 8
-contains 30
-content 11
+contains 33
+content 12
 contents 4
-context 41
+context 43
 contexts 2
 continuation 1
 continue 4
 continued 5
 continues 3
 continuity 2
-continuous 115
-contract 174
+continuous 116
+contract 208
 contracts 3
 contractual 1
 contradict 4
@@ -900,12 +932,12 @@ contributionaccepted 1
 contributions 1
 contributor 21
 contributors 2
-control 20
+control 19
 controls 5
-convenience 4
+convenience 6
 convention 4
-conversation 11
-conversations 3
+conversation 12
+conversations 4
 converse 7
 conversion 1
 convert 2
@@ -913,18 +945,20 @@ converted 1
 converter 8
 converting 1
 cook 1
+cooldown 15
+cooldowns 2
 coordinate 2
 coordinates 1
-coordinator 23
+coordinator 26
 coordinators 4
 copied 6
-copies 44
-copy 113
-copybits 19
-copyhandle 19
+copies 45
+copy 141
+copybits 22
+copyhandle 22
 copying 5
-copyright 209
-core 50
+copyright 213
+core 54
 corollary 19
 corpus 11
 correct 2
@@ -932,36 +966,36 @@ corrected 1
 correction 1
 correctness 2
 corrects 2
-correspondence 34
+correspondence 43
 correspondences 2
 corresponding 1
 corresponds 5
 cosmology 7
-cost 42
+cost 44
 costa 6 proven
 costs 2
 cote 2
 could 4
-count 71
+count 79
 counted 13
 counter 2
 counterexample 2
 counters 1
 counting 2
 counts 24
-cover 27
+cover 28
 coverage 8
 covered 3
 covering 2
-covers 15
-cow 1
+covers 16
+cow 2
 cpuid 4
 cr 6
-crate 93
-crates 5
-create 105
+crate 115
+crates 13
+create 89
 created 6
-creates 6
+creates 7
 creating 17
 creator 2
 credentials 2
@@ -970,32 +1004,32 @@ criteria 2
 critical 13
 croatia 1
 cron 2
-cross 5
-crosses 1
+cross 6
+crosses 3
 crown 1
-cryptography 1
+cryptography 4
 cryptoquick 19 proven
 crystal 1
 cuba 1
 cultural 8
 culture 1
-curation 7 proven
+curation 8 proven
 current 54
 curry 8 proven
 cursor 4
 cxcvii 1
 cxxxii 1
-cyan 4
-cycle 65
+cyan 5
+cycle 64
 cycles 4
 cyclic 3
 cyprus 2
 czechia 1
-d 50
-da 2
-daemon 24
+d 99
+da 8
+daemon 25
 daemons 3
-dag 7
+dag 25
 damaging 1
 damped 3
 damping 4
@@ -1003,12 +1037,14 @@ darussalam 4 proven
 darwin 4 proven
 dashboard 3
 dashes 2
-data 64
+data 58
 date 10
-dated 23
+dated 34
 dates 3
 day 1
-dd 5
+db 2
+dc 5
+dd 7
 de 16
 deadlock 5
 death 3
@@ -1022,12 +1058,12 @@ decimal 5
 decision 10
 decisions 2
 declaration 1
-declarations 58
+declarations 62
 declare 7
-declared 12
+declared 14
 declares 2
 decode 43
-decoder 11
+decoder 12
 decodes 2
 decompiled 15 proven
 decompiler 11 proven
@@ -1036,25 +1072,26 @@ decree 5
 decrements 1
 decreto 3
 dedicate 6
-dedicated 23
+dedicated 25
 dedicates 1
 dedicating 1
 dedication 56
 dedup 1
 deep 3
 deeper 1
-default 83
+default 102
 defaults 7
 defect 2
+defense 2
 defer 2
 deferred 3
-define 22
+define 23
 defined 54
-defines 40
+defines 42
 defining 1
 definite 1
 definition 12
-definitions 35
+definitions 39
 del 1
 delete 3
 deleting 14
@@ -1063,8 +1100,8 @@ deliberately 1
 deliverable 1
 deliverables 2
 delivery 1
-delta 68
-deltas 20
+delta 74
+deltas 30
 demand 7
 democratic 5
 denial 1
@@ -1072,64 +1109,67 @@ denied 4
 denmark 2
 denotes 1
 dense 8
-denver 6
+denver 7
 deny 26
 depend 5
-dependencies 7
+dependencies 9
 dependency 9
-dependent 17
+dependent 19
 depends 4
 deployment 9
-depth 8
+depth 10
 derecho 3
-derivation 2
+derivation 14
 derived 12
 derives 1
 describe 4
-described 29
+described 39
 describes 19
 describing 1
 description 5
 descriptions 1
-descriptive 90
+descriptive 91
 descriptor 7
 descriptors 4
 design 28
-designated 17
+designated 26
 designation 8
 designations 5
 designed 3
 designs 1
 desired 1
-desktop 15
+desktop 41
 dest 10
 destination 3
-destinations 1
+destinations 2
 destructor 5
 dests 4
 detail 25
-details 2
+details 1
 detect 2
 detectable 2
 detection 1
+detector 6
 determine 1
 determinism 4
-deterministic 31 proven
-deterministically 4
+deterministic 39 proven
+deterministically 5
 dev 10
 develop 6
-developer 3
+developer 18
 developers 7
 development 9
-device 6
+device 13
 devolve 1
+df 3
+dfa 3
 diagnose 1
 diagnosis 1
 diagnostics 7
 diagram 3
 diagrams 2
 dialect 9
-dice 2
+dice 3
 dictionaries 1
 dictionary 8
 did 3
@@ -1144,18 +1184,17 @@ digest 2
 digit 13
 digital 13
 digits 4
-dimension 10
-dimensional 1
-dimensions 6
+dimension 26
+dimensions 35
 din 3 proven
 dir 9
 direct 3
-directed 58
+directed 57
 direction 2
 directions 2
 directly 17
-directories 14
-directory 35
+directories 13
+directory 42
 direito 3
 direitos 1
 direnv 5 proven
@@ -1166,7 +1205,7 @@ disagrees 1
 discard 2
 discarded 6
 discarding 1
-discipline 2
+discipline 3
 discouraged 1
 discovered 1
 discovers 3
@@ -1175,19 +1214,20 @@ discretion 3
 discussion 5
 dishonest 1
 disjoint 25
-disk 58
+disk 57
 dispatcher 2
-display 7
+display 6
+displayed 1
 displays 7
 disposable 12
 disposal 3
 disposition 1
-distinct 73
+distinct 75
 distinction 3
 distinctions 4
 distinguish 1
 distinguishes 1
-distribute 25
+distribute 29
 distributed 18
 distributes 1
 distribution 9
@@ -1196,30 +1236,35 @@ divide 2
 divided 7
 djibouti 1
 dma 4
-do 312
+do 326
 doc 6
 docs 9
-document 1182
+document 1449
 documentation 2
 documented 19
-documents 56
-does 1262
-doge 103 proven
+documents 66
+does 1396
+doge 102 proven
 doing 3
 dollar 3
-domain 174
+domain 187
 dominica 1
 dominican 1
-don 31
+don 33
 done 128
-dont 31
+dont 33
 dontfork 9
 dos 1
 double 5
-draft 40
-drafts 1
-drawers 3
-drawn 2
+draconian 114 proven
+draconianspatialproofs 7
+draconianspatialspec 9
+draconianspatialspecnumber 1
+draconianspatialtests 4
+draft 41
+drawers 4
+drawn 1
+dreams 4
 drets 2
 drift 3
 drive 1
@@ -1232,23 +1277,23 @@ drops 1
 dry 2
 dual 13
 dump 6
-dumps 2
-duplicate 12
+dumps 3
+duplicate 13
 duplicated 1
 durability 13
 durable 63
-duration 1
+duration 8
 during 19
-duties 13
+duties 20
 duty 3
-e 59
-ea 3
-each 153
-earlier 12
+e 117
+ea 7
+each 161
+earlier 18
 early 7
 earth 3
 easy 1
-eb 4
+eb 6
 ebx 2
 ecma 56 proven
 economic 23
@@ -1257,25 +1302,26 @@ ecosystem 4
 ecosystems 2
 ecuador 1
 ecx 1
-edge 49
+edge 50
 edges 11
-edit 32
+edit 40
 edited 1
 editing 2
-edition 28
-editor 11
+edition 33
+editor 12
 edits 2
-efa 2
+ef 2
+efa 3
 effect 3
 effective 1
-efficiency 3
+efficiency 2
 efficient 1
-effort 55
+effort 50
 egypt 2
 egyptian 1
 eigenvector 22 proven
-eight 27
-either 46
+eight 29
+either 51
 el 5 proven
 elaborate 2
 elaborated 2
@@ -1283,56 +1329,59 @@ elaborates 5
 elaboration 2
 electronic 2
 element 1
-elevate 3
+elevate 4
 elevated 5
-elevation 5
+elevates 2
+elevation 16
 elf 20
+eligible 1
 ellipsis 1
 else 4
 em 1
-embed 5
-embedded 9
+embed 8
+embedded 12
+embeds 3
 emergency 1
 emirates 1
 emission 14
 emissive 25 proven
-emit 173
-emits 28
+emit 186
+emits 33
 emitted 8
 emitting 4
 emphasize 1
 employer 2
-empty 18
+empty 34
 emulators 2
 en 19
 enable 2
 enabled 8
 enables 6
-encode 95
-encoded 80
+encode 101
+encoded 84
 encodedlines 12
-encoder 21
-encodes 48
-encoding 338
-encodings 472 proven
+encoder 54
+encodes 55
+encoding 522
+encodings 528 proven
 encountered 2
 encrypted 2
-end 18
+end 19
 endian 18 proven
 ending 3
 endings 6
 endpoint 1
 endpoints 1
 ends 11
-enforce 6
+enforce 7
 enforced 5
 enforcement 3
 enforcer 4
-enforces 10
-engine 15
+enforces 11
+engine 23
 engineering 2
 engines 1
-english 187
+english 197
 enjoy 1
 enki 27 proven
 enough 32
@@ -1342,12 +1391,13 @@ entire 1
 entitled 1
 entries 17
 entry 54
-enum 1
+enum 4
 enumerate 1
 enumerated 1
 enumerations 3
 env 1
-envelope 19
+envelope 26
+envelopes 10
 environment 2
 environments 6
 eof 2 proven
@@ -1366,7 +1416,7 @@ erased 7
 erasure 2
 ergonomic 1
 eritrea 1
-error 14
+error 15
 escape 1
 especially 2
 essay 5
@@ -1383,19 +1433,21 @@ eternal 2
 eternally 1
 ethiopia 1
 eval 6
+evals 2
 evaluate 4
-evaluation 17
+evaluation 18
+evaluations 10
 evaluator 1
 even 9
 event 26
 events 27
-every 216
+every 236
 everyday 1
 everything 3
 evidence 47
 evolves 3
 evolving 2
-exact 35
+exact 45
 exactly 30
 example 42
 examples 16
@@ -1416,27 +1468,28 @@ exclusive 14
 exclusively 2
 excuse 5
 excused 6 proven
-executable 20
+executable 26
 execution 4
 exempt 12
 exempting 2
 exemptions 1
 exercise 3
 exercised 1
-exist 167
+exist 170
 existed 21
 existence 15
-existing 18
-exists 122
+existing 28
+exists 134
 exit 16
 exits 6
 expand 3
 expands 2
-expansion 5
+expansion 6
 expect 1
-expected 13
+expected 14
+experience 39
+experiences 1
 experiment 8
-experimental 1
 experiments 20
 expire 29
 expired 1
@@ -1446,7 +1499,7 @@ explain 2
 explained 2
 explaining 1
 explanation 2
-explicit 43
+explicit 42
 explicitly 12
 exploit 1
 exploited 1
@@ -1469,11 +1522,11 @@ extension 34
 extent 6
 external 53
 extinguish 1
-extra 15
-extractors 2
+extra 16
+extractors 4
 extreme 1
 eyes 1
-f 49
+f 106
 face 3
 facilities 2
 facing 3
@@ -1482,94 +1535,110 @@ facto 4 proven
 factor 1
 factories 3
 factory 4
-facts 18
+facts 19
 faculties 3
-fail 54
+faf 2
+fail 56
 failed 3
 failing 26
-fails 55
+fails 56
 failure 10
 fairness 3
 faithfulness 1
 fake 10
 fall 2
 fallback 4
-false 279
+false 282
 familiar 3
-family 5
+family 6
 fan 1
-fargo 345 proven
-fargollvm 3
+fargo 678 proven
+fargollvm 17 proven
+fargoproofs 4
+fargospec 9
+fargospecnumber 1
+fargotests 4
 faroe 4 proven
 faso 5 proven
 fast 14
 fastc 82
-fastflowlm 10 proven
+fastflowlm 29 proven
 fastsafec 63
-fat 5
+fat 7
 fault 23
 faults 5
+fb 6
+fc 2
 fca 1
-fd 1
+fcab 3
+fcb 5
+fd 4
 fdatasync 1
 fds 1
-feature 13
+fea 3
+feature 12
 features 9
 february 1
 federal 15
 federated 1
 federation 1
-feed 6
+feed 7
+feedback 2
+feeds 1
 feelings 1
 fence 6
 fenced 28
 fences 6
 fencing 7
-fetch 4
+fetch 5
+fetching 1
 few 1
 ff 5
+ffca 3
 ffff 2
 ffffff 1
 ffi 3 proven
 fg 5 proven
 fidelity 1
-field 48
-fields 32
+field 50
+fields 37
 fifth 3
 fifths 1
 figure 8
 figures 10
 fiji 1
-file 693
+file 738
 filename 2
 filenames 5
-files 130
+files 146
 fileset 1
+filesystem 1
 filing 1
-fill 9
+fill 13
 filled 1
 filling 1
-fills 2
+fills 1
 films 1
 filter 4
 filterscript 9 proven
 final 2
 find 8
-finding 3
+finding 4
 findings 3
 finds 3
 fine 5
 finish 1
-finished 72
+finished 74
 finishes 4
 finite 4
 finland 2
 finnish 1
 firmware 2
-first 142
+first 178
 fit 11
+fitness 9
 fits 4
-five 14
+five 18
 fix 9
 fixed 15
 fixes 4
@@ -1580,10 +1649,10 @@ flag 10
 flagged 2
 flags 10
 flagship 1
-flake 125 proven
+flake 139 proven
 flakes 4 proven
 flat 5
-fleet 46
+fleet 48
 flight 5
 float 3
 floating 2
@@ -1592,18 +1661,18 @@ floor 46
 flow 1
 floyd 13 proven
 fma 18 proven
-fold 3
-folded 9
+fold 5
+folded 10
 folder 5
 folds 2
-follow 70
+follow 79
 followed 10
-following 58
-follows 28
+following 65
+follows 29
 foo 4
-for 1641
+for 1806
 forbade 1
-forbid 3
+forbid 4
 forbidden 26
 forbids 11
 force 7
@@ -1612,12 +1681,12 @@ foreground 3
 foreign 13
 forget 2
 forgetting 1
-fork 19
+fork 24
 forking 1
 forkjoin 5
 forks 3
-form 584
-formal 484
+form 634
+formal 533
 formalization 3
 formalize 1
 formalizing 2
@@ -1626,7 +1695,7 @@ formalvibeficationproofs 27
 formalvibeficationspec 25
 formalvibeficationspecnumber 3
 formalvibeficationtests 1
-format 44
+format 45
 formats 6
 formatting 1
 formed 6
@@ -1638,58 +1707,58 @@ forward 1
 forwarded 1
 found 4
 foundation 1
-four 41
+four 58
 fourteen 2
-fourth 1
-fragment 43
-fragments 6
+fourth 2
+fragment 56
+fragments 7
 frame 14
 framed 11
-framing 9
+framing 10
 france 2
-free 90
+free 94
 freed 1
 freedom 6
 freeing 1
 freely 2
 frees 5
-freestanding 143 proven
+freestanding 144 proven
 freestandingkernel 6
 freeze 11
 freezes 3
 french 6
-frequency 18
+frequency 24
 friction 3
 frobenius 6 proven
-from 319
+from 358
 fromc 1
 fromlang 1
 frozen 6
 fsync 1
 full 78
-fully 54
+fully 55
 fun 6
-function 24
+function 26
 functions 4
 fund 1
-further 10
+further 19
 fused 2
 futex 5
 future 19
-g 19
+g 21
 gabon 1
 gabriel 1
 gains 1
 gambia 1
-game 3
+game 1
 gantt 5 proven
-gap 18
+gap 19
 gaps 8
 garbage 17
-gate 146
-gated 2
+gate 257
+gated 4
 gatekeeper 4
-gates 21
+gates 31
 gathers 1
 gaussian 6
 gaza 1
@@ -1713,14 +1782,14 @@ ghana 1
 ghost 2
 giant 1
 gibraltar 1
-git 217
-github 62 proven
+git 228
+github 66 proven
 gitignore 3 proven
 gitignored 2 proven
 gitlab 3 proven
 gitlinks 4 proven
 give 4
-given 38
+given 39
 gives 13
 giving 4
 glibc 9
@@ -1732,7 +1801,7 @@ glued 1
 gnu 3
 go 10
 goal 13
-goals 5
+goals 9
 god 2
 goes 12
 golden 10
@@ -1746,7 +1815,8 @@ governing 1
 government 2
 governs 1
 gpl 5 proven
-gpui 18 proven
+gpu 2
+gpui 43 proven
 grade 8
 grades 2
 grain 12
@@ -1756,22 +1826,24 @@ grandchildren 1
 grant 34
 grants 17
 granular 1
-graph 97
+graph 98
 graphic 1
-graphical 17
+graphical 18
 graphics 2
-graphs 1
+graphs 13
 grayscale 3 proven
-greater 19
+greater 21
 greece 1
 greek 4
-green 35
+green 36
 greenland 1
 grenada 1
 grenadines 1
 grep 1
-grid 16
-grok 115 proven
+grid 15
+grok 117 proven
+ground 2
+group 2
 grow 1
 grows 3
 growth 1
@@ -1782,7 +1854,7 @@ guatemala 1
 guernsey 3
 guess 3
 guesses 3
-gui 9 proven
+gui 16 proven
 guiana 1
 guidance 2
 guide 2
@@ -1790,10 +1862,11 @@ guidelines 15
 guides 1
 guinea 5
 guyana 1
-h 12
+h 18
 ha 2 proven
+had 1
 haiti 1
-half 7
+half 13
 hand 7
 handle 9
 handled 1
@@ -1801,37 +1874,38 @@ handler 3
 handles 2
 handling 3
 happens 3
-hard 9
+hard 15
 hardcoded 1
-hardware 30
+hardware 29
 harness 49
-has 457
+has 420
 hash 9
 hashed 2
 hashes 1
 hashing 17
 have 56
 having 10
-hax 1
+hax 2
 hazard 3
 hazardpointers 1
 he 7
+head 6
 headed 1
-header 28
+header 29
 headers 6
 heading 60
 headings 27
-headless 9
+headless 10
 healthy 1
-heap 24
+heap 25
 heed 6 proven
 heir 1
 heirs 1
 held 1
-help 12
-helper 3
+help 13
+helper 4
 helpers 4
-here 116
+here 130
 herein 8
 heritage 3
 hermetic 24
@@ -1842,13 +1916,14 @@ hex 4
 hidden 2
 hide 4
 hides 20
-hierarchical 134
+hierarchical 150
 hierarchicalsubagentsproofs 8
 hierarchicalsubagentsspec 10
 hierarchicalsubagentstests 1
-high 74
+hierarchies 8
+high 77
 higher 6
-highest 10
+highest 11
 highestshrinkblocking 3
 highlight 5
 him 2
@@ -1861,40 +1936,41 @@ hit 1
 hits 1
 hoc 1
 hofundarrettarlog 1
-hold 45
+hold 53
 holder 5
 holding 5
-holds 103
-hole 13
+holds 123
+hole 17
 holes 1
+holistic 7
 holy 59
 home 45
 homes 18
 honduras 1
 honest 12
-honesty 82
+honesty 86
 hong 4
 honor 2
 honorable 7
 hook 23 proven
 hooks 10 proven
 horizontal 1
-host 72
-hosted 7
+host 114
+hosted 8
 hostedlinuxlibc 10
 hosts 6
 hours 1
-how 72
+how 74
 howard 8 proven
 href 11 proven
-html 80
+html 84
 http 18 proven
-https 146 proven
+https 155 proven
 httpserver 1
 huffman 13
 huge 2
-human 67
-humans 99
+human 71
+humans 112
 hungary 1
 hunk 2
 hunter 30
@@ -1911,14 +1987,14 @@ hyphenated 18
 hyphenation 17
 hyphens 10
 hypothesis 13
-i 29
+i 33
 iceland 1
 icelandic 1
 iclg 3 proven
-id 66
+id 67
 idea 17
 ideal 9
-ideas 19
+ideas 18
 ideasnonscarce 1
 ideasnotrivalrous 1
 identical 12
@@ -1929,15 +2005,15 @@ identifiers 38
 identifies 2
 identify 1
 identities 33
-identity 168
+identity 173
 ideology 1
 idiomatic 2
 idle 2
-idris 50 proven
-ids 22
+idris 56 proven
+ids 23
 iec 28 proven
 ietf 1
-if 162
+if 175
 ignore 2
 ignores 1
 ignoring 1
@@ -1949,13 +2025,13 @@ imf 4
 immediately 7
 immortal 10
 impl 3
-implement 20
-implementation 123
+implement 21
+implementation 144
 implementations 4
-implemented 69
+implemented 75
 implementer 7 proven
 implementers 25 proven
-implements 13
+implements 14
 implication 7
 implications 4
 implied 1
@@ -1963,27 +2039,27 @@ implies 5
 imply 9
 implying 1
 import 12
-important 16
+important 19
 imports 2
 imprecise 9
-improve 26
+improve 32
 improved 2
-improvement 111
+improvement 109
 improvements 6
-improves 13
+improves 21
 improving 7
-in 2550
+in 2886
 inadmissible 1
 inalienable 54
 inbound 2
-include 97
+include 110
 included 1
-includes 36
-including 98
+includes 41
+including 101
 inclusion 16
 incompatible 2
 incomplete 11
-inconsistency 59
+inconsistency 61
 inconsistencyreport 5
 inconsistent 22
 increase 3
@@ -1994,23 +2070,24 @@ indent 29
 indentation 12
 independent 39
 independently 6
-index 34
+index 40
 indexed 2
 indexes 3
 india 2
-indicate 19
+indicate 23
 indicated 1
 indication 1
 indices 4
-indispensable 26
+indispensable 30
 individual 2
 indonesia 1
 inductive 4
 inductives 1
-industries 1
+industries 2
 ineffective 1
+ineligible 2
 inequality 1
-inference 9
+inference 21
 inferred 11
 infinite 1
 inflection 1
@@ -2018,7 +2095,7 @@ info 1
 inform 1
 informal 3
 information 5
-informative 173
+informative 182
 ingest 26
 ingested 2
 ingests 6
@@ -2037,7 +2114,7 @@ injected 1
 injection 3
 injects 1
 inline 24
-inner 1
+inner 28
 inotify 2
 input 36
 inputs 7
@@ -2046,21 +2123,21 @@ inseparable 1
 insert 2
 inserted 1
 inserts 3
-inside 44
+inside 43
 inspect 1
-inspector 15
+inspector 14
 inspects 5
-inspiration 4
-inspired 10
+inspiration 7
+inspired 12
 install 8
-installed 8
+installed 9
 installing 3
 installs 3
 instance 6
 instead 6
 instruct 2
 instructed 2
-instruction 31
+instruction 29
 instructions 6
 instrument 12
 instruments 3
@@ -2068,7 +2145,7 @@ intangible 1
 integer 21
 integers 19
 integrates 5
-integration 145
+integration 146
 integrity 10
 intelectual 1
 intellectual 10
@@ -2080,30 +2157,30 @@ intentionally 1
 interaction 3
 interactions 10
 interest 2
-interface 94
+interface 101
 interfaces 7
 interior 8
 interject 14
 interjection 1
 intermediate 9
 intermediates 4
-internal 4
+internal 3
 international 10
 interned 2
-interoperability 26
+interoperability 24
 interoperate 2
-interpreted 19
+interpreted 26
 interrupt 6
 interrupting 1
 interrupts 1
-interval 7
-intervals 4
-into 140
+interval 9
+intervals 10
+into 164
 introduced 8
 introduces 5
 invalid 4
 invalidation 2
-invent 96
+invent 82
 invented 9
 inventing 3
 inventory 42
@@ -2114,40 +2191,39 @@ inverses 2
 invoke 9
 invoked 1
 invokes 1
-io 5
+io 12
 iommu 3
 ipaddressdeny 3
-ir 34 proven
+ir 46 proven
 iran 1
 iraq 1
 ireland 2
-irfragcompat 2
+irfragcompat 4
 iris 8
 irrespective 1
-is 5556
+is 6197
 island 10
 islands 7
 isle 2
-iso 73 proven
-isolate 3
-isolated 1
-isolation 16
+iso 74 proven
+isolated 8
+isolation 13
 isomorphic 4
-isomorphism 77 proven
+isomorphism 86 proven
 isomorphisms 2
 israel 1
 issue 14
 issues 8
 issuing 1
-it 833
+it 863
 italian 1
 italy 2
-item 322
+item 335
 items 87
 iterative 1
 iterator 2
-its 106
-itself 70
+its 109
+itself 83
 itu 38 proven
 iv 1
 ivoire 4
@@ -2170,34 +2246,35 @@ json 11 proven
 jsonl 1
 judged 4
 judgment 19
-judgments 18
+judgments 26
 july 1
 june 1
 jurisdiction 33
 jurisdictions 18
 just 31
-justfile 5
+justfile 8
 justified 3
-k 34
+k 35
 kanban 4 proven
 kazakhstan 1
 kb 4
-keagan 81 proven
-keags 90 proven
+keagan 83 proven
+keags 92 proven
 kebab 1
-keep 112
+keep 121
 keeping 9
-keeps 97
+keeps 102
 kenya 1
-kept 10
+kept 11
 kernel 33
 kernelmodelok 5
 kernelsl 5
-key 60
+key 69
 keyboard 2
+keyed 1
 keys 16
 keyword 3
-keywords 46
+keywords 48
 kib 14
 kill 2
 kind 43
@@ -2213,73 +2290,74 @@ kosovo 5 proven
 kuwait 1
 kv 2 proven
 kyrgyzstan 1
-l 352
+l 379
 la 1
 label 14
-labeled 13
+labeled 15
 labeling 1
 labels 5
 lacks 5
-lag 11
+lag 12
 lagging 1
 lags 2
-lake 131 proven
-lakefile 2
+lake 142 proven
+lakefile 4
 land 4
 landed 2
-landing 6
+landing 8
 landingpad 1
 landlock 4
 lands 1
-lane 3
+lane 2
 lang 7
-language 236
+language 247
 languageid 79 proven
 languageids 2 proven
 languages 32
 lanka 2
 lao 1
-laptop 18
+laptop 38
 large 6
 larger 14
-last 14
+last 15
 lasting 1
-later 124
-latest 24
+latency 2
+later 121
+latest 28
 latin 4
 latvia 1
 launches 1
 law 76
 laws 4
 lawyerly 2
-layer 73
+layer 84
 layers 19
-layout 53
-layoutcompat 2
-layouts 3
+layout 71
+layoutcompat 16 proven
+layouts 12
 lcd 5 proven
 ld 3
 le 5
 leader 3
-leaderboards 6 proven
+leaderboards 7 proven
 leading 25
 leaf 5
 leak 2
 leaked 1
-lean 3399 proven
+lean 3663 proven
 leanmachineproofs 23
 leanmachinespec 19
 leanmachinespecnumber 1
 leanprover 2
 learning 3
 least 19
-leave 12
+leave 10
 leaves 17
 leaving 20
 lebanon 1
 ledger 23
 left 4
-leftover 171
+leftover 177
 leftovers 2
 leftoverunstackphrases 6
 legacy 1
@@ -2291,7 +2369,7 @@ legislativo 1
 lei 3
 lemma 11
 lemmas 3
-length 53
+length 57
 lengths 4
 leone 4 proven
 lesotho 1
@@ -2301,13 +2379,13 @@ lessons 4
 leste 4 proven
 let 6
 lets 8
-letter 39
+letter 48
 lettered 2
-letters 17
+letters 20
 letting 2
-level 21
+level 29
 leveldb 6 proven
-levels 33
+levels 37
 ley 11
 lf 19 proven
 lib 6
@@ -2317,82 +2395,85 @@ libconly 3
 libcsl 7
 liberia 1
 libraries 2
-library 38
+library 49
 libya 1
-license 207
+license 220
 licenses 23
 liechtenstein 1
 life 13
 lifetime 4
 lifted 2
 light 6
+lighting 1
 lights 3
+lightweight 1
 like 11
 likewise 5
 limit 7
 limitation 3
-limited 8
+limited 7
 limits 3
-line 350
+line 368
 lineage 1
-linear 36
+linear 40
 lineencodings 3
-lines 68
+lines 80
 link 23
 linked 3
 linker 8
 linkface 10
 linking 50
-links 128
-linter 23 proven
-linux 36 proven
+links 129
+linter 27 proven
+linux 37 proven
 liquid 1
-list 206
+list 213
 listed 16
 listen 3
-listener 20
+listener 21
 listing 6
-lists 29
+lists 35
 literal 2
 literals 3
 literary 2
 lithuania 1
 little 5
-live 257
+live 274
 lived 1
 livelock 1
-lives 59
+lives 61
 living 10
+lix 26 proven
 lkmm 1
 lld 3
 llei 1
-llvm 64 proven
+llvm 78 proven
 lmdb 6 proven
 load 16
 loading 1
 loads 2
-loan 23
+loan 28
 loaned 1
-loanhandle 3
-loanmut 13
+loanhandle 7
+loanmut 16
 loans 9
-loanshared 11
-local 150
+loanshared 14
+local 180
 locally 2
 location 12
 locations 1
-lock 56
+lock 62
 lockdep 3
 locked 5
 lockfile 2 proven
 lockfree 33
 lockhandled 7
 lockorder 3
-locks 32
+locks 33
 locktoken 31
 log 14
 logarithm 1
-logical 16
+logical 18
 logically 6
 logs 14
 loi 2
@@ -2401,41 +2482,43 @@ longer 8
 look 35
 looks 2
 lookup 14
-loop 37
+loop 38
 loops 4
+loosen 1
 loss 4
-lossless 12
-low 6
+lossless 14
+loudly 3
+low 9
 lower 13
 lowercase 41
 lowercased 2
-lowers 2
+lowers 3
 ls 2
 lucia 1
 luxembourg 1
 lxxvi 1
-m 41
+m 46
 macao 4
 macedonia 1
-machine 355
+machine 358
 machinery 1
 machines 3
 madagascar 1
 made 1
 madvise 1
-magenta 4
-magic 50
+magenta 5
+magic 66
 mail 6
 mailbox 1
-main 10
+main 16
 mainline 3
 maintain 6
 maintainability 1
 maintained 6
 maintains 22
-majestic 370
+majestic 395
 major 27
-make 50
+make 52
 maker 3
 makes 5
 making 2
@@ -2446,7 +2529,7 @@ mali 1
 malloc 17
 malta 1
 man 3
-managed 26
+managed 34
 manager 3
 manages 2
 mandatory 19
@@ -2455,16 +2538,17 @@ manipulation 1
 manual 3
 manufactures 1
 many 20
-map 48
+map 51
 mapped 11
 mapper 1
-mapping 38
+mapping 39
 mappings 8
-maps 50
-march 19
+maps 67
+march 23
+margin 4
 marino 4 proven
 mark 55
-markdown 507 proven
+markdown 534 proven
 marked 38
 marker 13
 markers 11
@@ -2473,13 +2557,13 @@ marking 2
 marks 7
 markup 1
 marshall 1
-mash 182
+mash 191
 mashed 17
 mashing 2
 master 8
 match 91
 matched 1
-matches 50
+matches 48
 matching 31
 material 12
 materials 8
@@ -2494,19 +2578,20 @@ mavx 1
 max 11
 maximal 1
 maximum 3
-may 279 proven
+may 316 proven
 maybeuninit 2
 mbmi 1
 mcbride 4 proven
 mccallum 1
-mclelland 60 proven
-mcp 23 proven
-md 3420 proven
+mclelland 62 proven
+mcp 39 proven
+md 4174 proven
 mdline 6
-me 11
-mean 21
-meaning 193
-means 146
+me 12
+mean 26
+meaning 194
+meanings 9
+means 188
 meant 10
 measure 1
 measured 11
@@ -2515,22 +2600,23 @@ measurements 1
 measures 19
 mechanical 29
 mechanism 1
-meet 29
+meet 32
 meeting 21
-meets 37
+meets 49
 meetspdoss 4
 meetup 1
 mem 1
 member 6
 members 11
 memcpy 6
-memex 322 proven
+memex 348 proven
 memexproofs 24
 memexspec 19
 memexspecnumber 1
 memfd 2
 memory 59
 memset 1
+menhera 5 proven
 mention 8
 mentioned 6
 mentions 11
@@ -2544,23 +2630,23 @@ message 11
 messagepass 1
 messages 1
 met 5
-meta 21 proven
-metadata 22
-metal 7
-meters 3
+meta 24 proven
+metadata 28
+metal 8
+meters 4
 method 16
 methodical 2
 methods 17
 metric 43
-metrics 12
+metrics 13
 mexico 1
 mfma 1
 mib 2
 micronesia 1
 mid 1
 middle 11
-midpoint 20
-midpoints 6
+midpoint 23
+midpoints 9
 midtones 4 proven
 might 2
 migration 14
@@ -2581,14 +2667,14 @@ miscellaneous 4
 mismatch 4
 mismatches 7
 missed 4
-missing 39
-mission 2
+missing 40
+mission 1
 misspelled 1
 misuse 1
 mit 47
 mitgrant 1
 mitmeetspdoss 1
-mix 17
+mix 16
 mixed 3
 mixes 1
 mixing 27
@@ -2596,17 +2682,17 @@ mlock 2
 mm 1
 mmap 11 proven
 mmio 1
-mode 37
-model 225
+mode 50
+model 240
 modeled 1
 models 56
 modern 1
-modes 25
+modes 30
 modifiers 9
 modifies 1
-modify 26
-module 198
-modules 146
+modify 30
+module 209
+modules 158
 moldavian 1
 moldova 1
 moment 2
@@ -2614,19 +2700,19 @@ monaco 1
 monetary 1
 money 13
 mongolia 1
-monitor 13
+monitor 14
 monitoring 4
 monotonic 2
 montenegro 1
 month 1
 months 1
 moral 108
-more 38
+more 44
 morocco 1
 morty 5 proven
 most 21
 move 21
-moveowner 12
+moveowner 15
 moves 3
 moving 3
 mozambique 1
@@ -2637,12 +2723,12 @@ mte 2
 much 1
 multi 3
 multiple 10
-multiplicities 23 proven
-multiplicity 29 proven
+multiplicities 24 proven
+multiplicity 32 proven
 multiply 4
 mulx 1
 munmap 2
-must 955 proven
+must 1046 proven
 mut 1
 mutability 1
 mutating 1
@@ -2652,25 +2738,25 @@ mutexowns 1
 mutual 3
 mwmr 3
 myanmar 1
-n 63
+n 75
 nam 2
-name 469
-named 501
+name 544
+named 555
 namely 1
-names 318
+names 356
 namespace 3
 namibia 1
-naming 45
+naming 47
 narrative 1
 narrowing 1
-nat 1
+nat 2
 national 6
 nationality 35
 nationalityclass 1
 nationalityiscitizenship 1
 nationals 6
 nations 17
-native 6
+native 11
 natural 35
 nature 2
 nauru 1
@@ -2688,17 +2774,17 @@ neighboring 2
 neighbouring 9
 neither 5
 nepal 1
-nested 39
+nested 62
 nesting 2
 net 1
 netherlands 2
-network 106
-neural 78
+network 111
+neural 84
 neurosymbolic 37 proven
-never 109
+never 116
 neverrealproductphrases 3
 nevis 2
-new 64
+new 58
 newline 1
 next 39
 nicaragua 1
@@ -2707,21 +2793,21 @@ nickname 5
 niger 1
 nigeria 1
 nine 2
-nineteen 1
 niue 4 proven
-nix 261 proven
+nix 273 proven
 nixos 9 proven
 nixpkgs 9 proven
-nnnn 159
-no 699
+nnnn 161
+no 702
 node 86
 nodes 26
 noise 1
 non 17
-noncommercial 22 proven
+noncommercial 26 proven
 nonconformance 77
-nonconforming 100 proven
-none 9
+nonconforming 106 proven
+none 10
+nonempty 1
 nonewprivileges 1
 nonzero 4
 nor 2
@@ -2729,14 +2815,14 @@ normal 4
 normalize 2
 normalized 4
 normalizes 1
-normative 95 proven
+normative 104 proven
 north 5
 northern 1
 norway 2
 norwegian 1
-not 4753
+not 5306
 notation 5
-note 29
+note 30
 noted 1
 notes 25
 nothing 7
@@ -2748,25 +2834,25 @@ nouns 1
 novel 17
 november 1
 now 28
-npu 9 proven
+npu 22 proven
 nr 1
 nul 3 proven
 null 7
-number 775
-numbered 769
+number 769
+numbered 766
 numberfifteenpublishedfileexists 1
 numbering 4
-numbers 97
+numbers 102
 numeric 8
-o 20
+o 24
 oapi 3 proven
 obey 2
 obeys 2
-object 62
-objectcow 23
+object 74
+objectcow 35 proven
 objective 20
-objects 13
-obligation 3
+objects 17
+obligation 4
 obligations 4
 observation 5
 observe 8
@@ -2777,10 +2863,12 @@ observing 1
 obsidian 1
 obstruction 7
 obtained 2
+occupancy 7
 occupies 1
 occur 1
 octal 13
-of 2137
+octree 12 proven
+of 2338
 ofaspell 2
 off 16
 offense 1
@@ -2799,43 +2887,43 @@ oman 1
 omega 47
 omit 3
 omits 5
-omitted 4
+omitted 15
 omitting 4
-on 606
-once 45
+on 643
+once 46
 oncelock 2
-one 399
-ones 19
+one 431
+ones 20
 ongoing 90
-only 315
+only 340
 onto 10
 opaque 1
-opcode 7
+opcode 11
 opcodes 2
-open 161
+open 170
 opened 3
 opening 2
 opentimestamps 25 proven
 operand 1
 operate 1
-operating 6
-operation 26
+operating 7
+operation 27
 operational 1
 operations 25
-operator 169
-operators 1
+operator 176
+operators 6
 ophavsretsloven 1
 oppose 2
 opposite 2
 optimize 3
 option 24
-optional 150 proven
+optional 162 proven
 optionally 1
 options 13
 opts 1
-or 959
+or 1027
 orchestrated 1
-order 83
+order 86
 ordered 23
 ordering 9
 orders 1
@@ -2843,7 +2931,7 @@ ordinal 1
 ordinance 4
 ordinary 44
 ordonnance 1
-org 11
+org 12
 organic 1
 organization 9
 orientation 2
@@ -2851,6 +2939,7 @@ oriented 6
 orients 2
 origin 23
 original 25
+os 10
 oss 54
 ossetia 6 proven
 osswithoutdedication 1
@@ -2858,15 +2947,15 @@ other 155
 others 3
 otherwise 9
 ots 3
-out 84
-outcome 4
+out 103
+outcome 5
 outcomes 1
 outline 1
 outlives 1
 outlook 3
 output 54
 outputs 19
-outside 49
+outside 50
 over 40
 overflow 6
 overlap 26
@@ -2875,31 +2964,33 @@ overlays 10
 overseas 3
 overt 1
 overview 1
+overwrite 2
 owed 3
-own 65
-owned 22
-owner 62
-ownerhandle 15
-ownership 20
-owning 2
-owns 48
-p 35
+own 75
+owned 34
+owner 72
+ownerhandle 24
+ownership 35
+owning 1
+owns 64
+p 40
 pack 38
-package 96
+package 103
 packaged 10
 packages 23
 packaging 3
 packed 19
+packing 2
 packs 1
 pact 1
 pad 10
 padded 1
-padding 16
-page 89
-pagecow 38
+padding 18
+page 93
+pagecow 45
 pager 1
 pagerank 6 proven
-pages 61
+pages 64
 paid 1
 painful 1
 pair 22
@@ -2909,7 +3000,7 @@ pairs 7
 pakistan 1
 palau 3 proven
 palestine 3
-palette 29
+palette 35
 palettes 1
 panama 1
 panic 5
@@ -2923,32 +3014,33 @@ papua 4 proven
 paragraph 10
 paragraphs 1
 paraguay 1
-parallel 32
+parallel 33
 parallelism 11
 parallelize 1
 parameter 1
 parameters 4
 paraphrase 1
-parent 11
+parent 12
 parentheses 1
 parenthetical 19
+pareto 6 proven
 parliamentrso 1
 parr 1
 parse 12
 parser 1
 parses 10
-part 22
+part 23
 partial 3
 particular 2
 particularly 10
 parties 1
 parts 1
-party 10
+party 11
 pascalcase 1
-pass 46
-passed 16
+pass 68
+passed 37
 passes 5
-passing 26
+passing 35
 passport 1
 passports 1
 past 2
@@ -2956,32 +3048,35 @@ paste 26
 pasted 1
 pasting 2
 patch 7
+patches 1
 patents 1
 paternite 5 proven
 paternity 13
-path 388
+path 421
 paths 30
 patrimonial 1
 pattern 14
 patterned 1
 patterns 2
-payload 71
+pause 3
+pauses 2
+payload 73
 payloads 1
 payment 2
 pdep 1
 pdf 34
 pdfs 9 proven
-pdoss 465 proven
+pdoss 509 proven
 pdossspecnumber 1
-peer 30
+peeled 13
+peer 38
 peercred 6
 peering 7
-peers 1
 pending 3
 people 19
-per 44
+per 52
 perceived 2
-percent 1
+percent 17
 perfect 3
 perfectly 1
 perform 12
@@ -2994,10 +3089,10 @@ periods 2
 permanent 1
 permanently 1
 permission 19
-permissions 8
+permissions 9
 permit 5
 permits 10
-permitted 21
+permitted 22
 permutes 1
 perpetual 28
 perpetuity 1
@@ -3008,9 +3103,10 @@ persistence 1
 persistent 3
 persists 4
 person 27
-persona 1
+persona 16
 personal 36
 personality 1
+personas 8
 persons 2
 peru 1
 pext 1
@@ -3022,46 +3118,47 @@ philosophy 17
 phrase 16
 phrases 29
 phrasing 2
-physical 67
+physical 68
 physpage 1
 pick 4
 pidstat 2
 pile 2
-pin 169
+pin 233
 ping 3
-pinned 73
+pinned 83
 pinning 2
-pins 158
+pins 162
 pipeline 17
 pixels 3
 pkgs 6
-place 30
+place 35
 placed 4
 placement 6
 places 11
 plain 34
 plainlanguage 2
-plan 28
-plane 11
+plan 29
+plane 14
 planned 35
 planner 1
 planning 3
 plans 4
 platform 1
-pluggable 7 proven
+pluggable 5 proven
 plugin 2
 plugins 1
 plural 14
-plus 99
-point 15
-pointer 59
+plus 111
+point 19
+pointer 61
 pointers 6
-points 35
+points 41
 poison 1
 poisoning 2
 poland 1
-policy 15
+policy 23
 polling 1
+pollution 2
 pool 5
 pop 1
 populate 5
@@ -3072,13 +3169,15 @@ porting 1
 portugal 1
 portuguese 1
 position 3
-positive 29
-posix 5 proven
-posixfork 35
+positive 30
+posix 6 proven
+posixfork 45 proven
 possible 15
-post 1
-postcard 40 proven
-power 1
+post 4
+postcard 52 proven
+power 4
+powering 1
+powers 5
 practical 5
 practice 10
 pre 42 proven
@@ -3090,11 +3189,11 @@ predefined 7
 predicate 5
 predicates 2
 predicted 2
-prefer 28
+prefer 27
 preference 9
-preferred 8
+preferred 9
 prefers 3
-prefix 29
+prefix 31
 prefixes 2
 preflight 4 proven
 prejudice 1
@@ -3105,10 +3204,10 @@ prepositions 1
 prerequisite 4
 prerequisites 3
 prescription 2
-present 99
-presentation 11
-presented 8
-presents 3
+present 107
+presentation 12
+presented 9
+presents 9
 preserve 2
 preserves 2
 pretend 1
@@ -3118,23 +3217,23 @@ previous 9
 previously 4
 price 3
 pridnestrovian 1
-primary 50
+primary 52
 principal 7
 principe 2
 principles 6
 print 15
 printable 3
 prints 7
-prior 76
+prior 99
 priority 31
-private 29
+private 30
 privatetmp 1
-probe 58
+probe 59
 probes 1
 proc 2
-process 102
+process 100
 processes 3
-processing 2
+processing 1
 processor 1
 processshared 12
 proclamation 1
@@ -3142,14 +3241,15 @@ produce 8
 produced 5
 producer 10
 produces 4
-product 604
+producing 2
+product 646
 productprogress 1
-products 34
+products 36
 producttreeunifies 6
 profanity 1
-profile 27
+profile 28
 profiles 5
-program 195
+program 201
 programming 8
 programs 16
 progress 13
@@ -3158,11 +3258,12 @@ projector 1
 projects 7
 promise 2
 promised 1
-prompt 35
+promotion 4
+prompt 50
 prompts 2
-proof 412
-proofofkeags 106
-proofs 662
+proof 422
+proofofkeags 110
+proofs 755
 proper 2
 properties 6
 property 22
@@ -3184,48 +3285,52 @@ protecthome 1
 protection 8
 protectsystem 1
 proto 1
-protocol 145
+protocol 150
 protocols 3
 prototype 2
 provablyperfect 3
-prove 56
-proved 74
-proven 65
+prove 59
+proved 76
+proven 67
 provenance 14
-proves 39
-provide 7
+proves 41
+provide 13
 provided 4
 provider 3
 providers 3
-provides 7
+provides 8
 proving 10
 provisional 10
+proxy 5
 prune 1
 pruning 2
 ps 2
 pseudonym 1
 pthread 2
-public 214
-publication 65
-publish 29
-published 143
+pty 17
+public 232
+publication 71
+publish 33
+published 150
 publishedbasenames 2
-publisher 145
+publisher 149
 publishers 1
 publishes 3
+pubtime 14 proven
 puerto 1
 pull 1
 punctuation 6
 pure 92
 purity 3
-purpose 23
+purpose 27
+purposes 1
 pursued 7 proven
 pursues 7
 push 16
 pushes 3
 puts 4
 putting 1
-pwd 58
+pwd 62
 pwrite 1
 python 15
 q 6
@@ -3239,6 +3344,7 @@ quantities 2
 quantity 3
 quantization 13 proven
 quantize 2 proven
+quantum 3
 question 35
 questions 17
 queue 21
@@ -3249,12 +3355,12 @@ quirks 4
 quiz 4
 quotation 1
 quotations 1
-quote 7
+quote 8
 quoted 9
 quotes 5
 quoting 2
 qura 1
-r 30
+r 31
 race 14
 raced 1
 radars 15 proven
@@ -3265,19 +3371,19 @@ ran 2
 random 3
 range 8
 ranges 5
-rank 55
-ranked 16
+rank 56
+ranked 22
 ranking 16
 ranks 13
 rarely 2
 rate 5
-rather 42
+rather 45
 ratio 5
 rational 15
 rationale 4
 rationals 1
 raw 4
-rc 2
+rc 3
 rcu 6
 rdps 9 proven
 re 6
@@ -3286,18 +3392,18 @@ reachable 7
 reached 2
 reaches 3
 reaching 1
-read 209
+read 222
 reader 40
 readers 31
 readfile 2
 readiness 4
 reading 7
-readme 92 proven
+readme 95 proven
 readonly 6
 readonlypaths 1
 reads 24
 readthedocs 1
-ready 156
+ready 157
 real 56
 reality 20
 realization 2
@@ -3305,7 +3411,8 @@ realloc 1
 reals 8
 reason 36
 reasoning 16
-reasons 2
+reasons 1
+reassign 1
 rebalance 3 proven
 rebase 1
 reboot 2
@@ -3317,31 +3424,33 @@ received 2
 receiver 3
 receives 6
 recent 1
-recipe 9
+recipe 12
 recipes 3
 reclamation 7
 recognition 5
 recognize 1
 recognized 1
 recommendation 5
-recommendations 11
-recommended 37 proven
+recommendations 14
+recommended 48 proven
 recommends 1
 reconcile 2
 reconciled 1
 reconciles 5
-reconciliation 46 proven
+reconciliation 53 proven
 reconstructing 2
-record 87
-recorded 23
+record 95
+recorded 27
 recording 1
-records 264
+records 280
 recovers 1
 recovery 2
 recreate 2
+rectangle 1
+rectangular 1
 recurse 1
-recursive 73
-red 19
+recursive 71
+red 20
 redact 4
 redefine 1
 redefines 3
@@ -3349,11 +3458,12 @@ reduce 5
 reduced 12
 reduction 5
 reenter 1
-ref 390
+ref 433
 refcell 2
 refer 1
 reference 80
-references 51
+referenced 1
+references 60
 refers 1
 refined 1
 refinement 2
@@ -3364,46 +3474,47 @@ refresh 2
 refreshes 9
 refreshing 1
 refs 2
-refusal 8
+refusal 9
 refuse 8
 refused 13
 refuses 6
 refusing 6
 refutation 1
-regard 8
+regard 9
+regardless 1
 regex 1
-region 3
+region 6
 regional 3
-regions 2
+regions 4
 register 2
 registered 3
 registers 5
 registration 1
 registrations 1
-registry 49
+registry 55
 regression 1
 regular 2
 regulating 1
 reintroduce 1
 reintroduces 1
-reject 90
+reject 94
 rejected 17
 rejecting 2
 rejection 1
 rejects 11
 relate 3
-related 44
-relates 17
+related 45
+relates 19
 relating 1
 relation 33
 relations 14
 relationship 2
-relationships 6
+relationships 7
 relationtype 13 proven
 relative 8
-relay 14
-release 37
-released 26
+relay 19
+release 43
+released 31
 releases 10
 releasing 1
 relevant 2
@@ -3417,18 +3528,18 @@ relocate 1
 relocation 1
 relptr 4
 rely 2
-remain 152
+remain 192
 remainder 1
 remaining 51
-remains 421
+remains 489
 reminder 10
-remote 49
+remote 53
 remotes 1
 remove 2
 removed 1
 removes 6
 remuneration 1
-rename 5
+rename 7
 renames 1
 render 5
 rendered 2
@@ -3450,13 +3561,14 @@ rephrase 7
 rephrased 12
 rephrases 1
 rephrasing 1
-replace 103
+replace 111
 replaced 3
-replacement 11
+replacement 12
 replaces 12
-replacing 6
-replay 3
-replays 1
+replacing 7
+replay 11
+replayed 1
+replays 3
 replication 7
 replies 3
 reply 1
@@ -3466,11 +3578,11 @@ report 96
 reported 1
 reports 26
 repos 4 proven
-repositories 5
-repository 764
+repositories 6
+repository 788
 represent 1
 representable 8 proven
-representation 14
+representation 16
 represented 1
 represents 1
 reproduce 4
@@ -3481,13 +3593,13 @@ republication 3
 reputation 2
 request 1
 requested 1
-require 44
-required 204 proven
-requirement 173
-requirements 82
-requires 140
+require 49
+required 217 proven
+requirement 185
+requirements 86
+requires 143
 requiring 6
-research 108
+research 112
 researcher 1
 resemble 1
 reserved 2
@@ -3495,24 +3607,24 @@ reset 3
 reshape 1
 reshaping 5
 residence 2
-residual 400
+residual 434
 residualclaims 25
 residualclaimstests 2
 residuals 1
-resolve 21
-resolved 5
+resolve 23
+resolved 6
 resolves 2
 resource 4
 resources 6
 responsible 1
 rest 3
 restart 11
-restate 51
+restate 100
 restated 2
 restatement 1
 restatements 1
 restates 7
-restating 3
+restating 7
 restore 1
 restores 2
 restrict 2
@@ -3521,7 +3633,7 @@ restriction 1
 restricts 1
 result 19
 resulting 1
-results 9
+results 10
 resume 8
 resumes 1
 ret 1
@@ -3546,16 +3658,16 @@ revised 2
 revising 3
 revision 11
 revisions 1
-rewrite 19
+rewrite 23
 rewrites 4
 rewriting 2
 rewritten 1
-rfc 194 proven
-rfcs 20
+rfc 212 proven
+rfcs 24
 rfl 4
 rg 2
 rgb 21 proven
-rgbcmykw 8 proven
+rgbcmykw 9 proven
 rica 6 proven
 rich 3
 richly 1
@@ -3572,57 +3684,62 @@ risk 2
 rkyv 1
 roadmap 1
 rocksdb 7 proven
-role 14
+rocm 1
+role 16
 roles 1
 roll 1
+rollback 4
 rolled 1
 romania 1
 room 2
-root 205
-roots 4
+root 216
+roots 8
 rorx 1
 rosetta 51 proven
+roster 9
 roughly 1
 round 3
 rounded 1
 rounding 11
 roundtrip 2
 route 1
+routes 6
 routine 8
-routing 7
-row 26
-rows 25
+routing 12
+row 32
+rows 27
 royal 1
-rpg 3
-rsi 354 proven
+rpg 1
+rsi 350 proven
 rsiproofs 12
 rsispec 16
 rst 2
-rule 120
+rule 129
 ruled 2
-rules 249
-run 159
+rules 268
+run 163
 runcommand 11
 runner 1
-running 41
-runs 98
-runtime 48
+running 44
+runs 99
+runtime 60
 runtimeless 6 proven
 russian 1
-rust 111
-rustc 14
+rust 144
+rustc 25
 rustchain 1
+rustsec 1
 rwanda 1
 rwlock 8
-ryzen 9 proven
-s 326
+ryzen 10 proven
+s 338
 sadr 1
-safe 38
+safe 50
 safec 89
 safecompcert 31
 safect 23
 safekernel 34
-safelayout 9
+safelayout 12
 safelinux 2
 safemem 15
 safes 1
@@ -3632,7 +3749,7 @@ sahrawi 4 proven
 said 6
 saint 4
 salvador 2
-same 335
+same 343
 samoa 1
 sample 7
 sampled 1
@@ -3642,6 +3759,7 @@ sandbox 11
 sandboxed 1
 sanitizer 1
 sao 4 proven
+sapient 7
 sar 5 proven
 sarx 1
 satisfies 10
@@ -3649,7 +3767,7 @@ satisfy 21
 saudi 1
 saved 1
 saving 1
-say 43
+say 47
 saying 1
 says 46
 scalar 7
@@ -3665,7 +3783,7 @@ scans 13
 scarce 10
 scc 5 proven
 scenario 2
-schedula 133 proven
+schedula 129 proven
 schedulaproofs 5
 schedulaspec 12
 schedulatests 1
@@ -3680,9 +3798,12 @@ science 17
 scienceeffort 1
 scientific 5
 scientifically 2
-scope 119
+scope 142
 scoped 9
 score 9
+scored 1
+scores 2
+scoring 3
 scrape 1
 scraping 2
 screen 2
@@ -3692,15 +3813,15 @@ scripture 27
 search 11
 searched 1
 seat 1
-second 173
+second 188
 secondary 3
 seconds 2
 secret 39
-section 100
+section 102
 sections 12
 sector 2
-security 37
-see 67
+security 38
+see 74
 seed 2
 seeds 1
 seek 1
@@ -3712,16 +3833,17 @@ sees 8
 segment 1
 segments 2
 seized 3
-select 7
-selected 58
+select 9
+selectable 2
+selected 64
 selection 7
 selects 4
-self 95
-sell 21
-semantic 50
+self 93
+sell 25
+semantic 60
 semantics 5
 semaphore 5
-semver 163 proven
+semver 188 proven
 send 7
 sendfile 1
 sends 6
@@ -3729,10 +3851,10 @@ senegal 1
 sense 9
 sensitive 8
 sent 2
-sentence 85
-sentences 26
+sentence 116
+sentences 44
 separable 17
-separate 172
+separate 184
 separated 1
 separately 1
 separates 1
@@ -3746,24 +3868,24 @@ sequential 75
 sequentially 5
 serbia 1
 serde 1
-serialization 2
+serialization 12
 serialize 3
 serialized 2
 serializing 3
 series 12
-seriously 62
-serve 10
+seriously 66
+serve 11
 served 1
 server 61
 serves 1
 service 31
 services 1
-session 353
+session 390
 sessionbusproofs 13
 sessionbusspec 11
 sessionbusspecnumber 1
-sessions 24
-set 163
+sessions 26
+set 170
 sets 22
 setting 5
 settings 6
@@ -3774,43 +3896,43 @@ seychelles 1
 sgg 2
 sgr 13 proven
 sha 1
-shades 5
-shall 785 proven
+shades 6
+shall 1122 proven
 shape 14
 shaped 4
 shapes 4
-share 34
-shared 52
+share 35
+shared 57
 shares 13
 sharing 3
 sharp 1
 sharper 1
 sheet 3
-shell 49
+shell 64
 shepherds 3
 shift 3
 shifts 1
 shim 1
-shims 2
-ship 3
-shipped 94
-ships 7
+shims 4
+ship 5
+shipped 108
+ships 14
 shlx 1
 shm 1
 short 43
 shorter 3
 shortest 6
-should 111 proven
+should 128 proven
 shovel 1
-show 16
+show 19
 shown 13
 shows 13
 shrink 10
 shrinking 1
 shrx 1
-sibling 141
+sibling 161
 siblingencoding 1
-side 14
+side 16
 sierra 2
 sign 3
 signature 5
@@ -3818,7 +3940,7 @@ signed 36
 significant 4
 significantly 10
 signing 11
-silence 37
+silence 39
 silent 13
 silently 7
 simd 24 proven
@@ -3832,17 +3954,19 @@ since 12
 singapore 2
 single 46
 sink 1
-sit 4
-site 9
+sit 7
+site 10
 sits 6
-six 1
-sixth 2
-size 26
+six 3
+sixteen 2
+sixth 4
+size 27
+sizes 3
 skeleton 2
 skill 99
 skills 71
 skin 2
-skip 34
+skip 38
 skipped 7
 skipping 1
 skips 7
@@ -3851,26 +3975,31 @@ slake 294 proven
 sleanify 9
 sleep 3
 slice 9
+slix 148 proven
+slixproofs 4
+slixspec 10
+slixspecnumber 1
+slixtests 5
 slot 1
 slots 9
 slovakia 1
 slovenia 1
 slow 4
-small 14
+small 16
 smaller 3
-smart 28
+smart 29
 smp 2
 snake 3
 snapshot 1
 snapshots 2
-so 153
+so 144
 sobre 2
 society 5
 sock 4
-socket 96
-sockets 3
+socket 118
+sockets 8
 soft 12
-software 115
+software 123
 sole 1
 solely 1
 solomon 1
@@ -3880,46 +4009,48 @@ somaliland 6 proven
 somalilandlaw 1
 some 9
 something 1
-sorry 8
-sort 6
-sorted 8
+sorry 11
+sort 7
+sorted 9
 sound 1
-source 269
+source 284
 sources 20
 south 6
 space 25
 spaces 20
+spacetime 6
 spain 1
 span 5
 spans 2
 sparingly 1
-sparse 1
+sparse 8
+spatial 135
 spawn 16
 spawned 9
 spawning 4
 spawns 5
 spdx 3 proven
-spec 865 proven
+spec 934 proven
 speccheck 3
 special 6
-specialist 11
-specialists 3
+specialist 17
+specialists 1
 specific 15
-specification 1753
-specifications 415
-specified 472
-specifies 44
+specification 1972
+specifications 422
+specified 603
+specifies 48
 specify 13
 specifying 17
 specinteractions 3
 specinteractionsproofs 2
 specinteractionstests 1
-specregistry 6
+specregistry 8
 specs 67 proven
 speed 1
 speedup 4
 spelled 8
-spelling 134
+spelling 137
 spend 4
 spends 4
 spent 2
@@ -3927,62 +4058,62 @@ spin 4
 spine 8
 spirit 4
 splice 1
-split 79
-splitting 2
+split 102
+splits 12
+splitting 3
 splora 1
 spouse 1
 sqlite 9 proven
-square 2
-squares 3
+square 16
+squares 12
 src 2
 srgb 8 proven
 sri 4 proven
 ss 4 proven
-sssp 120 proven
-sssss 405 proven
+sssp 122 proven
+sssss 419 proven
 sssssproofs 12
 sssssspec 15
-sstechtree 16
-sstt 133
+sstechtree 23
+sstt 140
 stable 7
-stack 120
+stack 125
 stackintegrates 4
-stacks 1
 stage 3
 stages 1
 staging 1
 stale 28
 stall 2
 stand 1
-standalone 2
-standard 22
+standalone 13
+standard 25
 standardization 2
 standards 18
 standing 3
 stands 1
 star 4
-start 28
-started 74
+start 29
+started 79
 starting 4
-starts 13
+starts 14
 startup 2
-stash 8
-state 96
-stated 28
+stash 9
+state 93
+stated 32
 statement 9
-statements 28
-states 77
+statements 29
+states 73
 stating 4
-stats 46
-status 53
+stats 47
+status 56
 statute 28
 statutes 2
-stay 85
-stays 95
-std 5
+stay 93
+stays 103
+std 6
 stderr 3 proven
 stdio 9
-steal 68
+steal 110
 steer 2
 steered 1
 steinberg 13 proven
@@ -3990,7 +4121,7 @@ stem 6
 step 101
 steps 10
 sticker 1
-still 209
+still 221
 stipulation 1
 stochastic 3 proven
 stock 3
@@ -3998,9 +4129,9 @@ stop 7
 stopped 1
 stopping 2
 stops 1
-storage 10
-store 56
-stored 34
+storage 23
+store 67
+stored 36
 stores 13
 story 5
 str 9
@@ -4008,12 +4139,12 @@ straight 4
 strategy 1
 strdup 1
 stream 22
-streaming 8
+streaming 9
 streams 33
 strict 3
 stricter 1
 strictly 2
-string 18
+string 19
 strings 9
 strip 1
 stripping 2
@@ -4023,8 +4154,8 @@ stronger 2
 strongest 1
 strongly 1
 structural 9
-structure 22
-structured 87
+structure 25
+structured 98
 structures 8
 studies 1
 study 4
@@ -4032,8 +4163,8 @@ studying 1
 stuffed 2
 style 24
 styles 12
-subagent 27 proven
-subagents 119 proven
+subagent 28 proven
+subagents 130 proven
 subdirectories 1
 subdirectory 5 proven
 subject 10
@@ -4048,7 +4179,7 @@ subscribed 1
 subscriber 11
 subscribers 4
 subscript 1
-subsection 47
+subsection 49
 subset 7
 subsist 2
 substitute 61
@@ -4057,42 +4188,48 @@ substituting 4
 substrate 11
 subtitle 1
 succeed 1
-succeeded 1
-success 20
+succeeded 3
+success 23
 successful 2
 successor 3
-such 73
+such 74
 sudan 3
+sudax 92 proven
+sudaxproofs 4
+sudaxspec 10
+sudaxspecnumber 1
+sudaxtests 2
 sufficient 3
 suffix 5
 sugar 1
 suggested 1
 suite 11
-sum 14
+sum 20
 summaries 5
 summarize 2
 summary 19
 sums 1
-supercompiler 53 proven
-superseded 1
+supercompiler 61 proven
+superseded 8
+supersedes 3
 supervising 1
 supplies 3
-supply 1
-support 7
+supply 8
+support 13
 supported 1
 supporting 1
 supports 1
-surface 44
+surface 47
 surfaced 1
 surfaces 3
 suriname 1
-surmount 815 proven
+surmount 982 proven
 surmountappproofs 4
-surmountappspec 11
-surmountapptests 4
-surmountos 3
+surmountappspec 10
+surmountapptests 3
+surmountos 4
 surmountspecnumber 4
-surmountsystems 9
+surmountsystems 10
 survive 9
 survives 6
 surviving 2
@@ -4104,43 +4241,43 @@ swear 1
 sweden 1
 swedish 1
 switch 3
-switcher 7
+switcher 10
 switzerland 1
 swmr 14 proven
 symbol 9
-symbolic 90
+symbolic 92
 symbols 2
 symlink 3
 symmetry 4
-sync 3
+sync 9
 synonyms 4
 synonymy 3 proven
-syntax 8
+syntax 10
 syrian 1
 sys 2
-system 51
+system 52
 systematic 2
 systemd 7
-systems 1047
+systems 1140
 systemslean 10
 systemsleanproofs 15
 systemsleanspec 17
-t 122
+t 125
 tab 26
-table 85
-tables 40
+table 88
+tables 46
 tabs 41
 tactics 1
-tag 33
+tag 49
 tagged 2
 tagging 2
-tags 24
+tags 26
 taiwan 3
 tajikistan 1
-take 11
+take 12
 taken 3
 takes 8
-taking 64
+taking 68
 talk 8
 talks 15
 tanzania 1
@@ -4150,8 +4287,8 @@ targets 22
 task 14
 tcb 2
 tdd 3
-tech 274
-technical 68
+tech 307
+technical 78
 technique 4
 techtreeproofs 13
 techtreespec 22
@@ -4163,52 +4300,51 @@ tell 9
 telling 1
 tells 3
 template 21
-templates 1
 temporary 5
 ten 4
 tends 1
-term 15
+term 16
 terminal 7
-terminals 2
+terminals 7
 terminated 2
 terminates 1
 terminating 1
-terms 14
+terms 15
 territories 2
-test 120
+test 122
 tested 2
 testing 1
-tests 436
-text 145
+tests 504
+text 153
 texts 6
 th 4 proven
 thailand 1
-than 113
-that 3249
-the 6610
+than 126
+that 3533
+the 7127
 theater 1
-their 70
-them 84
+their 78
+them 95
 themselves 6
-then 110
+then 112
 theology 5
-theorem 158
+theorem 159
 theorems 84
 theories 7
-theory 38
-there 85
+theory 50
+there 110
 therefore 4
-these 60
-they 252
+these 62
+they 257
 thin 12
 thing 3
 things 1
 think 1
-third 12
-this 2843
+third 13
+this 3297
 thisreposeparates 8
 thisrepounlicenseexceptnamedresidual 1
-those 690
+those 750
 thought 8
 thoughts 10
 thousand 2
@@ -4216,25 +4352,27 @@ thread 4
 threading 5
 threads 11
 threadshared 9
-three 33
+three 54
 threshold 4
 throttled 3
-through 127
+through 150
 throughout 1
 throw 6
 throwaway 3
 thrown 1
 ticket 8
 tickets 1
-tie 9
+tie 10
 tier 17
 ties 2
 tight 6
 tightly 9
-time 98
+tiled 12
+tiling 5
+time 110
 timechain 6 proven
 timeout 3
-times 12
+times 14
 timestamp 15
 timestamped 14
 timing 6
@@ -4244,40 +4382,40 @@ tired 1
 title 19
 titled 6
 titles 4
-to 975
+to 1053
 toaspell 2
 tobago 1
 toc 5 proven
 today 3
 todos 1
-together 53
+together 54
 toggled 1
 togo 1
-tokei 7 proven
+tokei 8 proven
 tokelau 6 proven
-token 132
+token 133
 tokenize 4 proven
 tokenized 3 proven
 tokenizer 4 proven
 tokenizes 3 proven
-tokens 101
+tokens 107
 tome 2
 toml 7 proven
 tonga 1
-tool 124
+tool 125
 toolbox 1
-toolchain 33 proven
+toolchain 32 proven
 tooling 12
-toolkit 11
+toolkit 8
 tools 63
-toon 49 proven
+toon 63 proven
 top 7
 topic 4
 topics 5
 torn 2
 torust 5
 tosafec 5
-total 13
+total 15
 totally 2
 totals 14
 touch 1
@@ -4288,6 +4426,7 @@ tracked 7
 tracking 23
 tracks 2
 tracksupgrade 4
+tradeoffs 3
 traditional 13
 traffic 1
 trailing 34
@@ -4295,7 +4434,8 @@ train 1
 trained 1
 training 14
 trains 7
-trait 6
+trait 19
+traits 5
 transaction 8
 transactional 1
 transactions 3
@@ -4313,13 +4453,14 @@ translator 2
 transmissible 6
 transnistria 5 proven
 transparent 2
-travel 2
-treat 65
-treated 120
+transport 8
+travel 3
+treat 74
+treated 124
 treating 105
 treats 14
-tree 490
-trees 83
+tree 519
+trees 88
 tricks 2
 trie 10 proven
 tries 32 proven
@@ -4331,13 +4472,13 @@ trip 4
 triple 2
 trips 1
 trivial 9
-true 111
+true 115
 truly 3
 truncate 1
 truncates 1
-trust 63
+trust 67
 trusted 15
-truth 5
+truth 7
 try 3
 trylock 1
 tso 1
@@ -4349,18 +4490,19 @@ tunnel 5
 turing 4 proven
 turkey 1
 turkmenistan 1
-turn 28
+turn 30
 turned 2
-turns 27
+turns 30
 tutor 4
 tutorial 1
 tuvalu 1
 twelve 3
+twenty 1
 twice 2
 twins 1
-two 133
-txt 31 proven
-type 49
+two 152
+txt 33 proven
+type 75
 typecheck 62 proven
 typechecking 3 proven
 typechecks 45 proven
@@ -4368,14 +4510,14 @@ typed 31
 typer 20
 typerfragment 3
 typersound 11
-types 32
+types 34
 typically 2
 typing 2
 u 27
 uaf 1
 ubclass 13
 uganda 1
-ui 13 proven
+ui 8 proven
 uid 2
 uint 14
 ukraine 1
@@ -4384,44 +4526,45 @@ un 3
 unacceptable 1
 unaligned 1
 unambiguous 1
-unassigned 54
+unassigned 51
+unavailability 5
+unavailable 3
 unblocking 1
 unbounded 2
 uncapped 1
 unchanged 4
 uncompressed 3
-undated 19
+undated 23
 undef 1
 undefined 17
-under 415
+under 431
 underlies 1
 underscore 3
 underscores 3
 understand 1
 understandable 1
-understanding 1
 undisturbed 2
 unenforceable 1
-unfinished 3
+unfinished 5
 unicode 9
 unification 22
 unified 1
-unifies 5
-unify 18
-unifying 1
-unimplemented 23
+unifies 10
+unify 20
+unifying 2
+unimplemented 25
 uninitialized 3
 unions 1
 unique 50
-uniqueblock 60
-uniqueness 2
-unit 23
+uniqueblock 62
+uniqueness 3
+unit 22
 united 29
 units 4
-unix 3
+unix 4
 unknown 4
-unless 65
-unlicense 361 proven
+unless 66
+unlicense 396 proven
 unlicensed 3
 unlicensededication 1
 unlicenseproofs 21
@@ -4434,27 +4577,27 @@ unlock 13
 unmap 3
 unmarked 17
 unmeasured 2
-unmet 14
-unnamed 5
-unnumbered 9
-unpinned 21
+unmet 15
+unnamed 6
+unnumbered 7
+unpinned 22
 unpinning 1
 unproved 2
-unpublished 65
+unpublished 66
 unread 23
 unregistered 1
 unrelated 1
 unresponsive 3
 unrestricted 17
-unsafe 5
+unsafe 14
 unsafecell 2
 unsequenced 1
 unset 1
 unsettled 1
 unsigned 24
-unspecified 8
+unspecified 6
 unstable 3
-unstack 115 proven
+unstack 116 proven
 unstage 2
 unstated 2
 unterminated 4 proven
@@ -4488,17 +4631,17 @@ uruguay 1
 us 29 proven
 usa 3
 usage 5
-use 451
+use 482
 used 116
 useful 2
-user 69
+user 86
 userfaultfd 1
 users 4
 usersrestrictedbynationality 1
-uses 118
+uses 120
 useslock 7
 usestoolchain 4
-using 19
+using 25
 usual 2
 usually 1
 utc 4
@@ -4506,7 +4649,7 @@ utf 11 proven
 util 6
 ux 1
 uzbekistan 1
-v 107
+v 141
 vague 1
 valid 7
 validatearchive 2
@@ -4514,8 +4657,8 @@ validation 41
 validator 9 proven
 validators 3 proven
 validview 3
-value 27
-values 63
+value 29
+values 65
 vannevar 1
 vanuatu 1
 variable 5
@@ -4524,39 +4667,38 @@ variations 3
 vatican 1
 vault 1
 vaults 1
-vec 1
+vec 2
 vector 31
 vectors 10
 veins 1
-vendor 32
+vendor 34
 venezuela 1
 verb 2
 verbatim 2
 verde 2
 verification 3
-verified 108
-verify 63
-version 195
-versioned 3
-versioning 74
-versions 7
-versus 62
+verified 109
+verify 67
+version 221
+versioned 4
+versioning 90
+versions 15
+versus 70
 vertices 1
 vest 1
-via 11
-vibefication 480 proven
+via 12
+vibefication 529 proven
 viet 4 proven
-view 31
+view 43
 viewer 2
-views 12
+views 27
 vii 17
 vincent 1
 violation 4
 violations 1
 virtblock 1
-virtual 14
+virtual 17
 visa 2
-visibility 1
 visible 5
 vision 4
 visual 1
@@ -4570,11 +4712,14 @@ vocabularyspec 20
 vocabularyspecnumber 3
 void 13
 volatile 1
+volume 3
+volumes 7
+voxel 9 proven
 vs 9
-vtablecompat 2
-vulnerability 6
-w 31
-wait 24
+vtablecompat 16 proven
+vulnerability 7
+w 32
+wait 28
 waiting 7
 waits 3
 waivable 4 proven
@@ -4593,11 +4738,11 @@ wants 3
 warn 1
 warning 5
 warnings 6
-was 55
+was 57
 watch 2
 watched 3
 watching 3
-wave 6
+wave 9
 way 22
 wayland 5
 we 16
@@ -4607,34 +4752,34 @@ weakened 1
 weakening 1
 weakens 2
 weaker 5
-wear 2
+wear 3
 weasel 1
 web 5
 website 1
-weight 22
-weighted 2
+weight 28
+weighted 4
 weighting 1
-weights 4
+weights 9
 well 9
 weo 3 proven
 were 30
 wesley 1
 west 1
 wez 1
-what 126
+what 133
 whatever 2
-when 463
+when 482
 whenever 1
-where 32
-whether 28
+where 34
+whether 29
 which 66
 while 42
-white 5
+white 6
 whitespace 93 proven
 whitespaceviolations 3
 who 40
 whole 12
-whose 72
+whose 77
 why 32
 widen 3
 wider 4
@@ -4647,26 +4792,26 @@ windows 1
 wins 1
 wipeonconsume 7
 wipes 1
-wire 76
+wire 82
 wired 2
-wires 18
-wiring 4
-with 692
+wires 30
+wiring 10
+with 737
 withdrawal 1
 withdrawn 23
 withdraws 1
 withheld 2
 within 11
-without 144
-word 203
+without 153
+word 204
 wordid 89 proven
 wordids 12 proven
 wording 22
 wordlist 3 proven
 wordnet 8 proven
-words 125
+words 136
 wordstats 2
-work 360
+work 368
 worker 10
 workers 1
 workflow 6
@@ -4686,21 +4831,22 @@ wrapper 7
 wrappers 2
 wrapping 25
 wraps 2
-write 160
-writer 83
+write 166
+writer 84
 writers 5
 writes 32
 writeshellapplication 5
 writetext 5
 writing 35
-written 89
+written 92
 wrong 39
 wrote 1
 ws 7
-www 6
-x 51
+www 7
+x 62
 xai 2
 xdg 12
+xdna 16 proven
 xfc 3
 xfd 5
 xfe 2
@@ -4708,11 +4854,11 @@ xff 3
 xi 1
 xiv 1
 xmlhttprequest 1
-y 5
+y 6
 yaml 15 proven
-yanked 13
+yanked 16
 year 2
-yellow 4
+yellow 5
 yemen 1
 yes 77
 yet 33
@@ -4730,8 +4876,8 @@ z 9
 za 3
 zambia 1
 zealand 4
-zed 13
-zero 40
+zed 14
+zero 42
 zerocopy 10 proven
 zeromq 2
 zeros 1

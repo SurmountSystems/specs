@@ -16,7 +16,10 @@
   A conforming Surmount App is not claimed. GPUI 0.3.0 is the named
   toolkit. This module does not restate the session bus socket wire.
   This module does not copy a MUST sentence from specification 0007.
-  This module names no builder host and no laptop.
+  This module names no builder host and no laptop. Fargo is
+  specification 0019. Carbonado has no assigned number. Personas are
+  first class. The inner desktop supersedes surmount-coordinator-gui.
+  Fitness F(v) default weights sum to 100.
 
   Comments in this module use the CATE leftover unstack floor. They do
   not claim every comment is a complete American English thought.
@@ -44,7 +47,9 @@ def productName : String := "Surmount App"
 
 def specVersion : String := "0.1.0"
 
-def specVersionDate : String := "20261225"
+def specVersionDate : String := "20261228"
+
+def firstPublicationDate : String := "20261225"
 
 def specEncodingModuleName : String := "SurmountAppSpec"
 
@@ -92,9 +97,37 @@ def assigns0018ToFargo : Bool := false
 
 def assigns0018ToCarbonado : Bool := false
 
-def fargoAssignedNumber : Bool := false
+/-- Fargo is specification 0019. This document does not steal 0019. -/
+def fargoSpecNumber : Nat := 19
+
+def fargoIsSpecification0019 : Bool := true
+
+def steals0019 : Bool := false
+
+def steals0020 : Bool := false
+
+def steals0021 : Bool := false
+
+def steals0022 : Bool := false
+
+/-- Carbonado has no assigned specification number. -/
+def carbonadoAssigned : Bool := false
 
 def carbonadoAssignedNumber : Bool := false
+
+/--
+  Residual 6.1 item 10. Fargo is specification 0019. This document
+  does not steal 0019. Carbonado stays unnumbered.
+-/
+def residualItem10FargoCarbonado : Prop :=
+  fargoIsSpecification0019 = true ∧
+    steals0019 = false ∧
+    carbonadoAssigned = false
+
+def residualItem10Holds : Bool :=
+  fargoIsSpecification0019 &&
+    !steals0019 &&
+    !carbonadoAssigned
 
 def cateSpecNumber : Nat := 5
 
@@ -658,14 +691,353 @@ def clause411Holds : Bool :=
     !namesBuilderHost &&
     ciSpecNumber == 7
 
-/-- Clause 5 item 12. Identity of this specification. -/
+/--
+  Clause 4.12. Personas are first class objects in the shell.
+  A persona is not a layer. A persona is not L4. There is no L4.
+  This encoding does not invent a persona roster. The host rules
+  directory had no files at encode time, so the roster is residual.
+-/
+def personasFirstClass : Bool := true
+
+def personaIsLayer : Bool := false
+
+def personaIsL4 : Bool := false
+
+def thereIsL4 : Bool := false
+
+def inventsPersonaRoster : Bool := false
+
+def foldsHostRulesWhenPresent : Bool := true
+
+def hostRulesDirectoryHadFilesAtEncode : Bool := false
+
+def personaRosterResidual : Bool := true
+
+def clause412FirstClassPersonas : Prop :=
+  personasFirstClass = true ∧
+    personaIsLayer = false ∧
+    personaIsL4 = false ∧
+    thereIsL4 = false ∧
+    inventsPersonaRoster = false ∧
+    foldsHostRulesWhenPresent = true ∧
+    hostRulesDirectoryHadFilesAtEncode = false ∧
+    personaRosterResidual = true
+
+def clause412Holds : Bool :=
+  personasFirstClass &&
+    !personaIsLayer &&
+    !personaIsL4 &&
+    !thereIsL4 &&
+    !inventsPersonaRoster &&
+    foldsHostRulesWhenPresent &&
+    !hostRulesDirectoryHadFilesAtEncode &&
+    personaRosterResidual
+
+/--
+  Clause 4.13. Shell engine that presents and routes specification 0004
+  deltas. Specification 0004 owns supercompiler delta reconciliation.
+  This encoding does not restate a MUST or SHALL sentence from 0004.
+-/
+def deltaEngineCites0004 : Bool := true
+
+def sssssSpecNumber : Nat := 4
+
+def sssssSpecFileName : String := "0004_SSSSS.md"
+
+def restates0004MustOrShall : Bool := false
+
+def deltaEnginePresentsAndRoutes0004Deltas : Bool := true
+
+def clause413DeltaEngineCites0004 : Prop :=
+  deltaEngineCites0004 = true ∧
+    sssssSpecNumber = 4 ∧
+    sssssSpecFileName = "0004_SSSSS.md" ∧
+    restates0004MustOrShall = false ∧
+    deltaEnginePresentsAndRoutes0004Deltas = true
+
+def clause413Holds : Bool :=
+  deltaEngineCites0004 &&
+    sssssSpecNumber == 4 &&
+    sssssSpecFileName == "0004_SSSSS.md" &&
+    !restates0004MustOrShall &&
+    deltaEnginePresentsAndRoutes0004Deltas
+
+/--
+  Clause 4.14. Inner desktop is L0 on GPUI 0.3.0. Tiling and split
+  native PTY terminals bound to specification 0015 L1 sockets, plus
+  Dreams, Goals, and an 0011 Tech DAG cockpit.
+  surmount-coordinator-gui is superseded. Spatial views cite
+  specification 0022 Clause 4.6. This encoding does not restate the
+  bisection algorithm.
+-/
+def innerDesktopIsL0 : Bool := true
+
+def innerDesktopProvidesTiling : Bool := true
+
+def innerDesktopProvidesSplitNativePty : Bool := true
+
+def innerDesktopBinds0015L1Sockets : Bool := true
+
+def innerDesktopProvidesDreams : Bool := true
+
+def innerDesktopProvidesGoals : Bool := true
+
+def innerDesktopProvides0011TechDagCockpit : Bool := true
+
+def innerDesktopSupersedesCoordinatorGui : Bool := true
+
+def spatialSpecNumber : Nat := 22
+
+def spatialSpecFileName : String := "0022_Draconian_Spatial_Encoding.md"
+
+def spatialSpecClause : String := "4.6"
+
+def cites0022Clause46 : Bool := true
+
+def restatesBisectionAlgorithm : Bool := false
+
+def clause414InnerDesktop : Prop :=
+  innerDesktopIsL0 = true ∧
+    uiToolkit = "GPUI" ∧
+    gpuiVersion = "0.3.0" ∧
+    innerDesktopProvidesTiling = true ∧
+    innerDesktopProvidesSplitNativePty = true ∧
+    innerDesktopBinds0015L1Sockets = true ∧
+    innerDesktopProvidesDreams = true ∧
+    innerDesktopProvidesGoals = true ∧
+    innerDesktopProvides0011TechDagCockpit = true ∧
+    innerDesktopSupersedesCoordinatorGui = true ∧
+    cites0022Clause46 = true ∧
+    spatialSpecNumber = 22 ∧
+    spatialSpecClause = "4.6" ∧
+    restatesBisectionAlgorithm = false ∧
+    restatesSocketWire = false ∧
+    restatesLayerDuties = false
+
+def clause414Holds : Bool :=
+  innerDesktopIsL0 &&
+    uiToolkit == "GPUI" &&
+    gpuiVersion == "0.3.0" &&
+    innerDesktopProvidesTiling &&
+    innerDesktopProvidesSplitNativePty &&
+    innerDesktopBinds0015L1Sockets &&
+    innerDesktopProvidesDreams &&
+    innerDesktopProvidesGoals &&
+    innerDesktopProvides0011TechDagCockpit &&
+    innerDesktopSupersedesCoordinatorGui &&
+    cites0022Clause46 &&
+    spatialSpecNumber == 22 &&
+    spatialSpecClause == "4.6" &&
+    !restatesBisectionAlgorithm &&
+    !restatesSocketWire &&
+    !restatesLayerDuties
+
+/--
+  Clause 4.15. Transport and storage for more than one device sit
+  behind shared traits. Backends include a designated relay host,
+  peer to peer with post quantum cryptography, and Carbonado storage
+  and sync. Carbonado is unnumbered and is not a Clause 12 pin.
+-/
+def multiDeviceBehindSharedTraits : Bool := true
+
+def backendDesignatedRelayHost : Bool := true
+
+def backendPeerToPeerPostQuantumCryptography : Bool := true
+
+def backendCarbonadoStorageAndSync : Bool := true
+
+def carbonadoIsTraitBackend : Bool := true
+
+def carbonadoIsClause12Pin : Bool := false
+
+def clause415MultiDeviceTransport : Prop :=
+  multiDeviceBehindSharedTraits = true ∧
+    backendDesignatedRelayHost = true ∧
+    backendPeerToPeerPostQuantumCryptography = true ∧
+    backendCarbonadoStorageAndSync = true ∧
+    carbonadoIsTraitBackend = true ∧
+    carbonadoAssigned = false ∧
+    carbonadoIsClause12Pin = false ∧
+    namesBuilderHost = false ∧
+    namesLaptop = false
+
+def clause415Holds : Bool :=
+  multiDeviceBehindSharedTraits &&
+    backendDesignatedRelayHost &&
+    backendPeerToPeerPostQuantumCryptography &&
+    backendCarbonadoStorageAndSync &&
+    carbonadoIsTraitBackend &&
+    !carbonadoAssigned &&
+    !carbonadoIsClause12Pin &&
+    !namesBuilderHost &&
+    !namesLaptop
+
+/--
+  Clause 4.16. When a pinned model is unavailable, the app must not
+  pause. It fails loudly or follows deterministic routing that does
+  not block.
+-/
+def pauseOnPinnedModelUnavailable : Bool := false
+
+def failLoudlyOrRoutingThatDoesNotBlock : Bool := true
+
+def clause416PinnedModelUnavailability : Prop :=
+  pauseOnPinnedModelUnavailable = false ∧
+    failLoudlyOrRoutingThatDoesNotBlock = true
+
+def clause416Holds : Bool :=
+  !pauseOnPinnedModelUnavailable &&
+    failLoudlyOrRoutingThatDoesNotBlock
+
+/--
+  Clause 4.17. Local neural inference includes FastFlowLM and Colibri
+  on an XDNA NPU. Those names are not Clause 12 pins.
+-/
+def localInferenceIncludesColibri : Bool := true
+
+def localInferenceOnXdnaNpu : Bool := true
+
+def colibriIsClause12Pin : Bool := false
+
+def xdnaIsClause12Pin : Bool := false
+
+def clause417LocalNpuInference : Prop :=
+  localInferenceIncludesFastFlowLm = true ∧
+    localInferenceIncludesColibri = true ∧
+    localInferenceOnXdnaNpu = true ∧
+    fastFlowLmIsClause12Pin = false ∧
+    colibriIsClause12Pin = false ∧
+    xdnaIsClause12Pin = false ∧
+    namesLaptop = false
+
+def clause417Holds : Bool :=
+  localInferenceIncludesFastFlowLm &&
+    localInferenceIncludesColibri &&
+    localInferenceOnXdnaNpu &&
+    !fastFlowLmIsClause12Pin &&
+    !colibriIsClause12Pin &&
+    !xdnaIsClause12Pin &&
+    !namesLaptop
+
+/--
+  Clause 4.18. The app embeds Majestic Memex as specified in
+  0012_Majestic_Memex.md. Specification 0012 owns magic MAJESTIC plus
+  byte 0x01. This encoding does not restate a MUST sentence from 0012.
+-/
+def embedsMemexPer0012 : Bool := true
+
+def memexMagicOwnerIs0012 : Bool := true
+
+def memexMagic : String := "MAJESTIC"
+
+def memexMagicVersionByte : Nat := 1
+
+def restates0012MustOrShall : Bool := false
+
+def clause418EmbeddedMemex : Prop :=
+  embedsMemexPer0012 = true ∧
+    memexSpecNumber = 12 ∧
+    memexSpecFileName = "0012_Majestic_Memex.md" ∧
+    memexMagicOwnerIs0012 = true ∧
+    memexMagic = "MAJESTIC" ∧
+    memexMagicVersionByte = 1 ∧
+    restates0012MustOrShall = false
+
+def clause418Holds : Bool :=
+  embedsMemexPer0012 &&
+    memexSpecNumber == 12 &&
+    memexSpecFileName == "0012_Majestic_Memex.md" &&
+    memexMagicOwnerIs0012 &&
+    memexMagic == "MAJESTIC" &&
+    memexMagicVersionByte == 1 &&
+    !restates0012MustOrShall
+
+/--
+  Clause 4.19. Fitness F(v) uses hard gates H(v) whose values are only
+  0 or 1. Default weights are 35 rule compliance, 25 primary source
+  accuracy, 15 pollution defense on turns after turn 50, 10 latency,
+  5 cost, and 10 operator ground truth. Those six sum to 100.
+  Promotion requires a 3 point margin. The exact conflict detector is
+  not claimed implemented.
+-/
+def fitnessWeightRuleCompliance : Nat := 35
+
+def fitnessWeightPrimarySourceAccuracy : Nat := 25
+
+def fitnessWeightAntiPollutionAfterTurn50 : Nat := 15
+
+def fitnessWeightLatency : Nat := 10
+
+def fitnessWeightCost : Nat := 5
+
+def fitnessWeightOperatorGroundTruth : Nat := 10
+
+def fitnessWeightsSum : Nat :=
+  fitnessWeightRuleCompliance +
+    fitnessWeightPrimarySourceAccuracy +
+    fitnessWeightAntiPollutionAfterTurn50 +
+    fitnessWeightLatency +
+    fitnessWeightCost +
+    fitnessWeightOperatorGroundTruth
+
+def fitnessHardGateZero : Nat := 0
+
+def fitnessHardGateOne : Nat := 1
+
+def fitnessHardGateIsBinary (h : Nat) : Bool :=
+  h == 0 || h == 1
+
+def fitnessHardGateRange : Prop :=
+  fitnessHardGateZero = 0 ∧ fitnessHardGateOne = 1
+
+def promotionMargin : Nat := 3
+
+def liveCanaryRollback : Bool := true
+
+def scoringConflictAddsDimension : Bool := true
+
+def conflictDetectorClaimedImplemented : Bool := false
+
+def clause419Fitness : Prop :=
+  fitnessHardGateRange ∧
+    fitnessWeightRuleCompliance = 35 ∧
+    fitnessWeightPrimarySourceAccuracy = 25 ∧
+    fitnessWeightAntiPollutionAfterTurn50 = 15 ∧
+    fitnessWeightLatency = 10 ∧
+    fitnessWeightCost = 5 ∧
+    fitnessWeightOperatorGroundTruth = 10 ∧
+    fitnessWeightsSum = 100 ∧
+    promotionMargin = 3 ∧
+    liveCanaryRollback = true ∧
+    scoringConflictAddsDimension = true ∧
+    conflictDetectorClaimedImplemented = false
+
+def clause419Holds : Bool :=
+  (fitnessHardGateZero == 0) &&
+    (fitnessHardGateOne == 1) &&
+    fitnessHardGateIsBinary 0 &&
+    fitnessHardGateIsBinary 1 &&
+    !(fitnessHardGateIsBinary 2) &&
+    fitnessWeightRuleCompliance == 35 &&
+    fitnessWeightPrimarySourceAccuracy == 25 &&
+    fitnessWeightAntiPollutionAfterTurn50 == 15 &&
+    fitnessWeightLatency == 10 &&
+    fitnessWeightCost == 5 &&
+    fitnessWeightOperatorGroundTruth == 10 &&
+    fitnessWeightsSum == 100 &&
+    promotionMargin == 3 &&
+    liveCanaryRollback &&
+    scoringConflictAddsDimension &&
+    !conflictDetectorClaimedImplemented
+
+/-- Clause 5. Identity of this specification. Version line date is 20261228. -/
 def specIdentity : Prop :=
   surmountAppSpecNumber = 18 ∧
     specNumber = 18 ∧
     specFileName = "0018_Surmount_App.md" ∧
     productName = "Surmount App" ∧
     specVersion = "0.1.0" ∧
-    specVersionDate = "20261225"
+    specVersionDate = "20261228"
 
 /-- Clause 5. This markdown file is not itself a running app. -/
 inductive ArtifactKind where
@@ -760,12 +1132,25 @@ def monitorGridBuilt : Bool := false
 
 def radarsBuilt : Bool := false
 
+def personasBuilt : Bool := false
+
+def innerDesktopBuilt : Bool := false
+
+def fitnessEngineBuilt : Bool := false
+
 def opcodeNamesInvented : Bool := false
 
+/-- Residual 6.1 item 11. Specification 0021 is residual OS bootstrap. -/
+def slixSpecNumber : Nat := 21
+
+def slixIsResidualOsBootstrap : Bool := true
+
+def slixClaimedAsProduct : Bool := false
+
 /--
-  Clause 5. Required conformance holds if and only if the eleven locked
-  requirements plus identity, the encoding and proof split, the unclaimed
-  conforming app, and the host lock all hold.
+  Clause 5. Required conformance holds if and only if the nineteen locked
+  Clause 4 encodings plus identity, the encoding and proof split, the
+  unclaimed conforming app, and the host lock all hold.
 -/
 def requiredConformance : Prop :=
   clause41UnlicenseGpuiRewrite ∧
@@ -779,6 +1164,14 @@ def requiredConformance : Prop :=
     clause49MonitorFleetProbeGrid ∧
     clause410RadarsNixOfflineCron ∧
     clause411NamedGateCite ∧
+    clause412FirstClassPersonas ∧
+    clause413DeltaEngineCites0004 ∧
+    clause414InnerDesktop ∧
+    clause415MultiDeviceTransport ∧
+    clause416PinnedModelUnavailability ∧
+    clause417LocalNpuInference ∧
+    clause418EmbeddedMemex ∧
+    clause419Fitness ∧
     specIdentity ∧
     thisRepoSeparates ∧
     conformingSurmountAppClaimed = false ∧
@@ -796,12 +1189,26 @@ def requiredConformanceHolds : Bool :=
     clause49Holds &&
     clause410Holds &&
     clause411Holds &&
+    clause412Holds &&
+    clause413Holds &&
+    clause414Holds &&
+    clause415Holds &&
+    clause416Holds &&
+    clause417Holds &&
+    clause418Holds &&
+    clause419Holds &&
     surmountAppSpecNumber == 18 &&
     specNumber == 18 &&
     specFileName == "0018_Surmount_App.md" &&
+    specVersionDate == "20261228" &&
     !conformingSurmountAppClaimed &&
     !namesBuilderHost &&
     !namesLaptop &&
+    personasFirstClass &&
+    innerDesktopSupersedesCoordinatorGui &&
+    deltaEngineCites0004 &&
+    !carbonadoAssigned &&
+    fitnessWeightsSum == 100 &&
     !hidesSplit specEncodingFixture &&
     hidesSplit mashedFixture &&
     conformingThisRepo mashedFixture == false &&

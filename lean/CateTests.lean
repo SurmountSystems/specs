@@ -221,7 +221,10 @@ def runCases : List Case :=
       requiredThisRepoRefPins.length 4,
     expectFalse "PDF permission note is not yet written"
       pdfPermissionNotePresent,
-    expectFalse "fargo is not assigned" fargoAssigned,
+    expectTrue "fargo is assigned" fargoAssigned,
+    expectEqNat "fargo is specification 0019" fargoSpecNumber 19,
+    expectTrue "fargo assigned number is some 19"
+      (fargoAssignedNumber == some 19),
     expectFalse "SSSP is not assigned" ssspAssigned,
     expectTrue "Lean Machine is assigned as specification 0013" leanMachineAssigned,
     expectEmpty "correct 0005_CATE token passes"

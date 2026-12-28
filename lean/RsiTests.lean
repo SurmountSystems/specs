@@ -81,9 +81,12 @@ def runCases : List Case :=
     expectTrue "CATE is not specification 0006"
       (Rsi.cateSpecNumber != specNumber),
     expectEqNat "registry CATE number is 5" SpecRegistry.cateSpecNumber 5,
-    expectFalse "fargo is not assigned" fargoAssigned,
-    expectTrue "fargo is not specification 0005" (!fargoAssigned),
-    expectTrue "fargo is not specification 0006" (!fargoAssigned),
+    expectTrue "fargo is assigned" fargoAssigned,
+    expectEqNat "fargo is specification 0019" fargoSpecNumber 19,
+    expectTrue "fargo assigned number is some 19"
+      (fargoAssignedNumber == some 19),
+    expectTrue "fargo is not specification 0005" (fargoSpecNumber != 5),
+    expectTrue "fargo is not specification 0006" (fargoSpecNumber != 6),
     expectFalse "SSSP is not specified" ssspSpecified,
     expectFalse "SSSP has no numbered specification" ssspHasNumberedSpec,
     expectFalse "a disposable job is not conforming"

@@ -20,7 +20,7 @@ A conforming Schedula is not claimed.
 
 This document does not claim a conforming session bus (specification 0015, [0015_Session_Bus.md](0015_Session_Bus.md)) or a conforming hierarchical subagent program (specification 0016, [0016_Structured_Hierarchical_Subagents.md](0016_Structured_Hierarchical_Subagents.md)).
 
-fargo has no assigned number. The Carbonado Network Protocol has no assigned number. This document does not assign number 0017 to fargo or to Carbonado, and this document does not create a file for either.
+Fargo is numbered specification [0019_Fargo.md](0019_Fargo.md). The Carbonado Network Protocol has no assigned specification number. This document does not assign number 0017 to Fargo or to Carbonado. A conforming Fargo is not claimed.
 
 Concise American Technical English is specified in [0005_CATE.md](0005_CATE.md). CATE is specification 0005. CATE is not this specification.
 
@@ -280,7 +280,7 @@ This section is normative for residual honesty of this document. Silence about a
 4. Eigenvector centrality and PageRank are informative prior art and are not pinned under `ref/` unless a worker adds a real publisher pin. This document does not invent a mirror.
 5. The dimension list and the one seventh shares are a 0.1.0 starting point and need operator review.
 6. The symbolic measure tool is not built.
-7. fargo has no assigned number. Carbonado has no assigned number. This document does not create a file for either.
+7. Fargo is numbered specification [0019_Fargo.md](0019_Fargo.md). This document does not rewrite that file. A conforming Fargo is not claimed. Carbonado has no assigned number. This document does not create a file for Carbonado. Form 1 publisher git https://github.com/bitmask-stack/carbonado.git. Named default branch `main` HEAD with no tags, commit `9426e79f5dc4d0017d2d2da45644fcb7e713ac18`. Local path: `ref/carbonado`. Carbonado stays unnumbered.
 8. Specification 0015 and specification 0016 are cited and neither conforming program is claimed. Specification 0015 owns the `fleet-probe` envelope.
 9. Real number existence for the principal eigenvector is not proved. The working path is rational theorems.
 10. The comparison has not been run. A report which does not claim the with and without comparison stays conforming. A previously conforming 4.8 report that omitted those two measures stays conforming until a report claims the with and without comparison. Item 4 of Clause 4.8 applies only to that comparison.

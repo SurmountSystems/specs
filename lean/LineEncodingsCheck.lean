@@ -31,6 +31,10 @@ import «0015_Session_Bus»
 import «0016_Structured_Hierarchical_Subagents»
 import «0017_Schedula»
 import «0018_Surmount_App»
+import «0019_Fargo»
+import «0020_SUDAX»
+import «0021_Slix»
+import «0022_Draconian_Spatial_Encoding»
 
 open LineEncodings
 
@@ -165,7 +169,35 @@ def compiledEncodings : Array EncodedSpec :=
       «0018_Surmount_App».proofModuleName
       «0018_Surmount_App».markedAsSpecEncoding
       «0018_Surmount_App».markedAsProof
-      «0018_Surmount_App».encodedLines
+      «0018_Surmount_App».encodedLines,
+    ofSpec «0019_Fargo».specNumber
+      «0019_Fargo».specFileName
+      «0019_Fargo».siblingEncodingFileName
+      «0019_Fargo».proofModuleName
+      «0019_Fargo».markedAsSpecEncoding
+      «0019_Fargo».markedAsProof
+      «0019_Fargo».encodedLines,
+    ofSpec «0020_SUDAX».specNumber
+      «0020_SUDAX».specFileName
+      «0020_SUDAX».siblingEncodingFileName
+      «0020_SUDAX».proofModuleName
+      «0020_SUDAX».markedAsSpecEncoding
+      «0020_SUDAX».markedAsProof
+      «0020_SUDAX».encodedLines,
+    ofSpec «0021_Slix».specNumber
+      «0021_Slix».specFileName
+      «0021_Slix».siblingEncodingFileName
+      «0021_Slix».proofModuleName
+      «0021_Slix».markedAsSpecEncoding
+      «0021_Slix».markedAsProof
+      «0021_Slix».encodedLines,
+    ofSpec «0022_Draconian_Spatial_Encoding».specNumber
+      «0022_Draconian_Spatial_Encoding».specFileName
+      «0022_Draconian_Spatial_Encoding».siblingEncodingFileName
+      «0022_Draconian_Spatial_Encoding».proofModuleName
+      «0022_Draconian_Spatial_Encoding».markedAsSpecEncoding
+      «0022_Draconian_Spatial_Encoding».markedAsProof
+      «0022_Draconian_Spatial_Encoding».encodedLines
   ]
 
 def main (args : List String) : IO UInt32 := do

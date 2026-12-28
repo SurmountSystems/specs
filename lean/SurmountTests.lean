@@ -197,7 +197,7 @@ def runCases : List Case :=
     expectEqNat "BeastDb module agrees with registry" BeastDb.specNumber beastdbSpecNumber,
     expectEqNat "SystemsLean module agrees with registry"
       SystemsLean.systemsLeanSpecNumber systemsLeanSpecNumber,
-    expectFalse "fargo is not assigned" fargoAssigned,
+    expectTrue "fargo is assigned" fargoAssigned,
     expectFalse "SSSP is not assigned" ssspAssigned,
     expectFalse "leftover unstack is not conforming"
       Cate.HyphenRepair.leftoverUnstack.conforming,
@@ -329,6 +329,30 @@ def runCases : List Case :=
       SpecRegistry.surmountAppSpecNumber 18,
     expectEqNat "Surmount App module agrees with registry"
       Surmount.surmountAppSpecNumber SpecRegistry.surmountAppSpecNumber,
+    expectEqNat "Fargo is specification 0019"
+      Surmount.fargoSpecNumber 19,
+    expectEqNat "registry Fargo is specification 0019"
+      SpecRegistry.fargoSpecNumber 19,
+    expectEqNat "Fargo module agrees with registry"
+      Surmount.fargoSpecNumber SpecRegistry.fargoSpecNumber,
+    expectEqNat "SUDAX is specification 0020"
+      Surmount.sudaxSpecNumber 20,
+    expectEqNat "registry SUDAX is specification 0020"
+      SpecRegistry.sudaxSpecNumber 20,
+    expectEqNat "SUDAX module agrees with registry"
+      Surmount.sudaxSpecNumber SpecRegistry.sudaxSpecNumber,
+    expectEqNat "Slix is specification 0021"
+      Surmount.slixSpecNumber 21,
+    expectEqNat "registry Slix is specification 0021"
+      SpecRegistry.slixSpecNumber 21,
+    expectEqNat "Slix module agrees with registry"
+      Surmount.slixSpecNumber SpecRegistry.slixSpecNumber,
+    expectEqNat "Draconian Spatial Encoding is specification 0022"
+      Surmount.draconianSpatialSpecNumber 22,
+    expectEqNat "registry Draconian Spatial Encoding is specification 0022"
+      SpecRegistry.draconianSpatialSpecNumber 22,
+    expectEqNat "Draconian Spatial Encoding module agrees with registry"
+      Surmount.draconianSpatialSpecNumber SpecRegistry.draconianSpatialSpecNumber,
     expectTrue "session bus approve is off by default"
       SessionBusSpec.approveOffByDefault,
     expectTrue "session bus deny is off by default"

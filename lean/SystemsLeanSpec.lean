@@ -1185,6 +1185,11 @@ def leanMachineSpecNumber : Nat := SpecRegistry.leanMachineSpecNumber
 
 def leanMachineSpecFileName : String := "0013_Lean_Machine.md"
 
+/-- Clause 3.47 and Clause 6.2 item 2: Fargo is specified in 0019_Fargo.md. This document remains 0002. -/
+def fargoSpecNumber : Nat := SpecRegistry.fargoSpecNumber
+
+def fargoSpecFileName : String := SpecRegistry.fargoFileName
+
 /-- Clause 4.3 item 2: CompCert retains its original license. It is not Unlicense. -/
 def compCertIsUnlicense : Bool := false
 
@@ -1999,6 +2004,7 @@ def PassingMode.ofFin : Fin 5 → PassingMode
 inductive SafeProfile where
   | hostedLinuxLibc
   | libcOnly
+  /-- Elevation of a Rust crate through LLVM IR. Fargo is specified in 0019_Fargo.md (Clause 3.47). -/
   | fargoLlvm
   | freestandingKernel
   deriving DecidableEq, Repr, BEq
@@ -2009,7 +2015,8 @@ def bitsTrivialIsCopyBits : Bool := true
 
 def heapOmegaRejectCollapsedIntoBitsTrivial : Bool := false
 
-def fargoHasSpecNumber : Bool := false
+/-- Fargo is specification 0019 in 0019_Fargo.md. This document does not steal that number. -/
+def fargoHasSpecNumber : Bool := SpecRegistry.fargoAssigned
 
 inductive FargoGate where
   | a
@@ -2044,7 +2051,7 @@ def posixForkIsObjectCow : Bool := false
 
 def correspondenceRequiredBeforeIsomorphism : Bool := true
 
-/-- Clause 3.47: Fargo gates A through F. Adding a seventh constructor breaks Fin 6. -/
+/-- Clause 3.47: Fargo gates A through F. Adding a seventh constructor breaks Fin 6. Fargo is specified in 0019_Fargo.md. -/
 def FargoGate.toFin : FargoGate → Fin 6
   | .a => (0 : Fin 6)
   | .b => (1 : Fin 6)
@@ -2189,12 +2196,13 @@ def mashSafeCIsOwnPublishedSpecNumberIsFalse : Prop :=
   mashSafeCIsOwnPublishedSpecNumber → False
 
 /-- SafeC is carried by Systems Lean, specification 0002.
-    Number 0015 stays unassigned. fargo stays unnumbered. -/
+    Number 0015 stays unassigned. Fargo is specified in 0019_Fargo.md as specification 0019. -/
 def safeCCarriedBySystemsLean : Bool :=
   systemsLeanSpecNumber == 2 &&
     !safeCIsOwnPublishedSpecNumber &&
     !number0015Assigned &&
-    !SpecRegistry.fargoAssigned
+    fargoHasSpecNumber &&
+    fargoSpecNumber == 19
 
 /-- Sampled v28 tokens that MUST appear in 0002 markdown (or residual). Nearby different words do not count. -/
 def v28SilenceTokens : List String :=

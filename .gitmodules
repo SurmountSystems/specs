@@ -10,3 +10,27 @@
 [submodule "ref/mcp"]
 	path = ref/mcp
 	url = https://github.com/modelcontextprotocol/modelcontextprotocol.git
+[submodule "ref/postcard"]
+	path = ref/postcard
+	url = https://github.com/jamesmunns/postcard.git
+[submodule "ref/toon"]
+	path = ref/toon
+	url = https://github.com/toon-format/spec.git
+[submodule "ref/acp"]
+	path = ref/acp
+	url = https://github.com/agentclientprotocol/agent-client-protocol.git
+[submodule "ref/colibri"]
+	path = ref/colibri
+	url = https://github.com/SurmountSystems/colibri.git
+[submodule "ref/carbonado"]
+	path = ref/carbonado
+	url = https://github.com/bitmask-stack/carbonado.git
+[submodule "ref/gpui"]
+	path = ref/gpui
+	url = https://github.com/zed-industries/gpui.git
+[submodule "ref/fastflowlm"]
+	path = ref/fastflowlm
+	url = https://github.com/ROCm/FastFlowLM.git
+[submodule "ref/lix"]
+	path = ref/lix
+	url = https://git.lix.systems/lix-project/lix.git

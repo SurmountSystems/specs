@@ -53,9 +53,16 @@ theorem cate_is_0005 :
     SpecRegistry.cateSpecNumber = 5 :=
   SpecRegistry.cate_is_0005
 
+theorem fargo_assigned : SpecRegistry.fargoAssigned = true :=
+  SpecRegistry.fargo_assigned
+
+theorem fargo_number_some_19 :
+    SpecRegistry.fargoAssignedNumber = some 19 :=
+  SpecRegistry.fargo_number_some_19
+
 theorem fargo_is_not_spec_0005 :
-    SpecRegistry.fargoAssigned = false :=
-  SpecRegistry.fargo_not_assigned
+    SpecRegistry.cateSpecNumber = 5 ∧ SpecRegistry.fargoSpecNumber = 19 :=
+  SpecRegistry.fargo_is_not_0005
 
 theorem carbonado_unassigned :
     SpecRegistry.carbonadoAssigned = false :=

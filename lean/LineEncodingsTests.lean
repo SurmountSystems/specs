@@ -161,9 +161,9 @@ def runCases : List Case :=
         "def encodedLines : Array MdLine := #[{ number := 1, text := \"a\" }]\n").isEmpty,
     expectTrue "spec_check leftover unstack list is Cate"
       leftoverUnstackPhrasesAreCate,
-    expectEqNat "eighteen meaning spec encoding comment paths"
+    expectEqNat "twenty two meaning spec encoding comment paths"
       meaningSpecEncodingRelPaths.size
-      18,
+      22,
     expectTrue "UnlicenseSpec is a meaning spec encoding path"
       (meaningSpecEncodingRelPaths.toList.contains "lean/UnlicenseSpec.lean"),
     expectTrue "FormalVibeficationSpec is a meaning spec encoding path"
@@ -201,6 +201,14 @@ def runCases : List Case :=
       (meaningSpecEncodingRelPaths.toList.contains "lean/SchedulaSpec.lean"),
     expectTrue "SurmountAppSpec is a meaning spec encoding path"
       (meaningSpecEncodingRelPaths.toList.contains "lean/SurmountAppSpec.lean"),
+    expectTrue "FargoSpec is a meaning spec encoding path"
+      (meaningSpecEncodingRelPaths.toList.contains "lean/FargoSpec.lean"),
+    expectTrue "SudaxSpec is a meaning spec encoding path"
+      (meaningSpecEncodingRelPaths.toList.contains "lean/SudaxSpec.lean"),
+    expectTrue "SlixSpec is a meaning spec encoding path"
+      (meaningSpecEncodingRelPaths.toList.contains "lean/SlixSpec.lean"),
+    expectTrue "DraconianSpatialSpec is a meaning spec encoding path"
+      (meaningSpecEncodingRelPaths.toList.contains "lean/DraconianSpatialSpec.lean"),
     expectNonEmpty "leftover unstack in encodedLines prose fails"
       (findingsForLeftoverUnstackEncoded "0001_DOGE.md"
         (encodeFile "Do not write non markdown tooling.\n")),

@@ -43,7 +43,7 @@ theorem mash_hidden_split_is_false :
 
 theorem mash_is_false : markedAsProof = false := rfl
 
-theorem encoded_size : encodedLines.size = 1819 := by
+theorem encoded_size : encodedLines.size = 1912 := by
   native_decide
 
 theorem line_count_is_size : lineCount = encodedLines.size := rfl
@@ -71,10 +71,10 @@ def firstIndexOf (needle : String) : Nat :=
 theorem contains_a1_heading : mentions "### A_1 `ABI`" = true := by
   native_decide
 
-theorem contains_c25_curation : mentions "### C_25 `curation`" = true := by
+theorem contains_c27_curation : mentions "### C_27 `curation`" = true := by
   native_decide
 
-theorem contains_l5_leaderboards : mentions "### L_5 `leaderboards`" = true := by
+theorem contains_l6_leaderboards : mentions "### L_6 `leaderboards`" = true := by
   native_decide
 
 theorem contains_n10_npu : mentions "### N_10 `NPU`" = true := by
@@ -87,10 +87,10 @@ theorem n10_npu_heading_before_n11_nul :
     firstIndexOf "### N_10 `NPU`" < firstIndexOf "### N_11 `NUL`" := by
   native_decide
 
-theorem contains_o3_opentimestamps : mentions "### O_3 `OpenTimeStamps`" = true := by
+theorem contains_o5_opentimestamps : mentions "### O_5 `OpenTimeStamps`" = true := by
   native_decide
 
-theorem contains_p8_pluggable : mentions "### P_8 `pluggable`" = true := by
+theorem contains_p9_pluggable : mentions "### P_9 `pluggable`" = true := by
   native_decide
 
 theorem contains_r21_ryzen : mentions "### R_21 `Ryzen`" = true := by
@@ -105,16 +105,16 @@ theorem contains_t12_toolchain : mentions "### T_12 `toolchain`" = true := by
 theorem contains_u1_ui : mentions "### U_1 `UI`" = true := by
   native_decide
 
-theorem contains_f15_frobenius : mentions "### F_15 `Frobenius`" = true := by
+theorem contains_f17_frobenius : mentions "### F_17 `Frobenius`" = true := by
   native_decide
 
-theorem contains_m15_multiplicity : mentions "### M_15 `multiplicity`" = true := by
+theorem contains_m17_multiplicity : mentions "### M_17 `multiplicity`" = true := by
   native_decide
 
-theorem omits_f16_heading : mentions "### F_16 `" = false := by
+theorem omits_f18_heading : mentions "### F_18 `" = false := by
   native_decide
 
-theorem omits_m16_heading : mentions "### M_16 `" = false := by
+theorem omits_m18_heading : mentions "### M_18 `" = false := by
   native_decide
 
 theorem omits_toolchain_second_casing : mentions "### T_12 `Toolchain`" = false := by

@@ -87,4 +87,9 @@ theorem contains_four_compilers_do_not_satisfy_clause42_item6 :
       mentions "`CompCertTSO`, gcc, LLVM, and `cc` do not satisfy that item" l) = true := by
   native_decide
 
+theorem cites_0019_fargo_and_does_not_steal_0019 :
+    encodedLines.any (fun l => mentions "0019_Fargo.md" l) = true ∧
+      encodedLines.any (fun l => mentions "does not steal number 0019" l) = true := by
+  native_decide
+
 end Proofs_0002

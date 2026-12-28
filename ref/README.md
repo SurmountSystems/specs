@@ -56,7 +56,7 @@ Standards older than widespread git often have only an official PDF or plain tex
 
 1. **Standard:** Semantic Versioning 2.0.0.
 2. **Form:** Git submodule of https://github.com/semver/semver .
-3. **Pin:** tag `v2.0.0`, commit `7c834b3f3a4940d77ab593bc32583004d6a426a9`.
+3. **Pin:** tag `v2.0.0`, lightweight commit `7c834b3f3a4940d77ab593bc32583004d6a426a9` (`refs/tags/v2.0.0^{}` empty). A 2026-12-28 audit stayed at this pin.
 4. **Pin notes:** `ref/semver.SOURCE` (outside the submodule).
 5. **License / copyright:** The upstream `semver.md` document states Creative Commons Attribution 3.0 (CC BY 3.0), http://creativecommons.org/licenses/by/3.0/ . Surmount does not own that text; the submodule is a pin of the publisher tree. See `ref/semver.SOURCE` and the License section of `ref/semver/semver.md`.
 6. **Reasoning:** The SemVer project maintains canonical git. Form 1 applies.
@@ -65,19 +65,28 @@ Standards older than widespread git often have only an official PDF or plain tex
 
 1. **Standard:** Bitcoin canonical CompactSize as specified and proved in Lean (namespace `BtcVerified.CompactSize`, theorems `decode_encode`, `decode_canonical`, `encode_length_le`), plus the rest of that Lean tree.
 2. **Form:** Git submodule of https://github.com/cryptoquick/btc-verified.git .
-3. **Pin:** commit `9a7a9f9e15e41121a6649eca78ee31127d9a2b5c` (no release tag at this pin). That commit is `master` HEAD after merging `cryptoquick/btc-verified#1` (`HB-2`: Lean/Mathlib v4.36.0, Phase 1 maintenance, and green offline Nix + GitHub CI checks).
-4. **Pin notes:** `ref/btc-verified.SOURCE` (outside the submodule).
+3. **Pin:** the commit the operator paused is `6e6b4d10a3466209f72943823a4fa3208608319d` (no release tag at this pin). A 2026-12-28 audit sampled worktree HEAD at `9a7a9f9e15e41121a6649eca78ee31127d9a2b5c`, which is `master` after merging `cryptoquick/btc-verified#1` (`HB-2`: Lean/Mathlib v4.36.0, Phase 1 maintenance, and green offline Nix plus GitHub CI checks). That sample is not a checkout by this documentation lane. This lane does not rewrite the submodule working tree and does not `git add` this path.
+4. **Pin notes:** `ref/btc-verified.SOURCE` (outside the submodule). That sibling file may still name the sampled worktree commit until the operator updates it. This README names the paused pin.
 5. **License / copyright:** The upstream `LICENSE` file states Apache License, Version 2.0, http://www.apache.org/licenses/LICENSE-2.0 . Surmount does not own that tree; the submodule is a pin of the named git. Numbered specification 0009 in this repository is Unlicense and does not relicense this pin. See `ref/btc-verified.SOURCE` and `ref/btc-verified/LICENSE`.
-6. **Reasoning:** The operator named this git URL as the Form 1 pin for CompactSize prior proof. Form 1 applies. Surmount specs cite the recorded commit.
+6. **Reasoning:** The operator named this git URL as the Form 1 pin for CompactSize prior proof. Form 1 applies. The operator paused the pin at `6e6b4d10a3466209f72943823a4fa3208608319d`. Do not check out or `git add` this submodule in this documentation lane.
 
 ### `ref/mcp/` (Form 1: publisher git submodule)
 
 1. **Standard:** Model Context Protocol, specification revision 2026-07-28.
 2. **Form:** Git submodule of https://github.com/modelcontextprotocol/modelcontextprotocol .
-3. **Pin:** tag `2026-07-28`, commit `5f5440bb26a62e2cf3440b92da5a667efa03b267`.
+3. **Pin:** tag `2026-07-28`, lightweight commit `5f5440bb26a62e2cf3440b92da5a667efa03b267` (`refs/tags/2026-07-28^{}` empty). A 2026-12-28 audit stayed at this pin.
 4. **Pin notes:** `ref/mcp.SOURCE` (outside the submodule).
 5. **License / copyright:** The upstream `LICENSE` file at this pin says the project is moving from the MIT License to Apache License 2.0. New code and specification contributions are Apache 2.0. Documentation contributions, other than specifications, are CC-BY-4.0. Contributions that were MIT and have not been relicensed stay MIT. The same file then includes the Apache License 2.0 text. Surmount does not own that tree. This repository's Unlicense does not relicense the pin. See `ref/mcp.SOURCE` and `ref/mcp/LICENSE`.
-6. **Reasoning:** The Model Context Protocol project maintains this git repository as the specification and schema. The older path `modelcontextprotocol/specification` resolves to this same repository. It is not a mirror that someone else maintains. Form 1 applies. Specification 0015 cites this tag and commit. `TOON` and `ACP` in that specification are not this protocol and are not pinned here.
+6. **Reasoning:** The Model Context Protocol project maintains this git repository as the specification and schema. The older path `modelcontextprotocol/specification` resolves to this same repository. It is not a mirror that someone else maintains. Form 1 applies. Specification 0015 cites this tag and commit. `TOON` and `ACP` in that specification are not this protocol and are not this pin.
+
+### `skills/lean4-skills/` (Form 1: skill pack git submodule, not under `ref/`)
+
+1. **Standard:** Lean 4 agent skill pack used by this repository's `/lean4` wrapper.
+2. **Form:** Git submodule of `git@github.com:SurmountSystems/lean4-skills.git` (HTTPS https://github.com/SurmountSystems/lean4-skills ). The checkout lives at `skills/lean4-skills`, not under `ref/`.
+3. **Pin:** tag `v4.12.0`, lightweight commit `3f913c66251b8712bb58e6ce83a453fa96e3f94f` (`refs/tags/v4.12.0^{}` empty). A 2026-12-28 audit found `origin/main` already at that commit and stayed.
+4. **Pin notes:** There is no sibling `.SOURCE` file. None was invented.
+5. **License / copyright:** The upstream `LICENSE` file at this pin is the MIT License, Copyright (c) 2025 Lean 4 Theorem Proving Skill Contributors. Surmount does not own that tree. This path is a Form 1 skill pack pin. It is not a Clause 12 pin of an external specification under `ref/`.
+6. **Reasoning:** The publisher git is SurmountSystems. Form 1 applies to the skill pack checkout. Project `AGENTS.md` names this submodule as the Lean 4 skill pack. It is not a numbered specification pin under `ref/`.
 
 ### `ref/rfc2119/` (Form 2: direct tree copy, no publisher git)
 
@@ -108,6 +117,78 @@ Standards older than widespread git often have only an official PDF or plain tex
 5. **No publisher git:** ITU publishes this Recommendation as PDF. There is no publisher-maintained canonical git repository. Form 2 applies.
 6. **License / copyright:** ITU provides free download of most Recommendations as PDF. This pin is the free official ITU dual text (also designated ISO/IEC 8613-6). Surmount does not own the text; do not invent a free-for-all SPDX. ISO may sell separate editions; we pin the free ITU artifact that DOGE cites. Detail: `ref/itu_t416/SOURCE.md`.
 7. **Reasoning:** No publisher git; DOGE cites this standard for extended color models; need a durable local pin of the exact official bytes; hyperlinks remain for the living ITU location; we do not invent a fake git remote. Form 2 is intentional for this PDF-era dual ITU/ISO text.
+
+### `ref/postcard/` (Form 1: publisher git submodule)
+
+1. **Standard:** postcard, Postcard binary codec.
+2. **Form:** Git submodule of https://github.com/jamesmunns/postcard.git .
+3. **Pin:** tag `postcard/v1.2.0` (lightweight), commit `f02e1047fb7fcab023000aa63ffca06fea44836e`. `refs/tags/postcard/v1.2.0^{}` is empty, so the unpeeled tag object is the commit. A 2026-12-28 add stayed at this pin.
+4. **Pin notes:** `ref/postcard.SOURCE` (outside the submodule).
+5. **License / copyright:** MIT OR Apache-2.0. Upstream LICENSE-MIT and LICENSE-APACHE are in the tree at this pin. Surmount does not own that text; the submodule is a pin of the publisher tree. This repository's Unlicense does not relicense the pin. See `ref/postcard.SOURCE`.
+6. **Reasoning:** The publisher maintains canonical git. Form 1 applies. Specification 0015 names this git. Do not pin a 2.0.0-rc prerelease.
+
+### `ref/toon/` (Form 1: publisher git submodule)
+
+1. **Standard:** TOON Format Specification Version 4.4.
+2. **Form:** Git submodule of https://github.com/toon-format/spec.git .
+3. **Pin:** tag `v4.4.0` (annotated), peeled commit `d09c3d33e37389345a74bd96981eb96dd9be6c5e`. A 2026-12-28 add stayed at this pin.
+4. **Pin notes:** `ref/toon.SOURCE` (outside the submodule).
+5. **License / copyright:** MIT. Surmount does not own that text; the submodule is a pin of the publisher tree. This repository's Unlicense does not relicense the pin. See `ref/toon.SOURCE`.
+6. **Reasoning:** The publisher maintains canonical specification git. Form 1 applies. This pin is not MCP. This pin is not https://github.com/toon-format/toon.git .
+
+### `ref/acp/` (Form 1: publisher git submodule)
+
+1. **Standard:** Agent Client Protocol (ACP).
+2. **Form:** Git submodule of https://github.com/agentclientprotocol/agent-client-protocol.git .
+3. **Pin:** tag `v1.23.1` (annotated), peeled commit `791a6153d3299e40d4e86e3a92e2e336c0ea7e77`. A 2026-12-28 add stayed at this pin.
+4. **Pin notes:** `ref/acp.SOURCE` (outside the submodule).
+5. **License / copyright:** Apache License 2.0. Surmount does not own that text; the submodule is a pin of the publisher tree. This repository's Unlicense does not relicense the pin. See `ref/acp.SOURCE`.
+6. **Reasoning:** The publisher maintains canonical protocol git. Form 1 applies. This pin is not MCP. This pin is not https://github.com/agentclientprotocol/rust-sdk.git . Site: https://agentclientprotocol.com/ .
+
+### `ref/gpui/` (Form 1: publisher git submodule)
+
+1. **Standard:** GPUI, GPU-accelerated UI framework, version 0.3.0.
+2. **Form:** Git submodule of https://github.com/zed-industries/gpui.git .
+3. **Pin:** tag `v0.3.0` (lightweight), commit `531fd5df2f7fb9c6f8406f885c5254dfa5755ba9`. `refs/tags/v0.3.0^{}` is empty, so the unpeeled tag object is the commit. A 2026-12-28 add stayed at this pin.
+4. **Pin notes:** `ref/gpui.SOURCE` (outside the submodule).
+5. **License / copyright:** Apache License 2.0 (LICENSE-APACHE at this pin). Surmount does not own that text; the submodule is a pin of the publisher tree. This repository's Unlicense does not relicense the pin. See `ref/gpui.SOURCE`.
+6. **Reasoning:** The publisher maintains standalone GPUI git. Form 1 applies. Specification 0018 names GPUI 0.3.0. Do not submodule https://github.com/zed-industries/zed.git . Homepage: https://gpui.rs/ .
+
+### `ref/fastflowlm/` (Form 1: publisher git submodule)
+
+1. **Standard:** FastFlowLM (AMD ROCm local inference).
+2. **Form:** Git submodule of https://github.com/ROCm/FastFlowLM.git .
+3. **Pin:** tag `v1.0.17` (annotated), peeled commit `4ea2b6c71d697e6b8514b27a2c655684e220766f`. A 2026-12-28 add stayed at this pin.
+4. **Pin notes:** `ref/fastflowlm.SOURCE` (outside the submodule).
+5. **License / copyright:** MIT. README License section at this tag says all of FastFlowLM is MIT. Surmount does not own that text; the submodule is a pin of the publisher tree. This repository's Unlicense does not relicense the pin. See `ref/fastflowlm.SOURCE`.
+6. **Reasoning:** AMD/ROCm maintains canonical git. Form 1 applies. Do not pin a community fork. Homepage: https://fastflowlm.com/ .
+
+### `ref/colibri/` (Form 1: publisher git submodule)
+
+1. **Standard:** Colibri (operator-published git).
+2. **Form:** Git submodule of https://github.com/SurmountSystems/colibri.git .
+3. **Pin:** `main` HEAD (no tags on this remote), commit `e0db083cdc9e563e0766cc6fc661ef23c32298e0`. A 2026-12-28 add stayed at this pin.
+4. **Pin notes:** `ref/colibri.SOURCE` (outside the submodule).
+5. **License / copyright:** Apache License 2.0. Surmount does not own upstream JustVugg text beyond this fork pin. This repository's Unlicense does not relicense the pin. See `ref/colibri.SOURCE`.
+6. **Reasoning:** This is the publisher git the operator actually publishes. Form 1 applies. Do not invent a third GitHub organization. This pin does not assign a specification number.
+
+### `ref/lix/` (Form 1: publisher git submodule)
+
+1. **Standard:** Lix (lix.systems).
+2. **Form:** Git submodule of https://git.lix.systems/lix-project/lix.git .
+3. **Pin:** tag `2.96.0` (annotated), peeled commit `f67b34faf17756bac7b30d7946f70d9bea92ae2d`. A 2026-12-28 add stayed at this pin.
+4. **Pin notes:** `ref/lix.SOURCE` (outside the submodule).
+5. **License / copyright:** GNU Lesser General Public License Version 2.1 (COPYING at this tag). Surmount does not own that text; the submodule is a pin of the publisher tree. This repository's Unlicense does not relicense the pin. See `ref/lix.SOURCE`.
+6. **Reasoning:** Publisher git named by lix.systems exists, so Form 1 applies. Do not pin https://github.com/lix-project/lix.git as canonical. That GitHub description starts with [MIRROR. Site: https://lix.systems/ .
+
+### `ref/carbonado/` (Form 1: publisher git submodule; stays unnumbered)
+
+1. **Standard:** Carbonado archival format.
+2. **Form:** Git submodule of https://github.com/bitmask-stack/carbonado.git .
+3. **Pin:** `main` HEAD (no tags), commit `9426e79f5dc4d0017d2d2da45644fcb7e713ac18`. A 2026-12-28 add stayed at this pin.
+4. **Pin notes:** `ref/carbonado.SOURCE` (outside the submodule).
+5. **License / copyright:** MIT, copyright 2022 DIBA Global, Inc. Surmount does not own that text; the submodule is a pin of the publisher tree. This repository's Unlicense does not relicense the pin. See `ref/carbonado.SOURCE`.
+6. **Reasoning:** crates.io crate carbonado lists this repository. Form 1 applies. Carbonado stays unnumbered. This pin does not assign a specification number. Do not pin https://github.com/carbonado/carbonado.git (a different Java ORM product).
 
 ## How to add a Form 1 git submodule
 
@@ -173,7 +254,7 @@ Or after a normal clone:
 git submodule update --init --recursive
 ```
 
-These commands apply only to real Form 1 submodules such as `ref/semver`, `ref/btc-verified`, and `ref/mcp`. Form 2 pins such as `ref/rfc2119`, `ref/ecma48`, and `ref/itu_t416` are ordinary files in the Surmount git tree and need no submodule init.
+These commands apply only to real Form 1 submodules such as `ref/semver`, `ref/btc-verified`, `ref/mcp`, `ref/postcard`, `ref/toon`, `ref/acp`, `ref/gpui`, `ref/fastflowlm`, `ref/colibri`, `ref/lix`, `ref/carbonado`, and `skills/lean4-skills`. Form 2 pins such as `ref/rfc2119`, `ref/ecma48`, and `ref/itu_t416` are ordinary files in the Surmount git tree and need no submodule init. The skill pack at `skills/lean4-skills` is Form 1 and is not under `ref/`.
 
 ## How to add a Form 2 official publisher artifact pin
 

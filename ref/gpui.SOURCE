@@ -1,0 +1,52 @@
+GPUI (GPU-accelerated UI framework)
+===================================
+
+Canonical git repository:
+	https://github.com/zed-industries/gpui.git
+
+Local path:
+	ref/gpui (git submodule)
+
+This metadata file:
+	ref/gpui.SOURCE (sibling of the submodule directory; not inside it)
+
+Pin recorded in this tree:
+	Tag:    v0.3.0 (lightweight)
+	Commit: 531fd5df2f7fb9c6f8406f885c5254dfa5755ba9
+
+Why this pin:
+	Specification 0018 names GPUI 0.3.0. crates.io crate gpui 0.3.0
+	lists this repository. This is the standalone GPUI publisher git.
+	Do not submodule https://github.com/zed-industries/zed.git . That
+	tree has no v0.3.0 tag and no gpui-0.3.0 tag. The tag is lightweight:
+	git ls-remote of refs/tags/v0.3.0^{} printed nothing, so the pin is
+	the unpeeled tag object, which is the commit.
+
+Form:
+	Form 1 git submodule from the standalone GPUI publisher repository.
+
+License:
+	Apache License 2.0 (LICENSE-APACHE at this pin). Surmount does not
+	own that text; this is a pin of the publisher tree. This
+	repository's Unlicense does not relicense the pin.
+
+Homepage:
+	https://gpui.rs/
+
+Accessed:
+	2026-12-28
+
+How to re-check the pin (from repo root; requires git permission when used
+by an agent):
+	1. git ls-remote https://github.com/zed-industries/gpui.git 'refs/tags/v0.3.0^{}'
+	   (empty stdout: lightweight tag)
+	2. git ls-remote https://github.com/zed-industries/gpui.git 'refs/tags/v0.3.0'
+	   stdout on 2026-12-28:
+	   531fd5df2f7fb9c6f8406f885c5254dfa5755ba9	refs/tags/v0.3.0
+	3. git -C ref/gpui describe --tags --always
+	4. git -C ref/gpui rev-parse HEAD
+
+Do not edit files inside this submodule. Cite the tag and commit instead.
+Do not place Surmount-only metadata inside the submodule working tree.
+Canonical upstream URL remains first-class; the submodule freezes the
+reviewed pin for this repository.

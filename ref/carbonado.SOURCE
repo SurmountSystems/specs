@@ -1,0 +1,57 @@
+Carbonado (archival format; stays unnumbered)
+=============================================
+
+Canonical git repository:
+	https://github.com/bitmask-stack/carbonado.git
+
+Older URL (HTTP 301 to the canonical git):
+	https://github.com/diba-io/carbonado
+
+Local path:
+	ref/carbonado (git submodule)
+
+This metadata file:
+	ref/carbonado.SOURCE (sibling of the submodule directory; not inside it)
+
+Pin recorded in this tree:
+	Tag:    none
+	Named default branch HEAD: main
+	Commit: 9426e79f5dc4d0017d2d2da45644fcb7e713ac18
+
+Why this pin:
+	crates.io crate carbonado lists this repository. This is the
+	publisher git of the archival format this organization maintains.
+	Carbonado stays unnumbered. This pin does not assign a specification
+	number. There is no release tag. This pin is named default branch
+	HEAD from git ls-remote. crates.io max stable 0.7.2 has no git tag.
+	Cargo.toml on this HEAD says version 2.0.0. Do not pin
+	https://github.com/carbonado/carbonado.git (a different Java ORM
+	product). Do not pin SurmountSystems default HEAD HB-1
+	9f3746ca5f37451fbaff52aadff90863d143530b. That fork's main matches
+	bitmask-stack main.
+
+Form:
+	Form 1 git submodule from the bitmask-stack publisher repository.
+
+License:
+	MIT, copyright 2022 DIBA Global, Inc. Surmount does not own that
+	text; this is a pin of the publisher tree. This repository's
+	Unlicense does not relicense the pin.
+
+Accessed:
+	2026-12-28
+
+How to re-check the pin (from repo root; requires git permission when used
+by an agent):
+	1. git ls-remote --tags https://github.com/bitmask-stack/carbonado.git
+	   (empty stdout on 2026-12-28: no release tag)
+	2. git ls-remote https://github.com/bitmask-stack/carbonado.git HEAD refs/heads/main
+	   stdout on 2026-12-28:
+	   9426e79f5dc4d0017d2d2da45644fcb7e713ac18	HEAD
+	   9426e79f5dc4d0017d2d2da45644fcb7e713ac18	refs/heads/main
+	3. git -C ref/carbonado rev-parse HEAD
+
+Do not edit files inside this submodule. Cite the commit instead.
+Do not place Surmount-only metadata inside the submodule working tree.
+Canonical upstream URL remains first-class; the submodule freezes the
+reviewed pin for this repository.
