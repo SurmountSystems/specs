@@ -92,6 +92,22 @@ let
 		|| lib.hasPrefix "ref/btc-verified/" rel
 		|| rel == "ref/mcp"
 		|| lib.hasPrefix "ref/mcp/" rel
+		|| rel == "ref/postcard"
+		|| lib.hasPrefix "ref/postcard/" rel
+		|| rel == "ref/toon"
+		|| lib.hasPrefix "ref/toon/" rel
+		|| rel == "ref/acp"
+		|| lib.hasPrefix "ref/acp/" rel
+		|| rel == "ref/colibri"
+		|| lib.hasPrefix "ref/colibri/" rel
+		|| rel == "ref/carbonado"
+		|| lib.hasPrefix "ref/carbonado/" rel
+		|| rel == "ref/gpui"
+		|| lib.hasPrefix "ref/gpui/" rel
+		|| rel == "ref/fastflowlm"
+		|| lib.hasPrefix "ref/fastflowlm/" rel
+		|| rel == "ref/lix"
+		|| lib.hasPrefix "ref/lix/" rel
 		|| rel == "skills/lean4-skills"
 		|| lib.hasPrefix "skills/lean4-skills/" rel
 		|| lib.hasSuffix ".pdf" rel
@@ -178,6 +194,14 @@ let
 			maybe "/ref/semver"
 			++ maybe "/ref/btc-verified"
 			++ maybe "/ref/mcp"
+			++ maybe "/ref/postcard"
+			++ maybe "/ref/toon"
+			++ maybe "/ref/acp"
+			++ maybe "/ref/colibri"
+			++ maybe "/ref/carbonado"
+			++ maybe "/ref/gpui"
+			++ maybe "/ref/fastflowlm"
+			++ maybe "/ref/lix"
 			++ maybe "/skills/lean4-skills"
 			++ maybe "/ref/rfc2119/rfc2119.txt"
 			++ maybe "/.git"

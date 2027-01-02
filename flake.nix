@@ -353,7 +353,13 @@
 			# path: copies every name. Nix 2.35 defaultPathFilter keeps them all,
 			# including Lake caches, .git, and result links. This drops those.
 			# Untracked numbered specifications and Lean sources stay in.
-			# ref/ pins and skills/lean4-skills stay in.
+			# Form 1 ref/ submodules (marked by sibling ref/<name>.SOURCE) and
+			# skills/lean4-skills keep their pin directory and one top-level
+			# README.md or semver.md marker while dropping heavy upstream vendor
+			# interiors (for example ref/fastflowlm binary libraries) and PDFs
+			# that no flake check inspects.
+			refEntries = builtins.readDir ./ref;
+			isForm1PinName = name: refEntries ? "${name}.SOURCE";
 			repoSrc = nixpkgs.lib.cleanSourceWith {
 				name = "spec-repo-src";
 				src = ./.;
@@ -381,8 +387,25 @@
 							|| base == ".pre-commit-config.yaml"
 							|| nixpkgs.lib.hasSuffix ".olean" base
 							|| nixpkgs.lib.hasSuffix ".ilean" base;
+						refParts =
+							if nixpkgs.lib.hasPrefix "ref/" rel then
+								nixpkgs.lib.splitString "/" (nixpkgs.lib.removePrefix "ref/" rel)
+							else
+								[ ];
+						isForm1SubmoduleChild =
+							builtins.length refParts >= 2
+							&& isForm1PinName (builtins.head refParts);
+						isForm1Marker =
+							builtins.length refParts == 2
+							&& (builtins.elemAt refParts 1 == "README.md" || builtins.elemAt refParts 1 == "semver.md");
+						isSkillPackChild = nixpkgs.lib.hasPrefix "skills/lean4-skills/" rel;
+						isSkillPackMarker = rel == "skills/lean4-skills/README.md";
+						isHeavyVendor =
+							nixpkgs.lib.hasSuffix ".pdf" base
+							|| (isForm1SubmoduleChild && !isForm1Marker)
+							|| (isSkillPackChild && !isSkillPackMarker);
 					in
-					!isBuildProduct;
+					!isBuildProduct && !isHeavyVendor;
 			};
 
 			# Pure Nix project-wide whitespace gate (trailing WS; tab leading indent).

@@ -14,6 +14,15 @@
   6. Gate F is product clean emit.
   7. pubtime policy is encoded.
   8. FargoLlvm is encoded.
+  9. Slix (specification 0021, file 0021_Slix.md) is the consumer of
+     the Fargo surfaces this document cites.
+  10. Cooldown refuse is a Fargo contract Slix consumes.
+  11. Vendored Rust crates are a Fargo surface Slix consumes.
+  12. Crates elevated from Rust to Systems Lean through LLVM IR are
+      a Fargo surface Slix consumes.
+  13. Mixed Rust and elevated builds are a Fargo surface Slix consumes.
+  14. conformingFargoClaimed stays false. This document does not edit
+      0021_Slix.md. A conforming Slix is not claimed.
 -/
 
 import FargoSpec
@@ -122,6 +131,32 @@ theorem clause414_named_gate_cite : clause414NamedGateCite :=
 
 theorem clause415_host_lock : clause415HostLock :=
   ⟨rfl, rfl, rfl⟩
+
+theorem slix_cites_0019 :
+    slixSpecNumber = 21 ∧
+      slixSpecFileName = "0021_Slix.md" ∧
+      fargoCitesSlixAsConsumer = true :=
+  ⟨rfl, rfl, rfl⟩
+
+theorem cooldown_refuse_is_fargo_contract_slix_consumes :
+    cooldownRefuseIsFargoContractSlixConsumes = true :=
+  rfl
+
+theorem vendored_rust_crates_are_fargo_surface_slix_consumes :
+    vendoredRustCratesAreFargoSurfaceSlixConsumes = true :=
+  rfl
+
+theorem elevated_crates_through_llvm_ir_are_fargo_surface_slix_consumes :
+    elevatedCratesThroughLlvmIrAreFargoSurfaceSlixConsumes = true :=
+  rfl
+
+theorem mixed_rust_and_elevated_builds_are_fargo_surface_slix_consumes :
+    mixedRustAndElevatedBuildsAreFargoSurfaceSlixConsumes = true :=
+  rfl
+
+theorem clause416_slix_consumes_fargo_surfaces :
+    clause416SlixConsumesFargoSurfaces :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 theorem frozen_letters_a_through_f :
     frozenLettersAThroughF :=
@@ -351,6 +386,26 @@ def runCases : List Case :=
       unixFileLockOnBuilderWaitPathInScope,
     expectFalse "Gates A through F are not claimed implemented"
       gatesAThroughFClaimedImplementedInFargoFork,
+    expectEqNat "Slix cites 0019 as specification 0021"
+      slixSpecNumber 21,
+    expectEqString "Slix cites 0019 by file 0021_Slix.md"
+      slixSpecFileName "0021_Slix.md",
+    expectTrue "Fargo cites Slix as the consumer of Fargo surfaces"
+      fargoCitesSlixAsConsumer,
+    expectTrue "cooldown refuse is a Fargo contract Slix consumes"
+      cooldownRefuseIsFargoContractSlixConsumes,
+    expectTrue "vendored Rust crates are a Fargo surface Slix consumes"
+      vendoredRustCratesAreFargoSurfaceSlixConsumes,
+    expectTrue
+      "crates elevated through LLVM IR are a Fargo surface Slix consumes"
+      elevatedCratesThroughLlvmIrAreFargoSurfaceSlixConsumes,
+    expectTrue "mixed Rust and elevated builds are a Fargo surface Slix consumes"
+      mixedRustAndElevatedBuildsAreFargoSurfaceSlixConsumes,
+    expectFalse "this document does not edit 0021_Slix.md"
+      thisDocumentEdits0021,
+    expectFalse "a conforming Slix is not claimed" conformingSlixClaimed,
+    expectTrue "clause416 Slix consumes Fargo surfaces holds"
+      clause416Holds,
     expectTrue "required conformance holds" requiredConformanceHolds
   ]
 

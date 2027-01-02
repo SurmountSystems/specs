@@ -24,7 +24,8 @@
   15. CATE owns the term WordID as defined in W_5. Sequential assignment is specified in 0004 Clause 3.4. FAIL if CATE is encoded as owning sequential assignment.
   16. Clause 4.11 jargon identifiers are specified as negative integers assigned -1, then -2, then -3. The table is not implemented. Payload addressing remains Residual. FAIL if jargonIdAt 0 is not -1.
   17. Required Conformance items 12, 13, and 14 hold. Item 14 is that a conforming encoder is not claimed. FAIL if requiredConformanceHolds is false.
-  18. Residual 6.2 items 9 through 18 and Residual 6.3 item 7 stay unspecified or not claimed. Number 0015 is Session Bus. This document does not steal 0015, 0016, or 0017. FAIL if nextUnassignedNumberIs0015 is true. FAIL if page2LiveSizeSpecified is true.
+  18. Residual 6.2 items 9 through 15, 17, and 18, and Residual 6.3 item 7, stay unspecified or not claimed. Item 16 is specified by Clause 4.7: a literal frame has a bit length, so Clause 4.7 item 2 is defined for a word absent from the catalog or from every rank page. Number 0015 is Session Bus. This document does not steal 0015, 0016, or 0017. FAIL if nextUnassignedNumberIs0015 is true. FAIL if page2LiveSizeSpecified is true.
+  19. Literal and escape frames. FAIL if a catalog fixture word is encoded as a literal frame. FAIL if an absent word, a word with no page 0 or page 1 rank, mixed text, U+00E9, or U+1F4A1 does not round trip. FAIL if a truncated frame, a lone continuation byte, a zero length, an overlong sequence, or a surrogate decodes. FAIL if encoding a literal adds a CATE token. FAIL if the Clause 4.7 item 2 bit length is not 8 times (3 plus n), or if an equal length is treated as longer.
 
   Lake roots for AnunnakiSpec, AnunnakiProofs, and anunnaki_tests
   exist in lean/lakefile.toml. This file does not import SpecRegistry
@@ -379,14 +380,66 @@ def runCases : List Case :=
     expectFalse "abbreviations as a spelling table are Residual"
       abbreviationsAsSpellingTableSpecified,
     expectFalse "an L_n heading is not a WordID" cateLnHeadingIsWordId,
-    expectFalse "encode of an absent word is Residual"
+    expectTrue "encode of an absent word is specified"
       encodeOfAbsentWordSpecified,
-    expectFalse "no literal path for an absent word"
+    expectTrue "a literal path is specified for an absent word"
       encodeAbsentLiteralPathSpecified,
-    expectFalse "no escape path for an absent word"
+    expectTrue "an escape path is specified for an absent word"
       encodeAbsentEscapePathSpecified,
-    expectFalse "Clause 4.7 item 2 is undefined for an absent word"
+    expectTrue "Clause 4.7 item 2 is defined for an absent word"
       clause47Item2DefinedForAbsentWord,
+    expectFalse "encoding a literal does not add a CATE token"
+      literalEncodingAddsCateToken,
+    expectTrue "catalog word the encodes as page 0 rank 1"
+      (encodeSurfaceWord fixtureCatalog scalarsThe ==
+        some (EncodedWord.ranked 0 1)),
+    expectTrue "out of catalog word xyzzy encodes as the literal frame"
+      (encodeSurfaceWord fixtureCatalog scalarsXyzzy ==
+        some (EncodedWord.literal vectorXyzzy)),
+    expectTrue "a catalog word with no page 0 or page 1 rank uses a literal frame"
+      (encodeSurfaceWord catalogWithUnranked scalarsQux ==
+        some (EncodedWord.literal vectorQux)),
+    expectTrue "xyzzy literal frame matches the published bytes"
+      (encodeLiteralFrame scalarsXyzzy == some vectorXyzzy),
+    expectTrue "round trip of xyzzy is lossless"
+      (roundTripWord fixtureCatalog scalarsXyzzy == some scalarsXyzzy),
+    expectTrue "Unicode scalar U+00E9 round trips"
+      (roundTripWord fixtureCatalog scalarEAcute == some scalarEAcute),
+    expectTrue "Unicode scalar U+1F4A1 round trips"
+      (roundTripWord fixtureCatalog scalarBulb == some scalarBulb),
+    expectTrue "U+00E9 frame matches the published bytes"
+      (encodeLiteralFrame scalarEAcute == some vectorEAcute),
+    expectTrue "U+1F4A1 frame matches the published bytes"
+      (encodeLiteralFrame scalarBulb == some vectorBulb),
+    expectTrue "mixed text round trip keeps catalog and literal order"
+      (roundTripMany fixtureCatalog mixedScalars == some mixedScalars),
+    expectTrue "truncated literal frame is rejected"
+      (decodeLiteralFrame vectorTruncatedEAcute == none),
+    expectTrue "invalid UTF-8 literal frame is rejected"
+      (decodeLiteralFrame vectorInvalidLoneCont == none),
+    expectTrue "zero length literal frame is rejected"
+      (decodeLiteralFrame vectorZeroLength == none),
+    expectTrue "overlong UTF-8 literal frame is rejected"
+      (decodeLiteralFrame vectorOverlongA == none),
+    expectTrue "surrogate literal frame is rejected"
+      (decodeLiteralFrame vectorSurrogate == none),
+    expectTrue "a short frame is rejected"
+      (decodeLiteralFrame vectorShort == none),
+    expectEqNat "literal frame bit length for xyzzy is 64"
+      (literalFrameBitLength 5) 64,
+    expectEqNat "Clause 4.7 item 2 mixed document bit length is 72"
+      (documentBitLength 2 2 [2] 3 0) 72,
+    expectTrue "Clause 4.7 item 2 treats an equal length as not longer"
+      (reencodeNotLonger 72 72),
+    expectFalse "Clause 4.7 item 2 rejects a longer encoding"
+      (reencodeNotLonger 73 72),
+    expectEqNat "kind field for three mixed words packs to byte 95"
+      mixedKindByte 95,
+    expectTrue "kind bit count matches ranked words plus literal words"
+      (kindCountMatches 2 1 3),
+    expectEqNat "catalog token count is unchanged after a literal frame"
+      (catalogTokenCount (catalogAfterLiteral fixtureCatalog))
+      (catalogTokenCount fixtureCatalog),
     expectFalse "page 2 live size is Residual" page2LiveSizeSpecified,
     expectFalse "decode of page 2 or wider is not claimed"
       decodeOfPage2OrWiderClaimed,

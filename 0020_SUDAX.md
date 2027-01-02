@@ -179,7 +179,7 @@ Numbered markdown is the contract humans read. Lean encodings are not that contr
 
 ### 4.11 License
 
-This work SHALL be released into the public domain under the Unlicense as specified in [0009_PDOSS.md](0009_PDOSS.md). This document SHALL NOT create a file named `0009_Unlicense.md`.
+This work SHALL be released into the public domain under the Unlicense as specified in [0009_PDOSS.md](0009_PDOSS.md). This document SHALL NOT create the Unlicense numbered markdown file for specification 0009.
 
 ### 4.12 Named gate cite
 
@@ -224,7 +224,7 @@ Required conformance to this specification holds if and only if every item in th
 9. Fargo is specification 0019 in this wave. This document does not steal that number. This document does not edit that file.
 10. Slix is specification 0021 in this wave. This document does not steal that number.
 11. Draconian, Colibri, XDNA, and FastFlowLM remain later numbers in this wave. This document does not steal those numbers. Colibri is a Form 1 pin at `ref/colibri` (main HEAD, peeled commit `e0db083cdc9e563e0766cc6fc661ef23c32298e0`). FastFlowLM is a Form 1 pin at `ref/fastflowlm` (tag `v1.0.17`, peeled commit `4ea2b6c71d697e6b8514b27a2c655684e220766f`). Those pins do not assign specification numbers.
-12. File `0009_Unlicense.md` MUST NOT exist. Unlicense remains [0009_PDOSS.md](0009_PDOSS.md).
+12. The Unlicense numbered markdown file for specification 0009 MUST NOT exist. Unlicense remains [0009_PDOSS.md](0009_PDOSS.md).
 13. Carbonado is a Form 1 pin at `ref/carbonado` (main HEAD, peeled commit `9426e79f5dc4d0017d2d2da45644fcb7e713ac18`). Carbonado has no assigned specification number.
 14. Companion Lean files named in Clause 1.1 are part of this write set. Wiring them into Lake and the flake is not.
 15. Line isomorphism at the named gate is `line_encodings_check` once wiring adds this sibling. This write set does not edit that checker.

@@ -209,6 +209,9 @@ def runCases : List Case :=
       (meaningSpecEncodingRelPaths.toList.contains "lean/SlixSpec.lean"),
     expectTrue "DraconianSpatialSpec is a meaning spec encoding path"
       (meaningSpecEncodingRelPaths.toList.contains "lean/DraconianSpatialSpec.lean"),
+    expectFalse "AnalyticalEngineSpec is not a meaning spec encoding path"
+      (meaningSpecEncodingRelPaths.toList.contains
+        "lean/AnalyticalEngineSpec.lean"),
     expectNonEmpty "leftover unstack in encodedLines prose fails"
       (findingsForLeftoverUnstackEncoded "0001_DOGE.md"
         (encodeFile "Do not write non markdown tooling.\n")),

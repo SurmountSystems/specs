@@ -31,6 +31,8 @@
   Number 0021 is Slix (`0021_Slix.md`). A conforming Slix is not claimed.
   Number 0022 is Draconian Spatial Encoding
   (`0022_Draconian_Spatial_Encoding.md`). A conforming encoder is not claimed.
+  Number 0023 is Analytical Engine (`0023_Analytical_Engine.md`). A conforming
+  Analytical Engine is not claimed.
   SSSP has no assigned number. Carbonado has no assigned number. Existing
   `ref/` pins remain; new pins are added when present.
 
@@ -86,6 +88,8 @@ def slixSpecNumber : Nat := 21
 def slixFileName : String := "0021_Slix.md"
 def draconianSpatialSpecNumber : Nat := 22
 def draconianSpatialFileName : String := "0022_Draconian_Spatial_Encoding.md"
+def analyticalEngineSpecNumber : Nat := 23
+def analyticalEngineFileName : String := "0023_Analytical_Engine.md"
 def unlicenseSpecNumber : Nat := 9
 def pdossSpecNumber : Nat := 9
 def unlicenseFileName : String := "0009_PDOSS.md"
@@ -183,6 +187,10 @@ def publishedEntries : List RegistryEntry :=
     , { number := 22
         fileName := "0022_Draconian_Spatial_Encoding.md"
         productName := "Draconian Spatial Encoding"
+        published := true }
+    , { number := 23
+        fileName := "0023_Analytical_Engine.md"
+        productName := "Analytical Engine"
         published := true } ]
 
 def plannedEntries : List RegistryEntry :=
@@ -250,6 +258,11 @@ def slixAssignedNumber : Option Nat := some 21
 def draconianSpatialAssigned : Bool := true
 
 def draconianSpatialAssignedNumber : Option Nat := some 22
+
+/-- Analytical Engine is numbered specification 0023. -/
+def analyticalEngineAssigned : Bool := true
+
+def analyticalEngineAssignedNumber : Option Nat := some 23
 
 theorem spec_spec_is_0000 : specSpecNumber = 0 := rfl
 
@@ -504,6 +517,22 @@ theorem draconian_spatial_is_not_0021 :
     draconianSpatialSpecNumber ≠ 21 := by
   decide
 
+theorem analytical_engine_is_0023 : analyticalEngineSpecNumber = 23 := rfl
+
+theorem analytical_engine_file :
+    analyticalEngineFileName = "0023_Analytical_Engine.md" :=
+  rfl
+
+theorem analytical_engine_assigned : analyticalEngineAssigned = true := rfl
+
+theorem analytical_engine_number_some_23 :
+    analyticalEngineAssignedNumber = some 23 :=
+  rfl
+
+theorem analytical_engine_is_not_0022 :
+    analyticalEngineSpecNumber ≠ 22 := by
+  decide
+
 theorem ssss_is_not_spec_0002 : ssssSpecNumber ≠ 2 := by decide
 
 theorem ssss_is_not_spec_0003 : ssssSpecNumber ≠ 3 := by decide
@@ -520,14 +549,14 @@ theorem carbonado_not_assigned : carbonadoAssigned = false := rfl
 
 theorem carbonado_number_none : carbonadoAssignedNumber = none := rfl
 
-theorem published_count_twenty_three : publishedEntries.length = 23 := rfl
+theorem published_count_twenty_four : publishedEntries.length = 24 := rfl
 
 theorem planned_count_zero : plannedEntries.length = 0 := rfl
 
 theorem all_entry_numbers :
     allEntries.map (fun e => e.number) =
       [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
-        19, 20, 21, 22] :=
+        19, 20, 21, 22, 23] :=
   rfl
 
 theorem number_8_published :
@@ -678,6 +707,18 @@ theorem number_22_is_not_planned :
     (plannedEntries.any (fun e => e.number == 22)) = false :=
   rfl
 
+theorem number_23_published :
+    (allEntries.any (fun e => e.number == 23)) = true :=
+  rfl
+
+theorem number_23_is_published_file :
+    (publishedEntries.any (fun e => e.number == 23)) = true :=
+  rfl
+
+theorem number_23_is_not_planned :
+    (plannedEntries.any (fun e => e.number == 23)) = false :=
+  rfl
+
 /-- Encode helper: tests that every published file is present use this list. -/
 def publishedBasenames : List String :=
   publishedEntries.map (fun e => e.fileName)
@@ -699,7 +740,8 @@ theorem published_filenames :
         "0019_Fargo.md",
         "0020_SUDAX.md",
         "0021_Slix.md",
-        "0022_Draconian_Spatial_Encoding.md"] :=
+        "0022_Draconian_Spatial_Encoding.md",
+        "0023_Analytical_Engine.md"] :=
   rfl
 
 theorem published_basenames_are_entry_filenames :
@@ -988,6 +1030,22 @@ theorem draconian_spatial_product_name :
     (publishedEntries.filter (fun e => e.number == 22)).map
         (fun e => e.productName) =
       ["Draconian Spatial Encoding"] :=
+  rfl
+
+theorem analytical_engine_entry_published :
+    (allEntries.filter (fun e => e.number == 23)).map (fun e => e.published) =
+      [true] :=
+  rfl
+
+theorem analytical_engine_entry_filename :
+    (allEntries.filter (fun e => e.number == 23)).map (fun e => e.fileName) =
+      ["0023_Analytical_Engine.md"] :=
+  rfl
+
+theorem analytical_engine_product_name :
+    (publishedEntries.filter (fun e => e.number == 23)).map
+        (fun e => e.productName) =
+      ["Analytical Engine"] :=
   rfl
 
 theorem unlicense_entry_published :

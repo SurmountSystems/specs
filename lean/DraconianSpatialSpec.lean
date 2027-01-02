@@ -16,7 +16,9 @@
 
   A conforming encoder is not claimed. Clauses 4.1 through 4.4 encode
   binary bisection in one, two, three, and four dimensions. Clause 4.5
-  cites 0021_Slix.md. Clause 4.6 cites 0018_Surmount_App.md and
+  owns spatial placement, alignment, address mapping, and invalid
+  spatial input, and cites 0021_Slix.md for object identity only.
+  Clause 4.6 cites 0018_Surmount_App.md and
   0011_Surmount_Systems_Tech_Tree.md. This module names no builder
   host and no laptop. There is no DraconianSpatialProofs.lean.
 
@@ -220,7 +222,156 @@ def clause44Holds : Bool :=
     emptyChildMayBeOmitted &&
     !conformingEncoderClaimed
 
-/-- Clause 4.5. Cite 0021_Slix.md for store and derivation layouts. -/
+/-- Most significant bit of one byte is index 0. -/
+def bitAt (b : UInt8) (i : Nat) : Bool :=
+  (b.toNat / (2 ^ (7 - i))) % 2 == 1
+
+def byteToBits (b : UInt8) : List Bool :=
+  [bitAt b 0, bitAt b 1, bitAt b 2, bitAt b 3,
+    bitAt b 4, bitAt b 5, bitAt b 6, bitAt b 7]
+
+def bitsToNat (bits : List Bool) : Nat :=
+  bits.foldl (fun acc bit => acc * 2 + if bit then 1 else 0) 0
+
+/-- Pack address bits most significant bit first. Pad the last byte with 0. -/
+def packBitsFuel : Nat → List Bool → List UInt8
+  | 0, _ => []
+  | fuel + 1, rest =>
+    match rest with
+    | [] => []
+    | _ =>
+      let chunk := rest.take 8
+      let padded := chunk ++ List.replicate (8 - chunk.length) false
+      UInt8.ofNat (bitsToNat padded) :: packBitsFuel fuel (rest.drop 8)
+
+def packBits (bits : List Bool) : List UInt8 :=
+  packBitsFuel bits.length bits
+
+def allBits (bytes : List UInt8) : List Bool :=
+  bytes.foldl (fun acc b => acc ++ byteToBits b) []
+
+def takeBits (bytes : List UInt8) (n : Nat) : Option (List Bool) :=
+  let bits := allBits bytes
+  if bits.length < n then none else some (bits.take n)
+
+def storedAddressByteCount (dim depth : Nat) : Nat :=
+  (dim * depth + 7) / 8
+
+/--
+  Clause 4.5 address mapping. Identity bytes are an opaque input from
+  0021. This function does not hash them. Leading n * depth bits,
+  most significant bit first, become the address. Depth 0 is empty.
+-/
+def mapIdentityToAddress (dim depth : Nat) (identity : List UInt8) :
+    Option (List UInt8) :=
+  if dim < 1 || dim > 4 then
+    none
+  else if depth == 0 then
+    some []
+  else
+    match takeBits identity (dim * depth) with
+    | none => none
+    | some bits => some (packBits bits)
+
+/-- Round trip keeps a packed address. Nonzero pad bits fail the trip. -/
+def roundTripAddress (address : List UInt8) (bitLen : Nat) : Option (List UInt8) :=
+  match takeBits address bitLen with
+  | none => none
+  | some bits =>
+    let packed := packBits bits
+    if packed == address then some packed else none
+
+def rejectDimension (dim : Nat) : Bool :=
+  dim < 1 || dim > 4
+
+def rejectBitLength (dim bitLen : Nat) : Bool :=
+  dim >= 1 && dim <= 4 && bitLen % dim != 0
+
+def rejectIdentityTooShort (dim depth : Nat) (identity : List UInt8) : Bool :=
+  dim >= 1 && dim <= 4 && depth > 0 && identity.length * 8 < dim * depth
+
+def rejectNonzeroPadding (address : List UInt8) (bitLen : Nat) : Bool :=
+  match takeBits address bitLen with
+  | none => false
+  | some bits => packBits bits != address
+
+def rejectDepthZeroNonempty (depth : Nat) (address : List UInt8) : Bool :=
+  depth == 0 && !address.isEmpty
+
+def parentOfAddressBits (bits : List Bool) (dim : Nat) : Option (List Bool) :=
+  if dim < 1 || dim > 4 then none
+  else if bits.length % dim != 0 then none
+  else if bits.isEmpty then some []
+  else some (bits.take (bits.length - dim))
+
+def rejectParentMismatch (addressBits claimedParent : List Bool) (dim : Nat) : Bool :=
+  match parentOfAddressBits addressBits dim with
+  | none => true
+  | some parent => claimedParent != parent
+
+def addressAligned (dim depth : Nat) (address : List UInt8) : Bool :=
+  let bitLen := dim * depth
+  let packedOk :=
+    match takeBits address bitLen with
+    | none => false
+    | some bits => packBits bits == address
+  dim >= 1 && dim <= 4 && address.length == (bitLen + 7) / 8 && packedOk
+
+def addressGroupBit (bits : List Bool) (dim level axis : Nat) : Option Bool :=
+  if dim < 1 || axis >= dim then none else bits[level * dim + axis]?
+
+def vectorDim1Depth8Identity : List UInt8 := [(0xA5 : UInt8)]
+
+def vectorDim1Depth8Address : List UInt8 := [(0xA5 : UInt8)]
+
+def vectorDim2Depth4Identity : List UInt8 := [(0xA5 : UInt8)]
+
+def vectorDim2Depth4Address : List UInt8 := [(0xA5 : UInt8)]
+
+def vectorDim3Depth2Identity : List UInt8 := [(0xA5 : UInt8)]
+
+def vectorDim3Depth2Address : List UInt8 := [(0xA4 : UInt8)]
+
+def vectorDim4Depth2Identity : List UInt8 := [(0x3C : UInt8)]
+
+def vectorDim4Depth2Address : List UInt8 := [(0x3C : UInt8)]
+
+def vectorRootIdentity : List UInt8 := [(0xFF : UInt8)]
+
+def vectorRootAddress : List UInt8 := []
+
+def malformedParentAddressBits : List Bool := [true, false, true, false]
+
+def malformedParentClaim : List Bool := [true, true, true]
+
+def malformedDimensionZero : Bool := rejectDimension 0
+
+def malformedDimensionFive : Bool := rejectDimension 5
+
+def malformedBitLengthThree : Bool := rejectBitLength 2 3
+
+def malformedEmptyIdentity : Bool := rejectIdentityTooShort 1 8 []
+
+def malformedNonzeroPadding : Bool :=
+  rejectNonzeroPadding [(0xA5 : UInt8)] 6
+
+def malformedDepthZeroNonempty : Bool :=
+  rejectDepthZeroNonempty 0 [(0x00 : UInt8)]
+
+def malformedParentBits : Bool :=
+  rejectParentMismatch malformedParentAddressBits malformedParentClaim 1
+
+def vector4Axis3Level0 : Option Bool :=
+  match takeBits vectorDim4Depth2Identity 8 with
+  | some bits => addressGroupBit bits 4 0 3
+  | none => none
+
+def vector4Axis3Level1 : Option Bool :=
+  match takeBits vectorDim4Depth2Identity 8 with
+  | some bits => addressGroupBit bits 4 1 3
+  | none => none
+
+/-- Clause 4.5. Spatial placement. Cite 0021 for object identity only. -/
 def slixSpecNumber : Nat := 21
 
 def slixSpecFileName : String := "0021_Slix.md"
@@ -242,6 +393,104 @@ def clause45SlixStoreAndDerivationLayouts : Prop :=
     restates0021Must = false ∧
     conformingSlixClaimed = false
 
+def ownsSpatialPlacement : Bool := true
+
+def ownsAlignment : Bool := true
+
+def ownsAddressMapping : Bool := true
+
+def ownsInvalidSpatialInput : Bool := true
+
+def ownsHashMust : Bool := false
+
+def ownsBaoMust : Bool := false
+
+def ownsCarbonadoIntegrationMust : Bool := false
+
+def ownsDerivationRecordFields : Bool := false
+
+def ownsStoreObjectVersionField : Bool := false
+
+def cites0021ForObjectIdentityOnly : Bool := true
+
+def storeObjectsOccupyRegions : Bool := true
+
+def derivationGraphsOccupyRegions : Bool := true
+
+def fourDimensionalPlacementUsesAxis3 : Bool := true
+
+def placementAddressBytesLocked : Bool := true
+
+def spatialAddressDefinesIdentity : Bool := false
+
+def publishedHashBytes : Option (List UInt8) := none
+
+def publishedBaoParameters : Option Nat := none
+
+def publishedRoundTripCount : Nat := 5
+
+def publishedMalformedCount : Nat := 7
+
+def clause45SpatialOk : Bool :=
+  ownsSpatialPlacement &&
+    ownsAlignment &&
+    ownsAddressMapping &&
+    ownsInvalidSpatialInput &&
+    !ownsHashMust &&
+    !ownsBaoMust &&
+    !ownsCarbonadoIntegrationMust &&
+    !ownsDerivationRecordFields &&
+    !ownsStoreObjectVersionField &&
+    cites0021ForObjectIdentityOnly &&
+    storeObjectsOccupyRegions &&
+    derivationGraphsOccupyRegions &&
+    fourDimensionalPlacementUsesAxis3 &&
+    placementAddressBytesLocked &&
+    !spatialAddressDefinesIdentity &&
+    publishedHashBytes == (none : Option (List UInt8)) &&
+    publishedBaoParameters == (none : Option Nat) &&
+    !conformingEncoderClaimed &&
+    !restates0021Must &&
+    mapIdentityToAddress 1 8 vectorDim1Depth8Identity ==
+      some vectorDim1Depth8Address &&
+    mapIdentityToAddress 2 4 vectorDim2Depth4Identity ==
+      some vectorDim2Depth4Address &&
+    mapIdentityToAddress 3 2 vectorDim3Depth2Identity ==
+      some vectorDim3Depth2Address &&
+    mapIdentityToAddress 4 2 vectorDim4Depth2Identity ==
+      some vectorDim4Depth2Address &&
+    mapIdentityToAddress 1 0 vectorRootIdentity == some vectorRootAddress &&
+    roundTripAddress vectorDim1Depth8Address 8 == some vectorDim1Depth8Address &&
+    roundTripAddress vectorDim2Depth4Address 8 == some vectorDim2Depth4Address &&
+    roundTripAddress vectorDim3Depth2Address 6 == some vectorDim3Depth2Address &&
+    roundTripAddress vectorDim4Depth2Address 8 == some vectorDim4Depth2Address &&
+    roundTripAddress vectorRootAddress 0 == some vectorRootAddress &&
+    roundTripAddress vectorDim3Depth2Identity 6 == none &&
+    addressAligned 1 8 vectorDim1Depth8Address &&
+    addressAligned 2 4 vectorDim2Depth4Address &&
+    addressAligned 3 2 vectorDim3Depth2Address &&
+    addressAligned 4 2 vectorDim4Depth2Address &&
+    addressAligned 1 0 vectorRootAddress &&
+    !addressAligned 3 2 vectorDim3Depth2Identity &&
+    malformedDimensionZero &&
+    malformedDimensionFive &&
+    malformedBitLengthThree &&
+    malformedEmptyIdentity &&
+    malformedNonzeroPadding &&
+    malformedDepthZeroNonempty &&
+    malformedParentBits &&
+    !rejectDimension 1 &&
+    !rejectParentMismatch malformedParentAddressBits [true, false, true] 1 &&
+    vector4Axis3Level0 == some true &&
+    vector4Axis3Level1 == some false &&
+    storedAddressByteCount 1 8 == 1 &&
+    storedAddressByteCount 3 2 == 1 &&
+    storedAddressByteCount 1 0 == 0 &&
+    publishedRoundTripCount == 5 &&
+    publishedMalformedCount == 7 &&
+    mapIdentityToAddress 5 1 vectorRootIdentity == none &&
+    mapIdentityToAddress 1 8 [] == none
+
 def clause45Holds : Bool :=
   slixSpecNumber == 21 &&
     slixSpecFileName == "0021_Slix.md" &&
@@ -249,7 +498,8 @@ def clause45Holds : Bool :=
     storeLayoutUsesThisEncoding &&
     derivationLayoutUsesThisEncoding &&
     !restates0021Must &&
-    !conformingSlixClaimed
+    !conformingSlixClaimed &&
+    clause45SpatialOk
 
 /--
   Clause 4.6. Cite 0018_Surmount_App.md and
@@ -424,6 +674,7 @@ def requiredConformance : Prop :=
     clause43OctreeVolumesInThreeDimensions ∧
     clause44SpacetimeAndVersionedHierarchies ∧
     clause45SlixStoreAndDerivationLayouts ∧
+    clause45SpatialOk = true ∧
     clause46NestedSquareGraphsTiledPtyAndTechDag ∧
     specIdentity ∧
     thisRepoSeparates ∧
@@ -437,6 +688,7 @@ def requiredConformanceHolds : Bool :=
     clause43Holds &&
     clause44Holds &&
     clause45Holds &&
+    clause45SpatialOk &&
     clause46Holds &&
     draconianSpatialSpecNumber == 22 &&
     specNumber == 22 &&

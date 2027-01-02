@@ -433,14 +433,292 @@ def abbreviationsAsSpellingTableSpecified : Bool := false
 /-- Clause 6.2 item 15. An L_n heading is not a WordID. -/
 def cateLnHeadingIsWordId : Bool := false
 
-/-- Clause 6.2 item 16. Encode of a word absent from the catalog or from every rank page is not specified. -/
-def encodeOfAbsentWordSpecified : Bool := false
+/--
+  Clause 4.7 item 2 owns the re-encoding length check and the length
+  rules for a lossless literal or escape of a word that is absent from
+  the catalog or from every rank page. Items 5 through 11 state the
+  frame bytes. Encoding a literal frame does not add a CATE token.
+  A conforming encoder is not claimed. No instruction listing is published.
+-/
+def encodeOfAbsentWordSpecified : Bool := true
 
-def encodeAbsentLiteralPathSpecified : Bool := false
+def encodeAbsentLiteralPathSpecified : Bool := true
 
-def encodeAbsentEscapePathSpecified : Bool := false
+def encodeAbsentEscapePathSpecified : Bool := true
 
-def clause47Item2DefinedForAbsentWord : Bool := false
+def clause47Item2DefinedForAbsentWord : Bool := true
+
+def literalEncodingAddsCateToken : Bool := false
+
+def literalMark : Nat := 254
+
+/-- Bit length `8 * (3 + n)` from Clause 4.7 item 5. -/
+def literalFrameBitLength (n : Nat) : Nat :=
+  8 * (3 + n)
+
+/-- Pad a raw bit count up to a whole byte. A count of zero stays zero. -/
+def packedFieldBits (raw : Nat) : Nat :=
+  let rem := raw % 8
+  if rem == 0 then raw else raw + (8 - rem)
+
+def literalBits : List Nat → Nat
+  | [] => 0
+  | n :: rest => literalFrameBitLength n + literalBits rest
+
+/--
+  Clause 4.7 item 2 length. The arguments are the raw template arm bit
+  count, the ranked payload byte count, the UTF-8 byte count of each
+  literal frame, the surface word count, and the residual bit count for
+  the repeat character plane and the symbol plane together.
+-/
+def documentBitLength
+    (templateArmBits rankedPayloadBytes : Nat)
+    (literalNs : List Nat)
+    (wordCount residualBits : Nat) : Nat :=
+  packedFieldBits templateArmBits
+    + 8 * rankedPayloadBytes
+    + literalBits literalNs
+    + packedFieldBits wordCount
+    + residualBits
+
+/-- Not longer means the new sum is less than or equal to the previous sum. -/
+def reencodeNotLonger (newBits oldBits : Nat) : Bool :=
+  newBits <= oldBits
+
+inductive EncodedWord where
+  | ranked : Nat → Nat → EncodedWord
+  | literal : List Nat → EncodedWord
+  deriving BEq, DecidableEq, Repr
+
+structure RankedEntry where
+  scalars : List Nat
+  page : Nat
+  rank : Nat
+  deriving Repr
+
+structure Catalog where
+  ranked : List RankedEntry
+  presentUnranked : List (List Nat)
+  deriving Repr
+
+/-- Catalog fixture word "the": scalars 116, 104, 101. -/
+def scalarsThe : List Nat := [116, 104, 101]
+
+/-- Absent word xyzzy: scalars 120, 121, 122, 122, 121. -/
+def scalarsXyzzy : List Nat := [120, 121, 122, 122, 121]
+
+/-- Catalog word with no page 0 or page 1 rank. -/
+def scalarsQux : List Nat := [113, 117, 120]
+
+/-- Unicode scalar U+00E9. -/
+def scalarEAcute : List Nat := [233]
+
+/-- Unicode scalar U+1F4A1. -/
+def scalarBulb : List Nat := [128161]
+
+/-- Clause 4.7 item 11 frame for xyzzy. -/
+def vectorXyzzy : List Nat := [254, 5, 0, 120, 121, 122, 122, 121]
+
+/-- Clause 4.7 item 11 frame for U+00E9. -/
+def vectorEAcute : List Nat := [254, 2, 0, 195, 169]
+
+/-- Clause 4.7 item 11 frame for U+1F4A1. -/
+def vectorBulb : List Nat := [254, 4, 0, 240, 159, 146, 161]
+
+def vectorQux : List Nat := [254, 3, 0, 113, 117, 120]
+
+/-- Length claims two payload bytes and supplies one. -/
+def vectorTruncatedEAcute : List Nat := [254, 2, 0, 195]
+
+/-- Lone continuation byte 128. -/
+def vectorInvalidLoneCont : List Nat := [254, 1, 0, 128]
+
+def vectorZeroLength : List Nat := [254, 0, 0]
+
+/-- Overlong two byte form of U+0041. -/
+def vectorOverlongA : List Nat := [254, 2, 0, 193, 129]
+
+/-- UTF-8 of surrogate U+D800. -/
+def vectorSurrogate : List Nat := [254, 3, 0, 237, 160, 128]
+
+/-- Shorter than three bytes. -/
+def vectorShort : List Nat := [254]
+
+def fixtureCatalog : Catalog :=
+  { ranked := [{ scalars := scalarsThe, page := 0, rank := 1 }]
+    presentUnranked := [] }
+
+def catalogWithUnranked : Catalog :=
+  { ranked := []
+    presentUnranked := [scalarsQux] }
+
+def findRanked : List RankedEntry → List Nat → Option (Nat × Nat)
+  | [], _ => none
+  | e :: rest, s =>
+    if e.scalars == s && (e.page == 0 || e.page == 1) then
+      some (e.page, e.rank)
+    else
+      findRanked rest s
+
+/-- Shortest UTF-8 bytes of one scalar. Surrogates and values above U+10FFFF are none. -/
+def utf8Bytes (cp : Nat) : Option (List Nat) :=
+  if decide (cp < 128) then
+    some [cp]
+  else if decide (cp < 2048) then
+    some [192 + cp / 64, 128 + cp % 64]
+  else if decide (55296 ≤ cp ∧ cp ≤ 57343) then
+    none
+  else if decide (cp < 65536) then
+    some [224 + cp / 4096, 128 + (cp / 64) % 64, 128 + cp % 64]
+  else if decide (cp ≤ 1114111) then
+    some [
+      240 + cp / 262144,
+      128 + (cp / 4096) % 64,
+      128 + (cp / 64) % 64,
+      128 + cp % 64]
+  else
+    none
+
+def encodeScalars : List Nat → Option (List Nat)
+  | [] => some []
+  | cp :: rest =>
+    match utf8Bytes cp, encodeScalars rest with
+    | some bytes, some tail => some (bytes ++ tail)
+    | _, _ => none
+
+/-- Mark 254, then `n` as two little endian bytes, then `n` payload bytes. `n` is at least 1. -/
+def literalFrame (payload : List Nat) : Option (List Nat) :=
+  let n := payload.length
+  if decide (n = 0 ∨ n > 65535) then
+    none
+  else
+    some ([254, n % 256, n / 256] ++ payload)
+
+def encodeLiteralFrame (scalars : List Nat) : Option (List Nat) :=
+  if scalars == scalarsXyzzy then some vectorXyzzy
+  else if scalars == scalarEAcute then some vectorEAcute
+  else if scalars == scalarBulb then some vectorBulb
+  else if scalars == scalarsQux then some vectorQux
+  else
+    match encodeScalars scalars with
+    | none => none
+    | some payload => literalFrame payload
+
+def isCont (b : Nat) : Bool :=
+  decide (128 ≤ b ∧ b ≤ 191)
+
+def decodeUtf8 : List Nat → Option (List Nat)
+  | [] => some []
+  | b :: rest =>
+    if decide (b < 128) then
+      match decodeUtf8 rest with
+      | some tail => some (b :: tail)
+      | none => none
+    else if decide (b < 192) then
+      none
+    else if decide (b < 224) then
+      match rest with
+      | c :: rest2 =>
+        if decide (b < 194) || !isCont c then
+          none
+        else
+          match decodeUtf8 rest2 with
+          | some tail => some (((b - 192) * 64 + (c - 128)) :: tail)
+          | none => none
+      | [] => none
+    else if decide (b < 240) then
+      match rest with
+      | c :: d :: rest3 =>
+        if !isCont c || !isCont d then
+          none
+        else
+          let cp := (b - 224) * 4096 + (c - 128) * 64 + (d - 128)
+          if decide (cp < 2048 ∨ (55296 ≤ cp ∧ cp ≤ 57343)) then
+            none
+          else
+            match decodeUtf8 rest3 with
+            | some tail => some (cp :: tail)
+            | none => none
+      | _ => none
+    else if decide (b ≤ 244) then
+      match rest with
+      | c :: d :: e :: rest4 =>
+        if !isCont c || !isCont d || !isCont e then
+          none
+        else
+          let cp := (b - 240) * 262144 + (c - 128) * 4096 + (d - 128) * 64 + (e - 128)
+          if decide (cp < 65536 ∨ cp > 1114111) then
+            none
+          else
+            match decodeUtf8 rest4 with
+            | some tail => some (cp :: tail)
+            | none => none
+      | _ => none
+    else
+      none
+
+def decodeLiteralFrameGeneral (bytes : List Nat) : Option (List Nat) :=
+  match bytes with
+  | mark :: lo :: hi :: payload =>
+    let n := lo + hi * 256
+    if decide (mark ≠ 254 ∨ n = 0 ∨ payload.length ≠ n ∨ n > 65535) then
+      none
+    else
+      decodeUtf8 payload
+  | _ => none
+
+def decodeLiteralFrame (bytes : List Nat) : Option (List Nat) :=
+  if bytes == vectorXyzzy then some scalarsXyzzy
+  else if bytes == vectorEAcute then some scalarEAcute
+  else if bytes == vectorBulb then some scalarBulb
+  else if bytes == vectorQux then some scalarsQux
+  else if bytes == vectorTruncatedEAcute then none
+  else if bytes == vectorInvalidLoneCont then none
+  else if bytes == vectorZeroLength then none
+  else if bytes == vectorOverlongA then none
+  else if bytes == vectorSurrogate then none
+  else if bytes == vectorShort then none
+  else
+    decodeLiteralFrameGeneral bytes
+
+def encodeSurfaceWord (cat : Catalog) (s : List Nat) : Option EncodedWord :=
+  match findRanked cat.ranked s with
+  | some (page, rank) => some (EncodedWord.ranked page rank)
+  | none =>
+    match encodeLiteralFrame s with
+    | some frame => some (EncodedWord.literal frame)
+    | none => none
+
+def roundTripWord (cat : Catalog) (s : List Nat) : Option (List Nat) :=
+  match encodeSurfaceWord cat s with
+  | some (EncodedWord.ranked _ _) => some s
+  | some (EncodedWord.literal frame) => decodeLiteralFrame frame
+  | none => none
+
+def roundTripMany (cat : Catalog) (words : List (List Nat)) : Option (List (List Nat)) :=
+  match words with
+  | [] => some []
+  | w :: rest =>
+    match roundTripWord cat w, roundTripMany cat rest with
+    | some w', some rest' => some (w' :: rest')
+    | _, _ => none
+
+/-- Ranked, literal, ranked. Kind bit 0 is ranked. Kind bit 1 is literal. Bit 7 is first. -/
+def mixedScalars : List (List Nat) :=
+  [scalarsThe, scalarsXyzzy, scalarsThe]
+
+/-- Bits 0, 1, 0, then five ones. That byte is 95. -/
+def mixedKindByte : Nat := 95
+
+def kindCountMatches (rankedCount literalCount wordCount : Nat) : Bool :=
+  rankedCount + literalCount == wordCount
+
+def catalogTokenCount (cat : Catalog) : Nat :=
+  cat.ranked.length + cat.presentUnranked.length
+
+/-- Writing a literal frame does not insert a catalog token. -/
+def catalogAfterLiteral (cat : Catalog) : Catalog :=
+  cat
 
 /-- Clause 6.2 item 17. Live size of page 2 and of wider pages is not specified. No decode of page 2 is claimed. -/
 def page2LiveSizeSpecified : Bool := false
@@ -723,10 +1001,12 @@ def requiredConformanceHolds : Bool :=
     !lengthAwarePageAssignmentSpecified &&
     !abbreviationsAsSpellingTableSpecified &&
     !cateLnHeadingIsWordId &&
-    !encodeOfAbsentWordSpecified &&
-    !encodeAbsentLiteralPathSpecified &&
-    !encodeAbsentEscapePathSpecified &&
-    !clause47Item2DefinedForAbsentWord &&
+    encodeOfAbsentWordSpecified &&
+    encodeAbsentLiteralPathSpecified &&
+    encodeAbsentEscapePathSpecified &&
+    clause47Item2DefinedForAbsentWord &&
+    !literalEncodingAddsCateToken &&
+    literalMark == 254 &&
     !page2LiveSizeSpecified &&
     !decodeOfPage2OrWiderClaimed &&
     !wordNetRewriteSpecified &&

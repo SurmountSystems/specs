@@ -279,7 +279,20 @@ def runCases : List Case :=
     expectTrue "http URL dest does not fail cited dest honesty"
       (let remote : List (String × String) :=
         [ ("0000_spec.md", "see [x](https://example.com/foo).\n") ]
-      citedRequiredPresent remote)
+      citedRequiredPresent remote),
+    expectTrue "upstream vendor markdown inside a ref pin does not fail cited dest honesty"
+      (let vendorDoc : List (String × String) :=
+        [ ("ref/fastflowlm/docs/docs/instructions/server/openapi.md",
+            "see [caps](../model_capabilities/).\n") ]
+      citedRequiredPresent vendorDoc),
+    expectFalse "ref/README.md citing a missing ref pin fails honesty"
+      (let missingFromRefReadme : List (String × String) :=
+        [ ("ref/README.md", "see [missing](absent-pin/SOURCE.md).\n") ]
+      citedRequiredPresent missingFromRefReadme),
+    expectFalse "SOURCE.md citing a missing ref pin fails honesty"
+      (let missingFromSource : List (String × String) :=
+        [ ("ref/rfc2119/SOURCE.md", "see [missing](../absent-pin/doc.txt).\n") ]
+      citedRequiredPresent missingFromSource)
   ]
 
 def main (_args : List String) : IO UInt32 := do

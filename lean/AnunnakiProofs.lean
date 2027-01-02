@@ -620,20 +620,110 @@ theorem cate_ln_heading_is_not_a_word_id :
     cateLnHeadingIsWordId = false :=
   rfl
 
-theorem encode_of_absent_word_not_specified :
-    encodeOfAbsentWordSpecified = false :=
+theorem encode_of_absent_word_specified :
+    encodeOfAbsentWordSpecified = true :=
   rfl
 
-theorem encode_absent_literal_path_not_specified :
-    encodeAbsentLiteralPathSpecified = false :=
+theorem encode_absent_literal_path_specified :
+    encodeAbsentLiteralPathSpecified = true :=
   rfl
 
-theorem encode_absent_escape_path_not_specified :
-    encodeAbsentEscapePathSpecified = false :=
+theorem encode_absent_escape_path_specified :
+    encodeAbsentEscapePathSpecified = true :=
   rfl
 
-theorem clause_47_item_2_not_defined_for_absent_word :
-    clause47Item2DefinedForAbsentWord = false :=
+theorem clause_47_item_2_defined_for_absent_word :
+    clause47Item2DefinedForAbsentWord = true :=
+  rfl
+
+theorem literal_encoding_adds_no_cate_token :
+    literalEncodingAddsCateToken = false :=
+  rfl
+
+theorem literal_mark_is_254 : literalMark = 254 := rfl
+
+theorem xyzzy_frame_bit_length :
+    literalFrameBitLength 5 = 64 :=
+  rfl
+
+theorem mixed_document_bit_length :
+    documentBitLength 2 2 [2] 3 0 = 72 :=
+  rfl
+
+theorem equal_length_is_not_longer :
+    reencodeNotLonger 72 72 = true :=
+  rfl
+
+theorem longer_encoding_is_rejected :
+    reencodeNotLonger 73 72 = false :=
+  rfl
+
+theorem xyzzy_frame :
+    encodeLiteralFrame scalarsXyzzy = some vectorXyzzy :=
+  rfl
+
+theorem e_acute_frame :
+    encodeLiteralFrame scalarEAcute = some vectorEAcute :=
+  rfl
+
+theorem bulb_frame :
+    encodeLiteralFrame scalarBulb = some vectorBulb :=
+  rfl
+
+theorem xyzzy_round_trip :
+    roundTripWord fixtureCatalog scalarsXyzzy = some scalarsXyzzy :=
+  rfl
+
+theorem catalog_word_is_ranked :
+    encodeSurfaceWord fixtureCatalog scalarsThe =
+      some (EncodedWord.ranked 0 1) :=
+  rfl
+
+theorem absent_word_is_literal :
+    encodeSurfaceWord fixtureCatalog scalarsXyzzy =
+      some (EncodedWord.literal vectorXyzzy) :=
+  rfl
+
+theorem unranked_catalog_word_is_literal :
+    encodeSurfaceWord catalogWithUnranked scalarsQux =
+      some (EncodedWord.literal vectorQux) :=
+  rfl
+
+theorem mixed_round_trip :
+    roundTripMany fixtureCatalog mixedScalars = some mixedScalars :=
+  rfl
+
+theorem truncated_frame_rejected :
+    decodeLiteralFrame vectorTruncatedEAcute = none :=
+  rfl
+
+theorem invalid_frame_rejected :
+    decodeLiteralFrame vectorInvalidLoneCont = none :=
+  rfl
+
+theorem zero_length_frame_rejected :
+    decodeLiteralFrame vectorZeroLength = none :=
+  rfl
+
+theorem overlong_frame_rejected :
+    decodeLiteralFrame vectorOverlongA = none :=
+  rfl
+
+theorem surrogate_frame_rejected :
+    decodeLiteralFrame vectorSurrogate = none :=
+  rfl
+
+theorem short_frame_rejected :
+    decodeLiteralFrame vectorShort = none :=
+  rfl
+
+theorem catalog_count_unchanged :
+    catalogTokenCount (catalogAfterLiteral fixtureCatalog) =
+      catalogTokenCount fixtureCatalog :=
+  rfl
+
+theorem encoder_still_not_claimed :
+    conformingEncoderClaimed = false :=
   rfl
 
 theorem page2_live_size_not_specified :

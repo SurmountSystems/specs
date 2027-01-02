@@ -353,6 +353,12 @@ def runCases : List Case :=
       SpecRegistry.draconianSpatialSpecNumber 22,
     expectEqNat "Draconian Spatial Encoding module agrees with registry"
       Surmount.draconianSpatialSpecNumber SpecRegistry.draconianSpatialSpecNumber,
+    expectEqNat "Analytical Engine is specification 0023"
+      Surmount.analyticalEngineSpecNumber 23,
+    expectEqNat "registry Analytical Engine is specification 0023"
+      SpecRegistry.analyticalEngineSpecNumber 23,
+    expectEqNat "Analytical Engine module agrees with registry"
+      Surmount.analyticalEngineSpecNumber SpecRegistry.analyticalEngineSpecNumber,
     expectTrue "session bus approve is off by default"
       SessionBusSpec.approveOffByDefault,
     expectTrue "session bus deny is off by default"

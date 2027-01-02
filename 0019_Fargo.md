@@ -8,6 +8,8 @@
 
 This document specifies Fargo, the Surmount cargo fork that enforces registry cooldowns by published time and that elevates a Rust crate into Systems Lean through LLVM IR. The contract covers the `pubtime` cooldown policy, the `FargoLlvm` elevation path, Gates A through F with the letter meanings kept by Systems Lean, the further conjunct `AbiCompat`, and the ownership encoding `BorrowOrOwned`.
 
+This document cites [0021_Slix.md](0021_Slix.md) as the consumer of the Fargo registry cooldown contract, vendored Rust crates, and crates elevated from Rust to Systems Lean through LLVM IR, including mixed Rust and elevated builds. That file is specification 0021. This document does not edit that file. A conforming Slix is not claimed.
+
 This specification is number 0019. The file name is `0019_Fargo.md`. This document is Fargo. Systems Lean as specified in [0002_Systems_Lean.md](0002_Systems_Lean.md) keeps the gate letter meanings and points here.
 
 Versioning of this document SHALL follow [0000_spec.md](0000_spec.md) and Semantic Versioning 2.0.0 (SemVer). The local path for SemVer is `ref/semver`. First publication of this specification is version 0.1.0 dated 20261228. No earlier shipped version of this specification is claimed.
@@ -33,6 +35,7 @@ Concise American Technical English is specified in [0005_CATE.md](0005_CATE.md).
 7. Systems Lean is specified in [0002_Systems_Lean.md](0002_Systems_Lean.md). That document is specification 0002. That document is not this specification. That document keeps the gate letter meanings.
 8. This document does not steal specification numbers [0005](0005_CATE.md) through [0018](0018_Surmount_App.md).
 9. This document SHALL NOT name a builder host or a laptop.
+10. This document cites [0021_Slix.md](0021_Slix.md) in Clause 4.16 as the consumer of the Fargo registry cooldown contract, vendored Rust crates, and crates elevated from Rust to Systems Lean through LLVM IR, including mixed Rust and elevated builds. Clause numbers 4.1 through 4.15 stay.
 
 ### 1.2 Spec and proof (informative)
 
@@ -62,6 +65,7 @@ The numbered markdown is the contract humans read. The specification is also enc
 8. Public Domain Open Source Software remains [0009_PDOSS.md](0009_PDOSS.md). Unlicense remains the license.
 9. Surmount Systems remains [0010_Surmount_Systems.md](0010_Surmount_Systems.md).
 10. Surmount App remains [0018_Surmount_App.md](0018_Surmount_App.md). This document does not steal number 0018.
+11. Slix remains [0021_Slix.md](0021_Slix.md). This document cites that file and does not replace that specification.
 
 ## 2. Normative references
 
@@ -76,6 +80,7 @@ The following documents are indispensable for the application of this specificat
 7. Surmount specification [0008_Formal_Vibefication.md](0008_Formal_Vibefication.md).
 8. Surmount specification [0009_PDOSS.md](0009_PDOSS.md).
 9. Surmount specification [0010_Surmount_Systems.md](0010_Surmount_Systems.md).
+10. Surmount specification [0021_Slix.md](0021_Slix.md).
 
 ## 3. Definitions
 
@@ -92,6 +97,7 @@ The following documents are indispensable for the application of this specificat
 11. `BorrowOrOwned` is either a loan or an owned copy. It is the Fargo name for the Rust standard library `enum` that holds one of those two. `BorrowOrOwned` is not `ObjectCow`. `BorrowOrOwned` is not `PageCow`. `PosixFork` is not `BorrowOrOwned`.
 12. The designated builder means the remote builder a product tree names for the gate in [0007_CI.md](0007_CI.md) Clause 4.1. This specification does not name that host.
 13. The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RECOMMENDED, MAY, and OPTIONAL in this document are to be interpreted as described in RFC 2119.
+14. Slix means the consumer specified in [0021_Slix.md](0021_Slix.md). Slix consumes the Fargo registry cooldown contract, vendored Rust crates, and crates elevated from Rust to Systems Lean through LLVM IR, including mixed Rust and elevated builds. This document does not claim a conforming Slix.
 
 ## 4. Core requirements
 
@@ -254,6 +260,18 @@ This document SHALL NOT name a builder host or a laptop.
 2. This document names no laptop.
 3. The designated builder remains unnamed here.
 
+### 4.16 Slix consumes Fargo surfaces
+
+[0021_Slix.md](0021_Slix.md) is the consumer of the Fargo surfaces named in this clause. This document cites that file. This document does not edit that file. Gates A through F keep the clause numbers already assigned in Clauses 4.4 through 4.9. A conforming Fargo is not claimed. A conforming Slix is not claimed.
+
+1. Specification 0021 consumes the registry cooldown contract in Clause 4.2. A crate version that is still inside the cooldown MUST be refused. That refusal is a Fargo contract. Specification 0021 consumes that refusal and does not replace it.
+2. Specification 0021 consumes vendored Rust crates under the same cooldown. A vendored crate does not become eligible early because it was copied into a tree. Copying a crates.io tree in order to skip the wait still does not conform (Clause 4.2).
+3. Specification 0021 consumes crates elevated from Rust to Systems Lean through LLVM IR under Clause 4.3. That elevation is not claimed implemented.
+4. Specification 0021 consumes a build that mixes Rust crates with crates elevated through LLVM IR. The cooldown refusal in item 1 applies to each Rust crate in that mix.
+5. This clause does not assign number 0019 to the Carbonado Network Protocol. Carbonado has no assigned number.
+6. This clause does not reopen Gates A through F. Gate D remains `LayoutCompat`. Gate E remains `VTableCompat`. Gate F remains product clean emit.
+7. This document does not edit `0021_Slix.md`. The cite of this specification inside that file is not written here.
+
 ## 5. Conformance
 
 A product MAY claim conformance to this specification only if it meets every MUST and SHALL clause in this document. This repository does not claim a conforming Fargo.
@@ -278,6 +296,7 @@ Required conformance to this specification holds if and only if every item in th
 16. Numbered markdown remains the contract humans read. Lean spec encodings and their proofs stay in separate modules (Clause 1.2).
 17. A conforming Fargo is not claimed (Clause 1).
 18. This document names no builder host and no laptop (Clause 4.15).
+19. Specification 0021 consumes the Fargo registry cooldown contract, vendored Rust crates, and crates elevated from Rust to Systems Lean through LLVM IR, including mixed Rust and elevated builds, and a crate version still inside the cooldown is refused (Clause 4.16).
 
 This markdown file is not itself a running Fargo.
 
@@ -307,6 +326,7 @@ This section is normative for residual honesty of this document. Silence about a
 16. Postcard is a Form 1 pin at `ref/postcard` (tag `postcard/v1.2.0`, lightweight commit `f02e1047fb7fcab023000aa63ffca06fea44836e`). This document does not own adding that pin.
 17. This document does not say that a named product never started.
 18. [0002_Systems_Lean.md](0002_Systems_Lean.md) points at `0019_Fargo.md`. A conforming Fargo is still not claimed.
+19. This document cites [0021_Slix.md](0021_Slix.md) and does not edit that file. A conforming Slix is not claimed. A conforming Fargo is not claimed. The cite of this specification inside that file is not written here.
 
 ### 6.2 Out of scope
 
@@ -315,6 +335,7 @@ This section is normative for residual honesty of this document. Silence about a
 3. Opcode names are out of scope. This document does not invent them.
 4. CompactSize proofs remain Form 1 `ref/btc-verified`. This document does not edit that pin.
 5. A Unix file lock on a builder wait path is out of scope for this specification.
+6. Store objects, derivation records, and an operating system image remain [0021_Slix.md](0021_Slix.md). This document cites the Fargo surfaces that specification consumes and does not copy those sentences.
 
 ## 7. Changelog
 
@@ -323,6 +344,10 @@ This section is normative for residual honesty of this document. Silence about a
 First encoding of specification 0019 with file name `0019_Fargo.md`. Records the `pubtime` supply chain cooldown policy, `FargoLlvm` elevation of a Rust crate through LLVM IR, Gates A through F with Gate D as `LayoutCompat`, Gate E as `VTableCompat`, and Gate F as product clean emit, the further conjunct `AbiCompat`, and linear `BorrowOrOwned`. A conforming Fargo is not claimed.
 
 No prior public release of this specification exists.
+
+### 0.1.0 - 20261230
+
+Additive cite dated 20261230. This document cites [0021_Slix.md](0021_Slix.md) as the consumer of the Fargo registry cooldown contract, vendored Rust crates, and crates elevated from Rust to Systems Lean through LLVM IR, including mixed Rust and elevated builds. Clause numbers 4.1 through 4.15 stay. A conforming Fargo is not claimed.
 
 ## 8. Copyright
 

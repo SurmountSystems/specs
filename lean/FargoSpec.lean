@@ -667,6 +667,57 @@ def clause415Holds : Bool :=
     !namesLaptop &&
     designatedBuilderUnnamedHere
 
+/--
+  Clause 4.16. Slix, specification 0021, consumes the Fargo registry
+  cooldown contract, vendored Rust crates, crates elevated from Rust
+  to Systems Lean through LLVM IR, and mixed Rust and elevated builds.
+  This document cites that file and does not edit it. A conforming
+  Fargo is not claimed. A conforming Slix is not claimed.
+-/
+def slixSpecNumber : Nat := 21
+
+def slixSpecFileName : String := "0021_Slix.md"
+
+def fargoCitesSlixAsConsumer : Bool := true
+
+def cooldownRefuseIsFargoContractSlixConsumes : Bool := true
+
+def vendoredRustCratesAreFargoSurfaceSlixConsumes : Bool := true
+
+def elevatedCratesThroughLlvmIrAreFargoSurfaceSlixConsumes : Bool := true
+
+def mixedRustAndElevatedBuildsAreFargoSurfaceSlixConsumes : Bool := true
+
+def thisDocumentEdits0021 : Bool := false
+
+def conformingSlixClaimed : Bool := false
+
+def clause416SlixConsumesFargoSurfaces : Prop :=
+  slixSpecNumber = 21 ∧
+    slixSpecFileName = "0021_Slix.md" ∧
+    fargoCitesSlixAsConsumer = true ∧
+    cooldownRefuseIsFargoContractSlixConsumes = true ∧
+    vendoredRustCratesAreFargoSurfaceSlixConsumes = true ∧
+    elevatedCratesThroughLlvmIrAreFargoSurfaceSlixConsumes = true ∧
+    mixedRustAndElevatedBuildsAreFargoSurfaceSlixConsumes = true ∧
+    thisDocumentEdits0021 = false ∧
+    conformingFargoClaimed = false ∧
+    conformingSlixClaimed = false ∧
+    assigns0019ToCarbonado = false
+
+def clause416Holds : Bool :=
+  slixSpecNumber == 21 &&
+    slixSpecFileName == "0021_Slix.md" &&
+    fargoCitesSlixAsConsumer &&
+    cooldownRefuseIsFargoContractSlixConsumes &&
+    vendoredRustCratesAreFargoSurfaceSlixConsumes &&
+    elevatedCratesThroughLlvmIrAreFargoSurfaceSlixConsumes &&
+    mixedRustAndElevatedBuildsAreFargoSurfaceSlixConsumes &&
+    !thisDocumentEdits0021 &&
+    !conformingFargoClaimed &&
+    !conformingSlixClaimed &&
+    !assigns0019ToCarbonado
+
 def frozenLettersAThroughF : Prop :=
   frozenGateLetters = ["A", "B", "C", "D", "E", "F"] ∧
     frozenLettersMustNotBeReassigned = true ∧
@@ -818,6 +869,7 @@ def requiredConformance : Prop :=
     clause413CorrespondenceBeforeIsomorphism ∧
     clause414NamedGateCite ∧
     clause415HostLock ∧
+    clause416SlixConsumesFargoSurfaces ∧
     frozenLettersAThroughF ∧
     specIdentity ∧
     thisRepoSeparates ∧
@@ -840,6 +892,7 @@ def requiredConformanceHolds : Bool :=
     clause413Holds &&
     clause414Holds &&
     clause415Holds &&
+    clause416Holds &&
     frozenLettersHolds &&
     fargoSpecNumber == 19 &&
     specNumber == 19 &&

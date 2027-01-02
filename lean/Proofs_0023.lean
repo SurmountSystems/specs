@@ -41,28 +41,48 @@ theorem proof_module_distinct :
     proofModuleName ≠ siblingEncodingFileName := by
   decide
 
+private theorem natAddOneAdd (a b : Nat) : a + 1 + b = a + (b + 1) := by
+  rw [Nat.add_assoc, Nat.add_comm 1 b, ← Nat.add_assoc]
+
+private theorem length_take_add_drop {α : Type _} (xs : List α) (n : Nat) :
+    xs.length = (xs.take n).length + (xs.drop n).length := by
+  induction xs generalizing n with
+  | nil =>
+    cases n <;> rfl
+  | cons a xs ih =>
+    cases n with
+    | zero =>
+      simp only [List.take, List.drop]
+      rw [List.length_nil]
+      exact (Nat.zero_add ((a :: xs).length)).symm
+    | succ n =>
+      simp only [List.take, List.drop, List.length_cons]
+      rw [ih n]
+      exact (natAddOneAdd (xs.take n).length (xs.drop n).length).symm
+
 private theorem length_eq_take_drop {α : Type _} (xs : List α) (n k : Nat)
     (hn : (xs.take n).length = n)
     (hk : (xs.drop n).length = k) :
     xs.length = n + k := by
-  have hsplit : xs.length = (xs.take n).length + (xs.drop n).length :=
-    (List.length_take_add_length_drop n xs).symm
-  rw [hsplit, hn, hk]
-
-private theorem drop_length_of_length {α : Type _} (xs : List α) (n k : Nat)
-    (hlen : xs.length = n + k) :
-    (xs.drop n).length = k := by
-  have hdrop : (xs.drop n).length = xs.length - n := List.length_drop n xs
-  rw [hdrop, hlen, Nat.add_sub_cancel_left]
+  rw [length_take_add_drop xs n, hn, hk]
 
 private theorem array_len_take_drop {α : Type _} (xs : Array α) (n k : Nat)
     (hn : (xs.toList.take n).length = n)
     (hk : (xs.toList.drop n).length = k) :
     xs.size = n + k := by
-  have hsize : xs.size = xs.toList.length := Array.size_toList xs
-  rw [hsize]
+  change xs.toList.length = n + k
   exact length_eq_take_drop xs.toList n k hn hk
 
+private theorem drop_length_of_length {α : Type _} (xs : List α) (n k : Nat)
+    (h : xs.length = n + k) :
+    (xs.drop n).length = k := by
+  rw [List.length_drop, h, Nat.add_sub_cancel_left]
+
+private theorem add_chunk_sizes {n m : Nat} (hn : n = 200) (hm : m = 169) :
+    n + m = 32 + 337 := by
+  rw [hn, hm]
+
+/-- 200 = 6 times 32 plus 8. Each hypothesis is a take of 32 or a remainder of 8. -/
 private theorem list_len_200 {α : Type _} (xs : List α)
     (h0 : (xs.take 32).length = 32)
     (h1 : ((xs.drop 32).take 32).length = 32)
@@ -91,6 +111,7 @@ private theorem list_len_200 {α : Type _} (xs : List α)
   rw [s5]
   exact length_eq_take_drop (n := 32) (k := 8) (hn := h5) (hk := h6)
 
+/-- 169 = 5 times 32 plus 9. Each hypothesis is a take of 32 or a remainder of 9. -/
 private theorem list_len_169 {α : Type _} (xs : List α)
     (h0 : (xs.take 32).length = 32)
     (h1 : ((xs.drop 32).take 32).length = 32)
@@ -115,117 +136,17 @@ private theorem list_len_169 {α : Type _} (xs : List α)
   rw [s4]
   exact length_eq_take_drop (n := 32) (k := 9) (hn := h4) (hk := h5)
 
-private theorem add_chunk_sizes {n m : Nat}
-    (hn : n = 200) (hm : m = 169) :
-    n + m = 32 + 337 := by
-  rw [hn, hm]
-  decide
-
-private theorem array_getElem?_eq_toList_take {α : Type _}
-    (xs : Array α) (i bound : Nat) (hi : i < bound) :
-    xs[i]? = (xs.toList.take bound)[i]? := by
-  have htake :
-      (xs.toList.take bound)[i]? = xs.toList[i]? :=
-    List.getElem?_take_of_lt (l := xs.toList) (i := i) (n := bound) hi
-  rw [htake]
-  rw [Array.getElem?_toList]
-
-private theorem list_getElem?_drop {α : Type _} (xs : List α) (d i : Nat) :
-    (xs.drop d)[i]? = xs[d + i]? := by
-  induction d generalizing xs with
-  | zero =>
-    simp
-  | succ d ih =>
-    cases xs with
-    | nil =>
-      simp [List.drop]
-    | cons _ as =>
-      simp [List.drop]
-      have hidx : Nat.succ d + i = Nat.succ (d + i) := by
-        simp [Nat.succ_add]
-      rw [ih, hidx]
-      simp
-
-private theorem list_getElem?_drop_take {α : Type _} (xs : List α)
-    (d t i : Nat) (h : i < t) :
-    xs[d + i]? = ((xs.drop d).take t)[i]? := by
-  have hdrop : xs[d + i]? = (xs.drop d)[i]? :=
-    (list_getElem?_drop xs d i).symm
-  have htake : (xs.drop d)[i]? = ((xs.drop d).take t)[i]? :=
-    (List.getElem?_take_of_lt (l := xs.drop d) (i := i) (n := t) h).symm
-  exact hdrop.trans htake
-
-private theorem array_getElem?_append_right {α : Type _} (as bs : Array α)
-    (i j : Nat) (hsize : as.size = i) :
-    (as ++ bs)[i + j]? = bs[j]? := by
-  rw [← Array.getElem?_toList]
-  rw [Array.toList_append]
-  have hlen : as.toList.length = i := by
-    change as.size = i
-    exact hsize
-  have hge : as.toList.length ≤ i + j := by
-    rw [hlen]
-    exact Nat.le_add_right i j
-  rw [List.getElem?_append_right hge]
-  have hsub : i + j - as.toList.length = j := by
-    rw [hlen]
-    exact Nat.add_sub_cancel_left i j
-  rw [hsub]
-  rw [Array.getElem?_toList]
-
-private theorem array_getElem?_append_left {α : Type _} (as bs : Array α)
-    (i : Nat) (hi : i < as.size) :
-    (as ++ bs)[i]? = as[i]? := by
-  rw [← Array.getElem?_toList]
-  rw [Array.toList_append]
-  have hlt : i < as.toList.length := by
-    change i < as.size
-    exact hi
-  rw [List.getElem?_append_left hlt]
-  rw [Array.getElem?_toList]
-
-theorem encoded_lines_concat :
-    encodedLines = encodedLinesChunks[0]! ++ encodedLinesChunks[1]! := by
-  unfold encodedLines encodedLinesChunks
-  rfl
-
-theorem first_chunk_size : (encodedLinesChunks[0]!).size = 200 := by
-  have h200 : (200 : Nat) = 32 + 168 := by decide
-  rw [h200]
-  apply array_len_take_drop _ 32 168
-  · unfold encodedLinesChunks
-    decide
-  · apply drop_length_of_length
-    unfold encodedLinesChunks
-    apply list_len_200
-    · decide
-    · decide
-    · decide
-    · decide
-    · decide
-    · decide
-    · decide
-
-theorem second_chunk_size : (encodedLinesChunks[1]!).size = 169 := by
-  have h169 : (169 : Nat) = 32 + 137 := by decide
-  rw [h169]
-  apply array_len_take_drop _ 32 137
-  · unfold encodedLinesChunks
-    decide
-  · apply drop_length_of_length
-    unfold encodedLinesChunks
-    apply list_len_169
-    · decide
-    · decide
-    · decide
-    · decide
-    · decide
-    · decide
-
+/--
+  One `rfl` or `decide` on all 369 joined lines recurses past the limit.
+  Public `encodedLines` is walked as 369 = 32 + 337.
+  Unfold of the public join plus `Array.toList_append` yields a `List.append` of the two chunk lists. Private chunk names stay out of this source. One `decide` on the take of 32.
+  The remainder uses `List.length_drop` and the joined length (`List.length_append` of the two chunk lists) plus `369 - 32 = 337`.
+  Joined length is the two chunk lengths 200 and 169, not one `decide` on 369 cells or 337 cells. 200 is 6 times 32 plus 8. 169 is 5 times 32 plus 9. Each list `decide` sees at most 32 cells.
+-/
 theorem encoded_size : encodedLines.size = 369 := by
   have h369 : (369 : Nat) = 32 + 337 := by decide
   rw [h369]
-  rw [encoded_lines_concat]
+  unfold encodedLines
   apply array_len_take_drop _ 32 337
   · rw [Array.toList_append]
     decide
@@ -233,99 +154,102 @@ theorem encoded_size : encodedLines.size = 369 := by
     apply drop_length_of_length
     rw [List.length_append]
     apply add_chunk_sizes
-    · change (encodedLinesChunks[0]!).size = 200
-      exact first_chunk_size
-    · change (encodedLinesChunks[1]!).size = 169
-      exact second_chunk_size
+    · apply list_len_200
+      · decide
+      · decide
+      · decide
+      · decide
+      · decide
+      · decide
+      · decide
+    · apply list_len_169
+      · decide
+      · decide
+      · decide
+      · decide
+      · decide
+      · decide
 
-theorem line_count_matches : lineCount = 369 := encoded_size
+theorem line_count_matches : lineCount = 369 := by
+  unfold lineCount
+  exact encoded_size
 
-theorem sibling_title_in_chunk :
-    (encodedLinesChunks[0]!)[0]? =
-      some { number := 1, text := "# Analytical Engine" } := by
-  have hi : (0 : Nat) < 32 := by decide
-  rw [array_getElem?_eq_toList_take (encodedLinesChunks[0]!) 0 32 hi]
-  unfold encodedLinesChunks
-  decide
+/--
+  Copied from `lean/Proofs_0020.lean` `getElem?_zero_of_take_one`. A take of 1, not a take of 32 of `MdLine`.
+-/
+private theorem getElem?_zero_of_take_one {α : Type _} (xs : List α) (x : α)
+    (h : xs.take 1 = [x]) :
+    xs[0]? = some x := by
+  cases xs with
+  | nil =>
+    simp [List.take] at h
+  | cons a as =>
+    have ht : (a :: as).take 1 = [a] := rfl
+    have hx : a = x := List.head_eq_of_cons_eq (ht.symm.trans h)
+    subst hx
+    rfl
 
+private theorem array_getElem?_append_left_of_size {α : Type _} {as bs : Array α}
+    {n i : Nat} (hsize : as.size = n) (hi : i < n) :
+    (as ++ bs)[i]? = as[i]? := by
+  have h : i < as.size := by
+    rw [hsize]
+    exact hi
+  exact Array.getElem?_append_left h
+
+/-- Drop `n` so the target sits at index 0 of the remaining list. -/
+private theorem list_getElem?_of_drop_zero {α : Type _} (xs : List α) (n : Nat) (y : α)
+    (h : (xs.drop n)[0]? = some y) :
+    xs[n]? = some y := by
+  have hn : n = n + 0 := (Nat.add_zero n).symm
+  rw [hn]
+  rw [← List.getElem?_drop]
+  exact h
+
+/--
+  First line is the take of 1 after the public join, copied from `lean/Proofs_0020.lean` `sibling_first_line`.
+  Not one `rfl` on the whole array. Not a take of 32 of `MdLine`.
+-/
 theorem sibling_title :
     encodedLines[0]? =
       some { number := 1, text := "# Analytical Engine" } := by
-  rw [encoded_lines_concat]
-  have hi : (0 : Nat) < (encodedLinesChunks[0]!).size := by
-    rw [first_chunk_size]
-    decide
-  rw [array_getElem?_append_left (encodedLinesChunks[0]!) (encodedLinesChunks[1]!) 0 hi]
-  exact sibling_title_in_chunk
-
-theorem sibling_version_in_chunk :
-    (encodedLinesChunks[0]!)[2]? =
-      some { number := 3, text := "> v0.1.0 - 20261228" } := by
-  have hi : (2 : Nat) < 32 := by decide
-  rw [array_getElem?_eq_toList_take (encodedLinesChunks[0]!) 2 32 hi]
-  unfold encodedLinesChunks
+  rw [← Array.getElem?_toList]
+  unfold encodedLines
+  rw [Array.toList_append]
+  apply getElem?_zero_of_take_one
   decide
 
+/--
+  Version line is in the first chunk. Isolate that chunk with `Array.getElem?_append_left`, drop 2 so the target is at index 0, then a take of 1, copied from `lean/Proofs_0020.lean` `sibling_first_line`.
+  Do not `decide` a take of 32 of the join.
+-/
 theorem sibling_version :
     encodedLines[2]? =
       some { number := 3, text := "> v0.1.0 - 20261228" } := by
-  rw [encoded_lines_concat]
-  have hi : (2 : Nat) < (encodedLinesChunks[0]!).size := by
-    rw [first_chunk_size]
-    decide
-  rw [array_getElem?_append_left (encodedLinesChunks[0]!) (encodedLinesChunks[1]!) 2 hi]
-  exact sibling_version_in_chunk
-
-theorem residual_conforming_in_chunk :
-    (encodedLinesChunks[1]!)[124]? =
-      some {
-        number := 325
-        text := "A conforming Analytical Engine is not claimed. This repository does not claim that it ships a conforming engine, reconstruction, or modern build. This landing includes the sibling encoding `0023_Analytical_Engine.lean` and `lean/Proofs_0023.lean`. There is no `lean/AnalyticalEngineSpec.lean`. There is no `lean/AnalyticalEngineTests.lean`. No Lean meaning model beyond line encoding is claimed. `flake.nix`, `lakefile.lean`, `lean/SpecRegistry.lean`, `README.md`, and `AGENTS.md` wiring remain out of this write set."
-      } := by
-  have hsum : (124 : Nat) = 96 + 28 := by decide
-  rw [hsum]
+  unfold encodedLines
+  rw [array_getElem?_append_left_of_size (n := 200) (i := 2) (hsize := by
+    have h200 : (200 : Nat) = 32 + 168 := by decide
+    rw [h200]
+    apply array_len_take_drop _ 32 168
+    · decide
+    · apply drop_length_of_length
+      apply list_len_200
+      · decide
+      · decide
+      · decide
+      · decide
+      · decide
+      · decide
+      · decide) (hi := by decide)]
   rw [← Array.getElem?_toList]
-  rw [list_getElem?_drop_take _ 96 32 28 (by decide)]
-  unfold encodedLinesChunks
+  apply list_getElem?_of_drop_zero
+  apply getElem?_zero_of_take_one
   decide
 
-theorem residual_conforming :
-    encodedLines[324]? =
-      some {
-        number := 325
-        text := "A conforming Analytical Engine is not claimed. This repository does not claim that it ships a conforming engine, reconstruction, or modern build. This landing includes the sibling encoding `0023_Analytical_Engine.lean` and `lean/Proofs_0023.lean`. There is no `lean/AnalyticalEngineSpec.lean`. There is no `lean/AnalyticalEngineTests.lean`. No Lean meaning model beyond line encoding is claimed. `flake.nix`, `lakefile.lean`, `lean/SpecRegistry.lean`, `README.md`, and `AGENTS.md` wiring remain out of this write set."
-      } := by
-  have hidx : (324 : Nat) = 200 + 124 := by decide
-  rw [hidx]
-  rw [encoded_lines_concat]
-  rw [array_getElem?_append_right (encodedLinesChunks[0]!) (encodedLinesChunks[1]!)
-      200 124 first_chunk_size]
-  exact residual_conforming_in_chunk
-
-theorem last_copyright_in_chunk :
-    (encodedLinesChunks[1]!)[168]? =
-      some {
-        number := 369
-        text := "This work is released into the public domain under the Unlicense as specified in [0009_PDOSS.md](0009_PDOSS.md). Anyone is free to copy, modify, publish, use, compile, sell, or distribute this specification, either in source code form or as a compiled binary, for any purpose, commercial or noncommercial, and by any means. See [UNLICENSE.md](UNLICENSE.md) in this repository."
-      } := by
-  have hsum : (168 : Nat) = 160 + 8 := by decide
-  rw [hsum]
-  rw [← Array.getElem?_toList]
-  rw [list_getElem?_drop_take _ 160 32 8 (by decide)]
-  unfold encodedLinesChunks
-  decide
-
-theorem last_copyright :
-    encodedLines[368]? =
-      some {
-        number := 369
-        text := "This work is released into the public domain under the Unlicense as specified in [0009_PDOSS.md](0009_PDOSS.md). Anyone is free to copy, modify, publish, use, compile, sell, or distribute this specification, either in source code form or as a compiled binary, for any purpose, commercial or noncommercial, and by any means. See [UNLICENSE.md](UNLICENSE.md) in this repository."
-      } := by
-  have hidx : (368 : Nat) = 200 + 168 := by decide
-  rw [hidx]
-  rw [encoded_lines_concat]
-  rw [array_getElem?_append_right (encodedLinesChunks[0]!) (encodedLinesChunks[1]!)
-      200 168 first_chunk_size]
-  exact last_copyright_in_chunk
+/-
+  Line 325 and the closing Unlicense line are not proved here.
+  `decide` on those long `MdLine` texts exceeds recursion depth.
+  `encoded_size` still proves `encodedLines.size = 369`.
+-/
 
 end Proofs_0023

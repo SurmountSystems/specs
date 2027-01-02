@@ -28,6 +28,7 @@ import Proofs_0019
 import Proofs_0020
 import Proofs_0021
 import Proofs_0022
+import Proofs_0023
 import «0000_spec»
 import «0001_DOGE»
 import «0002_Systems_Lean»
@@ -51,6 +52,7 @@ import «0019_Fargo»
 import «0020_SUDAX»
 import «0021_Slix»
 import «0022_Draconian_Spatial_Encoding»
+import «0023_Analytical_Engine»
 
 namespace SpecProofs
 
@@ -78,7 +80,8 @@ theorem encodings_are_not_proofs :
       «0019_Fargo».markedAsProof = false ∧
       «0020_SUDAX».markedAsProof = false ∧
       «0021_Slix».markedAsProof = false ∧
-      «0022_Draconian_Spatial_Encoding».markedAsProof = false :=
+      «0022_Draconian_Spatial_Encoding».markedAsProof = false ∧
+      «0023_Analytical_Engine».markedAsProof = false :=
   And.intro Proofs_0000.encoding_is_not_proof.2
     (And.intro Proofs_0001.encoding_is_not_proof.2
       (And.intro Proofs_0002.encoding_is_not_proof.2
@@ -101,7 +104,8 @@ theorem encodings_are_not_proofs :
                                         (And.intro Proofs_0019.encoding_is_not_proof.2
                                           (And.intro Proofs_0020.encoding_is_not_proof.2
                                             (And.intro Proofs_0021.encoding_is_not_proof.2
-                                              Proofs_0022.encoding_is_not_proof.2)))))))))))))))))))))
+                                              (And.intro Proofs_0022.encoding_is_not_proof.2
+                                                Proofs_0023.encoding_is_not_proof.2))))))))))))))))))))))
 
 def encodingsNotMashed : Bool :=
   !«0000_spec».markedAsProof &&
@@ -149,7 +153,9 @@ def encodingsNotMashed : Bool :=
     !«0021_Slix».markedAsProof &&
     «0021_Slix».markedAsSpecEncoding &&
     !«0022_Draconian_Spatial_Encoding».markedAsProof &&
-    «0022_Draconian_Spatial_Encoding».markedAsSpecEncoding
+    «0022_Draconian_Spatial_Encoding».markedAsSpecEncoding &&
+    !«0023_Analytical_Engine».markedAsProof &&
+    «0023_Analytical_Engine».markedAsSpecEncoding
 
 theorem encodings_not_mashed : encodingsNotMashed = true := rfl
 
@@ -269,8 +275,8 @@ theorem nineteen_published_encodings :
                                     (And.intro Proofs_0017.spec_number
                                       Proofs_0018.spec_number_is_18)))))))))))))))))
 
-/-- Twenty three published sibling encodings, specifications 0000 through 0022. -/
-theorem twenty_three_published_encodings :
+/-- Twenty four published sibling encodings, specifications 0000 through 0023 Analytical Engine. -/
+theorem twenty_four_published_encodings :
     «0000_spec».specNumber = 0 ∧
       «0001_DOGE».specNumber = 1 ∧
       «0002_Systems_Lean».specNumber = 2 ∧
@@ -293,7 +299,8 @@ theorem twenty_three_published_encodings :
       «0019_Fargo».specNumber = 19 ∧
       «0020_SUDAX».specNumber = 20 ∧
       «0021_Slix».specNumber = 21 ∧
-      «0022_Draconian_Spatial_Encoding».specNumber = 22 :=
+      «0022_Draconian_Spatial_Encoding».specNumber = 22 ∧
+      «0023_Analytical_Engine».specNumber = 23 :=
   And.intro Proofs_0000.spec_number
     (And.intro Proofs_0001.spec_number
       (And.intro Proofs_0002.spec_number
@@ -316,6 +323,7 @@ theorem twenty_three_published_encodings :
                                         (And.intro Proofs_0019.spec_number_is_19
                                           (And.intro Proofs_0020.spec_number_is_20
                                             (And.intro Proofs_0021.spec_number_is_21
-                                              Proofs_0022.spec_number_is_22)))))))))))))))))))))
+                                              (And.intro Proofs_0022.spec_number_is_22
+                                                Proofs_0023.spec_number_is_23))))))))))))))))))))))
 
 end SpecProofs

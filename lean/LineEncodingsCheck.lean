@@ -35,6 +35,7 @@ import «0019_Fargo»
 import «0020_SUDAX»
 import «0021_Slix»
 import «0022_Draconian_Spatial_Encoding»
+import «0023_Analytical_Engine»
 
 open LineEncodings
 
@@ -197,7 +198,14 @@ def compiledEncodings : Array EncodedSpec :=
       «0022_Draconian_Spatial_Encoding».proofModuleName
       «0022_Draconian_Spatial_Encoding».markedAsSpecEncoding
       «0022_Draconian_Spatial_Encoding».markedAsProof
-      «0022_Draconian_Spatial_Encoding».encodedLines
+      «0022_Draconian_Spatial_Encoding».encodedLines,
+    ofSpec «0023_Analytical_Engine».specNumber
+      «0023_Analytical_Engine».specFileName
+      «0023_Analytical_Engine».siblingEncodingFileName
+      «0023_Analytical_Engine».proofModuleName
+      «0023_Analytical_Engine».markedAsSpecEncoding
+      «0023_Analytical_Engine».markedAsProof
+      «0023_Analytical_Engine».encodedLines
   ]
 
 def main (args : List String) : IO UInt32 := do

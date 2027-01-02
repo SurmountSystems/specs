@@ -45,9 +45,9 @@ def specFileName : String := "0021_Slix.md"
 
 def productName : String := "Slix"
 
-def specVersion : String := "0.1.0"
+def specVersion : String := "0.2.0"
 
-def specVersionDate : String := "20261228"
+def specVersionDate : String := "20261230"
 
 def specEncodingModuleName : String := "SlixSpec"
 
@@ -118,6 +118,15 @@ def usesDependentTypesOfSystemsLean : Bool := true
 
 def restates0002MultiplicityMust : Bool := false
 
+/-- Clause 4.1. Rust using existing Lix is the first track. That track is not a conforming Slix. -/
+def rustLixFirstTrack : Bool := true
+
+def rustTrackClaimsConformingSlix : Bool := false
+
+def systemsLeanElevationClaimedComplete : Bool := false
+
+def differentialConformanceAgainstPinnedLix : Bool := true
+
 /--
   Clause 4.1. Slix is an implementation of existing Lix in Systems Lean.
   A conforming Slix is not claimed.
@@ -131,7 +140,11 @@ def clause41SystemsLeanTypeTheory : Prop :=
     repositoryShipsSlix = false ∧
     repositoryShipsNixAsSlix = false ∧
     repositoryShipsLix = false ∧
-    conformingSlixClaimed = false
+    conformingSlixClaimed = false ∧
+    rustLixFirstTrack = true ∧
+    rustTrackClaimsConformingSlix = false ∧
+    systemsLeanElevationClaimedComplete = false ∧
+    differentialConformanceAgainstPinnedLix = true
 
 def clause41Holds : Bool :=
   systemsLeanSpecNumber == 2 &&
@@ -142,7 +155,11 @@ def clause41Holds : Bool :=
     !repositoryShipsSlix &&
     !repositoryShipsNixAsSlix &&
     !repositoryShipsLix &&
-    !conformingSlixClaimed
+    !conformingSlixClaimed &&
+    rustLixFirstTrack &&
+    !rustTrackClaimsConformingSlix &&
+    !systemsLeanElevationClaimedComplete &&
+    differentialConformanceAgainstPinnedLix
 
 /-- Clause 4.2. Anunnaki Encoding of frequency ranked text and metadata bitstreams. -/
 def anunnakiSpecNumber : Nat := 14
@@ -266,6 +283,498 @@ def lixSystemsNamedPriorArtInResidual : Bool := true
 
 def lixSystemsIsForm1PinUnderRef : Bool := true
 
+/-- Clause 4.7. BLAKE3 content addressing with a class and version domain. -/
+def blake3ContentAddressing : Bool := true
+
+def domainSeparatesObjectClasses : Bool := true
+
+def domainIncludesEncodingVersion : Bool := true
+
+def acceptsCrossClassDigest : Bool := false
+
+def acceptsWrongVersionDigest : Bool := false
+
+def publishesFurtherBlake3DomainLayout : Bool := false
+
+def clause47Blake3DomainSeparation : Prop :=
+  blake3ContentAddressing = true ∧
+    domainSeparatesObjectClasses = true ∧
+    domainIncludesEncodingVersion = true ∧
+    acceptsCrossClassDigest = false
+
+def clause47Holds : Bool :=
+  blake3ContentAddressing &&
+    domainSeparatesObjectClasses &&
+    domainIncludesEncodingVersion &&
+    !acceptsCrossClassDigest &&
+    !acceptsWrongVersionDigest &&
+    !publishesFurtherBlake3DomainLayout
+
+/-- Clause 4.8. Verify a Bao stream or range against a trusted root before accept. -/
+def baoVerifiesBeforeAccept : Bool := true
+
+def rejectsTruncatedBaoBytes : Bool := true
+
+def rejectsAlteredBaoBytes : Bool := true
+
+def rejectsMismatchedBaoRoot : Bool := true
+
+def baoRejectsTruncatedAlteredOrMismatchedRoot : Bool :=
+  rejectsTruncatedBaoBytes && rejectsAlteredBaoBytes && rejectsMismatchedBaoRoot
+
+def clause48BaoVerifiedReads : Prop :=
+  baoVerifiesBeforeAccept = true ∧
+    baoRejectsTruncatedAlteredOrMismatchedRoot = true
+
+def clause48Holds : Bool :=
+  baoVerifiesBeforeAccept && baoRejectsTruncatedAlteredOrMismatchedRoot
+
+/-- Clause 4.9. Keyed Bao chunks are 4096 bytes. The chunk key is the Carbonado pin key. -/
+def keyedBaoChunkBytes : Nat := 4096
+
+def emptyObjectHasDefinedRootAndNoPayloadChunk : Bool := true
+
+def finalChunkShorterOnlyWhenLengthNotMultiple : Bool := true
+
+def rejectsMisalignedChunkBoundary : Bool := true
+
+def chunkKeyIsCarbonadoKeyedBaoKey : Bool := true
+
+def publishesSecondBaoKeySchedule : Bool := false
+
+def partialReadVerifiesRangeAgainstTrustedRoot : Bool := true
+
+def clause49KeyedBaoTreeChunks : Prop :=
+  keyedBaoChunkBytes = 4096 ∧
+    emptyObjectHasDefinedRootAndNoPayloadChunk = true ∧
+    finalChunkShorterOnlyWhenLengthNotMultiple = true ∧
+    rejectsMisalignedChunkBoundary = true
+
+def clause49Holds : Bool :=
+  keyedBaoChunkBytes == 4096 &&
+    emptyObjectHasDefinedRootAndNoPayloadChunk &&
+    finalChunkShorterOnlyWhenLengthNotMultiple &&
+    rejectsMisalignedChunkBoundary &&
+    chunkKeyIsCarbonadoKeyedBaoKey &&
+    !publishesSecondBaoKeySchedule &&
+    partialReadVerifiesRangeAgainstTrustedRoot
+
+/-- Clause 4.10. Carbonado v2 encrypts then authenticates. No CNP bytes and no STARPOPs lock. -/
+def carbonadoV2EncryptThenMac : Bool := true
+
+def verifyAuthenticationBeforeDecrypt : Bool := true
+
+def carbonadoPriorArtCommit : String := "9426e79f5dc4d0017d2d2da45644fcb7e713ac18"
+
+def reedSolomonDataShards : Nat := 4
+
+def reedSolomonParityShards : Nat := 4
+
+def publishesCarbonadoShardLayout : Bool := false
+
+def retainsReferencedGenerations : Bool := true
+
+def garbageCollectionDeletesReferencedGeneration : Bool := false
+
+def starpopsProtocolLocked : Bool := false
+
+def inventsCnpProtocolBytes : Bool := false
+
+def clause410CarbonadoV2 : Prop :=
+  carbonadoV2EncryptThenMac = true ∧
+    verifyAuthenticationBeforeDecrypt = true ∧
+    carbonadoPriorArtCommit = "9426e79f5dc4d0017d2d2da45644fcb7e713ac18" ∧
+    reedSolomonDataShards = 4 ∧
+    reedSolomonParityShards = 4 ∧
+    publishesCarbonadoShardLayout = false ∧
+    retainsReferencedGenerations = true ∧
+    starpopsProtocolLocked = false ∧
+    inventsCnpProtocolBytes = false
+
+def clause410Holds : Bool :=
+  carbonadoV2EncryptThenMac &&
+    verifyAuthenticationBeforeDecrypt &&
+    carbonadoPriorArtCommit == "9426e79f5dc4d0017d2d2da45644fcb7e713ac18" &&
+    reedSolomonDataShards == 4 &&
+    reedSolomonParityShards == 4 &&
+    !publishesCarbonadoShardLayout &&
+    retainsReferencedGenerations &&
+    !garbageCollectionDeletesReferencedGeneration &&
+    !starpopsProtocolLocked &&
+    !inventsCnpProtocolBytes &&
+    !carbonadoAssignedNumber &&
+    !assigns0021ToCarbonado
+
+/-- Clause 4.11. Keep the Nix path name and SHA256 hash. A Nix signature is not a BLAKE3 proof. -/
+def preservesNixPathNameAndSha256 : Bool := true
+
+def recordsBlake3IdentityOfImportedBytes : Bool := true
+
+def exportReproducesOriginalPathNameAndSha256 : Bool := true
+
+def nixSignatureCountsAsBlake3Proof : Bool := false
+
+def nixSignatureIsNotBlake3Proof : Bool := true
+
+def clause411Sha256NixInterop : Prop :=
+  preservesNixPathNameAndSha256 = true ∧
+    recordsBlake3IdentityOfImportedBytes = true ∧
+    exportReproducesOriginalPathNameAndSha256 = true ∧
+    nixSignatureCountsAsBlake3Proof = false
+
+def clause411Holds : Bool :=
+  preservesNixPathNameAndSha256 &&
+    recordsBlake3IdentityOfImportedBytes &&
+    exportReproducesOriginalPathNameAndSha256 &&
+    !nixSignatureCountsAsBlake3Proof &&
+    nixSignatureIsNotBlake3Proof
+
+/-- Clause 4.12. Verified source and history. git bolt fork notes were not found. -/
+def verifiedSourceHistoryLayer : Bool := true
+
+def earlierNameFitMeansVerifiedSourceHistoryLayer : Bool := true
+
+def rejectsRevisionMismatch : Bool := true
+
+def rejectsCommitVerificationMismatch : Bool := true
+
+def rejectsContentHashMismatch : Bool := true
+
+def gitBoltForkNotesFound : Bool := false
+
+def inventsGitBoltForkBehavior : Bool := false
+
+def mapsIntoStoreObjectOnlyAfterVerification : Bool := true
+
+def gitBoltVersionLabelIsBehaviorLock : Bool := false
+
+def clause412VerifiedSourceHistory : Prop :=
+  verifiedSourceHistoryLayer = true ∧
+    earlierNameFitMeansVerifiedSourceHistoryLayer = true ∧
+    rejectsRevisionMismatch = true ∧
+    rejectsCommitVerificationMismatch = true ∧
+    rejectsContentHashMismatch = true ∧
+    gitBoltForkNotesFound = false ∧
+    inventsGitBoltForkBehavior = false
+
+def clause412Holds : Bool :=
+  verifiedSourceHistoryLayer &&
+    earlierNameFitMeansVerifiedSourceHistoryLayer &&
+    rejectsRevisionMismatch &&
+    rejectsCommitVerificationMismatch &&
+    rejectsContentHashMismatch &&
+    !gitBoltForkNotesFound &&
+    !inventsGitBoltForkBehavior &&
+    mapsIntoStoreObjectOnlyAfterVerification &&
+    !gitBoltVersionLabelIsBehaviorLock
+
+/-- Clause 4.13. Lix 2.96.0 compatibility matrix at the peeled commit in Clause 3. -/
+def lixCompatibilityMatrixPresent : Bool := true
+
+def lixPeeledCommit : String := "f67b34faf17756bac7b30d7946f70d9bea92ae2d"
+
+def lixCompatibilityTag : String := "2.96.0"
+
+def matrixCoversNixLanguage : Bool := true
+
+def matrixCoversBuiltins : Bool := true
+
+def matrixCoversDerivations : Bool := true
+
+def matrixCoversFlakeFilesAndLockFiles : Bool := true
+
+def matrixCoversCommandLineInterface : Bool := true
+
+def matrixCoversDaemonProtocol : Bool := true
+
+def matrixCoversStore : Bool := true
+
+def matrixCoversBinaryCaches : Bool := true
+
+def unversionedSlixExtensionConforms : Bool := false
+
+def unlabeledCompatibilityGapConforms : Bool := false
+
+def sameInputRunsThroughSlixAndPinnedLix : Bool := true
+
+def recordsMatchOrVersionedExtensionOrLabeledGap : Bool := true
+
+def clause413LixCompatibilityMatrix : Prop :=
+  lixCompatibilityMatrixPresent = true ∧
+    lixPeeledCommit = "f67b34faf17756bac7b30d7946f70d9bea92ae2d" ∧
+    lixCompatibilityTag = "2.96.0" ∧
+    matrixCoversNixLanguage = true ∧
+    matrixCoversBuiltins = true ∧
+    matrixCoversDerivations = true ∧
+    matrixCoversFlakeFilesAndLockFiles = true ∧
+    matrixCoversCommandLineInterface = true ∧
+    matrixCoversDaemonProtocol = true ∧
+    matrixCoversStore = true ∧
+    matrixCoversBinaryCaches = true ∧
+    unversionedSlixExtensionConforms = false ∧
+    unlabeledCompatibilityGapConforms = false
+
+def clause413Holds : Bool :=
+  lixCompatibilityMatrixPresent &&
+    lixPeeledCommit == "f67b34faf17756bac7b30d7946f70d9bea92ae2d" &&
+    lixCompatibilityTag == "2.96.0" &&
+    matrixCoversNixLanguage &&
+    matrixCoversBuiltins &&
+    matrixCoversDerivations &&
+    matrixCoversFlakeFilesAndLockFiles &&
+    matrixCoversCommandLineInterface &&
+    matrixCoversDaemonProtocol &&
+    matrixCoversStore &&
+    matrixCoversBinaryCaches &&
+    !unversionedSlixExtensionConforms &&
+    !unlabeledCompatibilityGapConforms &&
+    sameInputRunsThroughSlixAndPinnedLix &&
+    recordsMatchOrVersionedExtensionOrLabeledGap
+
+/-- Clause 4.14. Determinate Nix is not adopted for this version. -/
+def determinateNixAdopted : Bool := false
+
+def inventsDeterminateNixFeatureInventory : Bool := false
+
+def onboardingAndMultiOsSupportAreConformanceRequirements : Bool := false
+
+def clause414DeterminateNixNotAdopted : Prop :=
+  determinateNixAdopted = false ∧
+    inventsDeterminateNixFeatureInventory = false
+
+def clause414Holds : Bool :=
+  !determinateNixAdopted &&
+    !inventsDeterminateNixFeatureInventory &&
+    !onboardingAndMultiOsSupportAreConformanceRequirements
+
+/-- Clause 4.15. Cite Fargo. Do not restate gate letters. A conforming Fargo is not claimed. -/
+def fargoSpecFileName : String := "0019_Fargo.md"
+
+def citesFargoForRegistryCooldownAndCrateElevation : Bool := true
+
+def refusesDependencyInsideCooldown : Bool := true
+
+def vendoredRustCrateConsumableWhenFargoAllows : Bool := true
+
+def fargoLlvmElevatedCrateConsumableWhenFargoAllows : Bool := true
+
+def restatesFargoGateLetters : Bool := false
+
+def conformingFargoClaimed : Bool := false
+
+def clause415FargoCite : Prop :=
+  fargoSpecFileName = "0019_Fargo.md" ∧
+    citesFargoForRegistryCooldownAndCrateElevation = true ∧
+    refusesDependencyInsideCooldown = true ∧
+    vendoredRustCrateConsumableWhenFargoAllows = true ∧
+    fargoLlvmElevatedCrateConsumableWhenFargoAllows = true ∧
+    restatesFargoGateLetters = false ∧
+    conformingFargoClaimed = false
+
+def clause415Holds : Bool :=
+  fargoSpecFileName == "0019_Fargo.md" &&
+    citesFargoForRegistryCooldownAndCrateElevation &&
+    refusesDependencyInsideCooldown &&
+    vendoredRustCrateConsumableWhenFargoAllows &&
+    fargoLlvmElevatedCrateConsumableWhenFargoAllows &&
+    !restatesFargoGateLetters &&
+    !conformingFargoClaimed
+
+/-- Clause 4.16. This spec owns logical store objects. Spatial MUST sentences stay in 0022. -/
+def ownsLogicalStoreObjectsAndDerivationRecords : Bool := true
+
+def cites0022Clause45ForSpatialPlacement : Bool := true
+
+def restates0022IntervalSquareOctreeSpacetimeMust : Bool := false
+
+def rejectsInvalidHashVersionOrRecordField : Bool := true
+
+def clause416LogicalStoreOwnership : Prop :=
+  ownsLogicalStoreObjectsAndDerivationRecords = true ∧
+    cites0022Clause45ForSpatialPlacement = true ∧
+    restates0022IntervalSquareOctreeSpacetimeMust = false ∧
+    rejectsInvalidHashVersionOrRecordField = true
+
+def clause416Holds : Bool :=
+  ownsLogicalStoreObjectsAndDerivationRecords &&
+    cites0022Clause45ForSpatialPlacement &&
+    !restates0022IntervalSquareOctreeSpacetimeMust &&
+    rejectsInvalidHashVersionOrRecordField
+
+/-- Clause 4.17. SurmountOS is the canonical name. The server image is specified first. -/
+def surmountOsIsCanonicalName : Bool := true
+
+def serverImageSpecifiedFirst : Bool := true
+
+def desktopImageFollowsServer : Bool := true
+
+def desktopImageBootsSurmountApp : Bool := true
+
+def desktopUsesSameVerifiedGenerationsAndRollback : Bool := true
+
+def noSeparateUserPackageManager : Bool := true
+
+def packageModelIsOneStore : Bool := true
+
+def nixStorePathsRemainSha256Addressable : Bool := true
+
+def newSlixObjectsUseBlake3 : Bool := true
+
+def garudaIsPackageModel : Bool := false
+
+def archIsPackageModel : Bool := false
+
+def garudaIsTheImage : Bool := false
+
+def archIsTheImage : Bool := false
+
+def loaderVerifiesSelectedGenerationBeforeRun : Bool := true
+
+def generationActivationIsAtomic : Bool := true
+
+def signaturesAndContentVerifiedBeforeActivation : Bool := true
+
+def retainsLastVerifiedGeneration : Bool := true
+
+def persistentDataPreservedAcrossActivation : Bool := true
+
+def failedBootOrHealthCheckRollsBack : Bool := true
+
+def interruptedUpdateReplacesVerifiedGenerationWithPartial : Bool := false
+
+def embeddedBashBanned : Bool := true
+
+def embeddedPythonBanned : Bool := true
+
+def checkRejectsEmbeddedBashOrPython : Bool := true
+
+def operatorCommandsSpecified : Bool := true
+
+def operatorCommandsClaimedShipped : Bool := false
+
+def conformingSurmountOsImageClaimed : Bool := false
+
+def virtualMachineBootClaimed : Bool := false
+
+def clause417SurmountOsServerFirst : Prop :=
+  surmountOsIsCanonicalName = true ∧
+    serverImageSpecifiedFirst = true ∧
+    desktopImageFollowsServer = true ∧
+    desktopImageBootsSurmountApp = true ∧
+    noSeparateUserPackageManager = true ∧
+    garudaIsPackageModel = false ∧
+    archIsPackageModel = false ∧
+    loaderVerifiesSelectedGenerationBeforeRun = true ∧
+    generationActivationIsAtomic = true ∧
+    signaturesAndContentVerifiedBeforeActivation = true ∧
+    retainsLastVerifiedGeneration = true ∧
+    persistentDataPreservedAcrossActivation = true ∧
+    failedBootOrHealthCheckRollsBack = true ∧
+    interruptedUpdateReplacesVerifiedGenerationWithPartial = false ∧
+    embeddedBashBanned = true ∧
+    embeddedPythonBanned = true ∧
+    checkRejectsEmbeddedBashOrPython = true ∧
+    conformingSurmountOsImageClaimed = false
+
+def clause417Holds : Bool :=
+  surmountOsIsCanonicalName &&
+    serverImageSpecifiedFirst &&
+    desktopImageFollowsServer &&
+    desktopImageBootsSurmountApp &&
+    desktopUsesSameVerifiedGenerationsAndRollback &&
+    noSeparateUserPackageManager &&
+    packageModelIsOneStore &&
+    nixStorePathsRemainSha256Addressable &&
+    newSlixObjectsUseBlake3 &&
+    !garudaIsPackageModel &&
+    !archIsPackageModel &&
+    !garudaIsTheImage &&
+    !archIsTheImage &&
+    loaderVerifiesSelectedGenerationBeforeRun &&
+    generationActivationIsAtomic &&
+    signaturesAndContentVerifiedBeforeActivation &&
+    retainsLastVerifiedGeneration &&
+    persistentDataPreservedAcrossActivation &&
+    failedBootOrHealthCheckRollsBack &&
+    !interruptedUpdateReplacesVerifiedGenerationWithPartial &&
+    embeddedBashBanned &&
+    embeddedPythonBanned &&
+    checkRejectsEmbeddedBashOrPython &&
+    operatorCommandsSpecified &&
+    !operatorCommandsClaimedShipped &&
+    !conformingSurmountOsImageClaimed &&
+    !virtualMachineBootClaimed
+
+/-- Clause 4.18. No measured baseline is recorded. No invented duration or byte count. -/
+def benchmarkBaselineMeasured : Bool := false
+
+def inventsBenchmarkNumbers : Bool := false
+
+def inventsBenchmarkDuration : Bool := false
+
+def inventsBenchmarkByteCount : Bool := false
+
+def benchmarkComparisonsReproducibleWhenBaselineExists : Bool := true
+
+def benchmarkComparisonsCoverEvaluationBuildingFetchingAndMemory : Bool := true
+
+def clause418BenchmarksUnmeasured : Prop :=
+  benchmarkBaselineMeasured = false ∧
+    inventsBenchmarkNumbers = false ∧
+    benchmarkComparisonsCoverEvaluationBuildingFetchingAndMemory = true
+
+def clause418Holds : Bool :=
+  !benchmarkBaselineMeasured &&
+    !inventsBenchmarkNumbers &&
+    !inventsBenchmarkDuration &&
+    !inventsBenchmarkByteCount &&
+    benchmarkComparisonsReproducibleWhenBaselineExists &&
+    benchmarkComparisonsCoverEvaluationBuildingFetchingAndMemory
+
+/-- Earlier names in the status section map to the names in this document. -/
+def earlierNameFixMeansSlix : Bool := true
+
+def earlierNameFixOsMeansSlix : Bool := true
+
+def earlierNameSlixOsMeansSurmountOs : Bool := true
+
+def namingTable : Prop :=
+  earlierNameFixMeansSlix = true ∧
+    earlierNameFixOsMeansSlix = true ∧
+    earlierNameFitMeansVerifiedSourceHistoryLayer = true ∧
+    earlierNameSlixOsMeansSurmountOs = true
+
+def namingTableHolds : Bool :=
+  earlierNameFixMeansSlix &&
+    earlierNameFixOsMeansSlix &&
+    earlierNameFitMeansVerifiedSourceHistoryLayer &&
+    earlierNameSlixOsMeansSurmountOs
+
+/-- Residual honesty for version 0.2.0. The catalog stays 76 rows. -/
+def catalogRowCount : Nat := 76
+
+def addsCatalogRow : Bool := false
+
+def invents0014Opcodes : Bool := false
+
+def radiclePinned : Bool := false
+
+def heartwoodPinned : Bool := false
+
+def residualHonesty020 : Prop :=
+  catalogRowCount = 76 ∧
+    addsCatalogRow = false ∧
+    invents0014Opcodes = false ∧
+    radiclePinned = false ∧
+    heartwoodPinned = false
+
+def residualHonesty020Holds : Bool :=
+  catalogRowCount == 76 &&
+    !addsCatalogRow &&
+    !invents0014Opcodes &&
+    !radiclePinned &&
+    !heartwoodPinned
+
 /-- Clause 4.5. Distinct module roles. Mash of encodings and proofs is False. -/
 structure LeanModuleRole where
   moduleName : String
@@ -380,8 +889,8 @@ def specIdentity : Prop :=
     specNumber = 21 ∧
     specFileName = "0021_Slix.md" ∧
     productName = "Slix" ∧
-    specVersion = "0.1.0" ∧
-    specVersionDate = "20261228"
+    specVersion = "0.2.0" ∧
+    specVersionDate = "20261230"
 
 /--
   Clause 5. Required conformance holds if and only if the six locked
@@ -435,6 +944,24 @@ def requiredConformanceHolds : Bool :=
     hidesSplit mashedFixture &&
     conformingThisRepo mashedFixture == false &&
     markdownIsNotTheProduct &&
-    !productsClaimedNeverStarted
+    !productsClaimedNeverStarted &&
+    rustLixFirstTrack &&
+    !rustTrackClaimsConformingSlix &&
+    !systemsLeanElevationClaimedComplete &&
+    differentialConformanceAgainstPinnedLix &&
+    clause47Holds &&
+    clause48Holds &&
+    clause49Holds &&
+    clause410Holds &&
+    clause411Holds &&
+    clause412Holds &&
+    clause413Holds &&
+    clause414Holds &&
+    clause415Holds &&
+    clause416Holds &&
+    clause417Holds &&
+    clause418Holds &&
+    namingTableHolds &&
+    residualHonesty020Holds
 
 end SlixSpec

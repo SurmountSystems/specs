@@ -24,7 +24,7 @@ Concise American Technical English is specified in [0005_CATE.md](0005_CATE.md).
 
 ### 1.1 Status of this document
 
-1. This document is normative for intervals in one dimension in Clause 4.1, for nested squares in two dimensions in Clause 4.2, for `octree` volumes in three dimensions in Clause 4.3, for spacetime and hierarchies that keep versions in four dimensions in Clause 4.4, for Slix store and derivation layouts in Clause 4.5, and for nested square graphs, tiled `PTY` splits, and spatial Tech `DAG` views in Clause 4.6.
+1. This document is normative for intervals in one dimension in Clause 4.1, for nested squares in two dimensions in Clause 4.2, for `octree` volumes in three dimensions in Clause 4.3, for spacetime and hierarchies that keep versions in four dimensions in Clause 4.4, for spatial placement of store objects and derivation graphs in Clause 4.5, and for nested square graphs, tiled `PTY` splits, and spatial Tech `DAG` views in Clause 4.6.
 2. Versioning of this document SHALL follow [0000_spec.md](0000_spec.md) (the Surmount spec spec) and Semantic Versioning 2.0.0 (SemVer). Local path for SemVer: `ref/semver`.
 3. This specification is number 0022. The file name is `0022_Draconian_Spatial_Encoding.md`. The version line is 0.1.0 dated 20261228. No earlier shipped version of this specification is claimed.
 4. Concise American Technical English (CATE) is specified in [0005_CATE.md](0005_CATE.md). CATE is specification 0005. CATE is not this specification.
@@ -62,7 +62,7 @@ Canonical pages:
 4. Public Domain Open Source Software remains [0009_PDOSS.md](0009_PDOSS.md). Unlicense remains the license.
 5. Surmount Systems Tech Tree remains [0011_Surmount_Systems_Tech_Tree.md](0011_Surmount_Systems_Tech_Tree.md). That document remains the owner of `.sstt` magic `SSTECHTREE01`. This document does not define a second magic or a second edge layout.
 6. Surmount App remains [0018_Surmount_App.md](0018_Surmount_App.md). This document does not restate that desktop shell contract.
-7. Slix remains [0021_Slix.md](0021_Slix.md). This document cites store and derivation layouts and does not invent MUST sentences owned by that specification.
+7. Slix remains [0021_Slix.md](0021_Slix.md). This document cites that file for object identity only. This document owns spatial placement, alignment, address mapping, and invalid spatial input. This document does not invent MUST sentences owned by that specification.
 
 ## 2. Normative references
 
@@ -94,7 +94,7 @@ The following documents are indispensable for the application of this specificat
 
 The keywords MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RECOMMENDED, MAY, and OPTIONAL in this document are to be interpreted as described in RFC 2119.
 
-A region in n dimensions, with n in `{1, 2, 3, 4}`, SHALL be an axis aligned box. Binary bisection SHALL split every axis at the midpoint of that axis, producing two to the power n children. The child index SHALL be an n bit word: bit i names the low half (0) or the high half (1) of axis i. Depth d addresses SHALL be n times d bits, with the root address empty. The parent of a nonempty address SHALL be that address without its last n bits. Empty children MAY be omitted. A decoder SHALL treat an omitted child as empty occupancy, not as an error. Authors MUST NOT claim a conforming encoder. Byte packing of addresses is residual.
+A region in n dimensions, with n in `{1, 2, 3, 4}`, SHALL be an axis aligned box. Binary bisection SHALL split every axis at the midpoint of that axis, producing two to the power n children. The child index SHALL be an n bit word: bit i names the low half (0) or the high half (1) of axis i. Depth d addresses SHALL be n times d bits, with the root address empty. The parent of a nonempty address SHALL be that address without its last n bits. Empty children MAY be omitted. A decoder SHALL treat an omitted child as empty occupancy, not as an error. Authors MUST NOT claim a conforming encoder. Byte packing of addresses outside Clause 4.5 is residual.
 
 ### 4.1 Intervals in one dimension
 
@@ -140,15 +140,42 @@ A view in four dimensions SHALL add a time or version axis to a volume. Binary b
 6. Empty children MAY be omitted.
 7. Authors MUST NOT claim a conforming encoder.
 
-### 4.5 Slix store and derivation layouts
+### 4.5 Spatial placement of store objects and derivation graphs
 
-Store layout and derivation layout for Slix SHALL use this encoding. Authors SHALL cite [0021_Slix.md](0021_Slix.md) by that exact file name. Authors SHALL NOT invent a MUST sentence that [0021_Slix.md](0021_Slix.md) owns. A conforming Slix is not claimed.
+This clause owns spatial placement. Store objects and derivation graphs SHALL occupy regions whose addresses follow Clauses 4.1 through 4.4. Authors SHALL cite [0021_Slix.md](0021_Slix.md) for object identity only. Object identity is an opaque sequence of bytes. This document does not state how those bytes are produced. Authors SHALL NOT invent a MUST for a hash algorithm, for Bao, for Carbonado integration, or for derivation record fields. Those requirements remain [0021_Slix.md](0021_Slix.md). A conforming Slix is not claimed. A conforming encoder is not claimed. The Carbonado Network Protocol has no assigned number.
 
-1. Authors SHALL cite [0021_Slix.md](0021_Slix.md) for Slix store and derivation layouts.
-2. Store layout SHALL place store objects in regions whose addresses follow Clauses 4.1 through 4.4.
-3. Derivation layout SHALL place derivation graphs in regions whose addresses follow Clauses 4.1 through 4.4.
-4. Authors SHALL NOT invent a MUST sentence that [0021_Slix.md](0021_Slix.md) owns.
-5. This document does not claim a conforming Slix.
+1. Store objects SHALL occupy regions whose addresses follow Clauses 4.1 through 4.4.
+2. Derivation graphs SHALL occupy regions whose addresses follow Clauses 4.1 through 4.4.
+3. Authors SHALL cite [0021_Slix.md](0021_Slix.md) for object identity only.
+4. Authors SHALL NOT invent a MUST for a hash algorithm, for Bao, for Carbonado integration, or for derivation record fields.
+5. A placement SHALL name a dimension count n in `{1, 2, 3, 4}` and a depth d. The address bit length SHALL be n times d. Depth 0 SHALL be the empty address.
+6. Address bits SHALL be read from the identity bytes most significant bit first. The spatial address SHALL be the leading n times d bits of that sequence. When d is 0, the address is empty and no identity bits are consumed.
+7. Address bytes SHALL pack those bits most significant bit first. The stored byte count SHALL be `(n * d + 7) / 8` using integer division. Bits past the address length in the last byte SHALL be 0. That packing is the alignment of a placement address. A placement whose stored bytes differ from that packing is not aligned.
+8. When n is 4, axis 3 of each n bit group SHALL be the spatial version axis required by Clause 4.4. This document does not define a store object version field. That field remains [0021_Slix.md](0021_Slix.md).
+9. Invalid spatial input SHALL be rejected.
+10. A dimension count outside `{1, 2, 3, 4}` is invalid spatial input.
+11. An address bit length that is not a multiple of n, when n is in `{1, 2, 3, 4}`, is invalid spatial input.
+12. An identity byte sequence shorter than n times d bits, when d is greater than 0, is invalid spatial input.
+13. Stored address bytes whose bits past the address length are not 0 are invalid spatial input.
+14. A depth of 0 together with a nonempty address is invalid spatial input.
+15. A claimed parent bit string that is not the address without its last n bits is invalid spatial input.
+16. The following round trip vectors are normative. Identity bytes are inputs. They are not a hash.
+17. Dimension 1, depth 8, identity byte `A5` hexadecimal, address byte `A5` hexadecimal.
+18. Dimension 2, depth 4, identity byte `A5` hexadecimal, address byte `A5` hexadecimal.
+19. Dimension 3, depth 2, identity byte `A5` hexadecimal, address byte `A4` hexadecimal. The leading six bits are `101001`. The last two bits of the stored byte are 0.
+20. Dimension 4, depth 2, identity byte `3C` hexadecimal, address byte `3C` hexadecimal. In the first four bit group, axis 3 is 1. In the second four bit group, axis 3 is 0.
+21. Dimension 1, depth 0, identity byte `FF` hexadecimal, address empty.
+22. The following malformed spatial inputs are normative rejects.
+23. Dimension 0 is a malformed spatial input.
+24. Dimension 5 is a malformed spatial input.
+25. Dimension 2 with address bit length 3 is a malformed spatial input.
+26. An empty identity at dimension 1 and depth 8 is a malformed spatial input.
+27. Stored address byte `A5` hexadecimal at dimension 3 and depth 2 is a malformed spatial input because the padding bits are not 0.
+28. A depth of 0 with stored address byte `00` hexadecimal is a malformed spatial input.
+29. Address bits `1010` at dimension 1 with claimed parent bits `111` are a malformed spatial input.
+30. This document does not claim a conforming Slix.
+31. Authors MUST NOT claim a conforming encoder.
+32. Mapping an address does not define object identity. There is no cycle between this clause and [0021_Slix.md](0021_Slix.md).
 
 ### 4.6 Nested square graphs, tiled PTY splits, and spatial Tech DAG views
 
@@ -175,7 +202,7 @@ Required conformance to this specification holds if and only if every item in th
 2. Nested squares in two dimensions use binary bisection into four children with two bits per level (Clause 4.2).
 3. Volumes in three dimensions use binary bisection into eight children with three bits per level (Clause 4.3).
 4. Spacetime and hierarchies that keep versions in four dimensions use binary bisection into sixteen children with four bits per level, and axis 3 is the time or version axis (Clause 4.4).
-5. Slix store and derivation layouts use this encoding and cite [0021_Slix.md](0021_Slix.md) (Clause 4.5).
+5. Store objects and derivation graphs occupy regions whose addresses follow Clauses 4.1 through 4.4. Alignment and address mapping from object identity in [0021_Slix.md](0021_Slix.md) onto those regions are specified. Invalid spatial input is rejected. This document does not invent a MUST for a hash, for Bao, for Carbonado integration, or for derivation record fields (Clause 4.5).
 6. Nested square graphs and tiled `PTY` splits use Clause 4.2, spatial Tech `DAG` views use this encoding without replacing `.sstt` magic `SSTECHTREE01`, and this document cites [0018_Surmount_App.md](0018_Surmount_App.md) and [0011_Surmount_Systems_Tech_Tree.md](0011_Surmount_Systems_Tech_Tree.md) (Clause 4.6).
 7. This specification is number 0022 and the file name is `0022_Draconian_Spatial_Encoding.md` (Clause 1).
 8. Numbered markdown remains the contract humans read. Lean spec encodings and their proofs stay in separate modules (Clause 1.2).
@@ -194,7 +221,7 @@ This section is normative for residual honesty of this document. Silence about a
 
 1. A conforming encoder is not claimed.
 2. Sparse occupancy trees of `voxel` cells (`octree`) are named prior art. This document does not add a Clause 12 pin for that prior art. That prior art is not a Form 1 pin under `ref/`.
-3. Byte packing of addresses is residual. This document locks bit order of each n bit group and does not lock a byte layout.
+3. Byte packing of addresses outside Clause 4.5 is residual. This document locks bit order of each n bit group. Clause 4.5 locks placement address bytes: most significant bit first, zero pad in the last byte, and stored byte count `(n * d + 7) / 8` using integer division. This document does not lock a byte layout for views outside that clause.
 4. This landing includes the sibling encoding `0022_Draconian_Spatial_Encoding.lean`, `lean/DraconianSpatialSpec.lean`, `lean/Proofs_0022.lean`, and `lean/DraconianSpatialTests.lean`. Companion Lean encodings and proofs are not this specification. There is no `DraconianSpatialProofs.lean`.
 5. Lakefile, flake, SpecRegistry, README, and AGENTS wiring remain out of this write set. Another specialist owns those files.
 6. This document does not edit the spelling list. Another specialist owns that file.
@@ -207,6 +234,8 @@ This section is normative for residual honesty of this document. Silence about a
 13. This document does not claim publication the operator has not declared.
 14. The Carbonado Network Protocol has no assigned number. A Form 1 pin at `ref/carbonado` exists at commit `9426e79f5dc4d0017d2d2da45644fcb7e713ac18` on named default branch `main`. This document does not assign number 0022 to Carbonado.
 15. This document names `GPUI` only to forbid restating a MUST from [0018_Surmount_App.md](0018_Surmount_App.md). A Form 1 pin at `ref/gpui` exists at tag `v0.3.0`, commit `531fd5df2f7fb9c6f8406f885c5254dfa5755ba9`. This document SHALL NOT restate a `GPUI` MUST from that specification.
+16. Hash algorithms, Bao, Carbonado integration, and derivation record fields remain [0021_Slix.md](0021_Slix.md). This document cites that file for object identity only. This document does not publish hash bytes.
+17. The spatial vectors in Clause 4.5 are specification vectors. A conforming encoder is not claimed.
 
 ### 6.2 Out of scope
 
@@ -216,6 +245,7 @@ This section is normative for residual honesty of this document. Silence about a
 4. MUST sentences owned by [0021_Slix.md](0021_Slix.md) remain that specification.
 5. A Form 1 pin of sparse `voxel` `octree` prior art is out of scope.
 6. A second file extension for this encoding is out of scope.
+7. Hash algorithms, Bao, Carbonado integration, and derivation record fields remain [0021_Slix.md](0021_Slix.md). This document does not assign a number to Carbonado.
 
 ## 7. Changelog
 
@@ -224,6 +254,10 @@ This section is normative for residual honesty of this document. Silence about a
 First encoding of specification 0022 with file name `0022_Draconian_Spatial_Encoding.md`. Records binary bisection of hierarchical spatial views in one, two, three, and four dimensions, Slix store and derivation layouts, and nested square graphs, tiled `PTY` splits, and spatial Tech `DAG` views. A conforming encoder is not claimed.
 
 No prior public release of this specification exists.
+
+### 20261230
+
+Clause 4.5 now owns spatial placement. Store objects and derivation graphs occupy regions whose addresses follow Clauses 4.1 through 4.4. Alignment, address mapping from object identity in [0021_Slix.md](0021_Slix.md), and invalid spatial input are specified here. Published round trip vectors and malformed spatial inputs are part of that clause. This document does not invent a MUST for a hash, for Bao, for Carbonado integration, or for derivation record fields. First publication remains version 0.1.0 dated 20261228. A conforming encoder is not claimed.
 
 ## 8. Copyright
 

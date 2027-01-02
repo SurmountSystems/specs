@@ -41,7 +41,8 @@
   A conforming Fargo is not claimed. Number 0020 is SUDAX.
   A conforming SUDAX is not claimed. Number 0021 is Slix.
   A conforming Slix is not claimed. Number 0022 is Draconian Spatial
-  Encoding. A conforming encoder is not claimed. This sentence does not
+  Encoding. A conforming encoder is not claimed. Number 0023 is Analytical
+  Engine. A conforming Analytical Engine is not claimed. This sentence does not
   claim that the gate passed.
 -/
 
@@ -101,6 +102,7 @@ import «0019_Fargo»
 import «0020_SUDAX»
 import «0021_Slix»
 import «0022_Draconian_Spatial_Encoding»
+import «0023_Analytical_Engine»
 import «0002_Systems_Lean»
 import «0007_CI»
 import SystemsLeanSpec
@@ -158,6 +160,9 @@ def slixSpecNumber : Nat := 21
 
 /-- Identity of numbered specification 0022. -/
 def draconianSpatialSpecNumber : Nat := 22
+
+/-- Identity of numbered specification 0023. -/
+def analyticalEngineSpecNumber : Nat := 23
 
 /-- Catalog ownership: CATE, specification 0005. Number 0009 is PDOSS. -/
 def vocabularySpecNumber : Nat := 5
@@ -401,6 +406,25 @@ theorem draconian_spatial_agrees_encoding :
 
 theorem draconian_spatial_is_not_0021 :
     draconianSpatialSpecNumber ≠ 21 := by
+  decide
+
+theorem analytical_engine_is_0023 : analyticalEngineSpecNumber = 23 := rfl
+
+theorem sibling_encoding_file_is_spec_0023 :
+    «0023_Analytical_Engine».siblingEncodingFileName =
+      "0023_Analytical_Engine.lean" :=
+  rfl
+
+theorem analytical_engine_agrees_registry :
+    analyticalEngineSpecNumber = SpecRegistry.analyticalEngineSpecNumber :=
+  rfl
+
+theorem analytical_engine_agrees_encoding :
+    analyticalEngineSpecNumber = «0023_Analytical_Engine».specNumber :=
+  rfl
+
+theorem analytical_engine_is_not_0022 :
+    analyticalEngineSpecNumber ≠ 22 := by
   decide
 
 theorem vocabulary_is_0005 : vocabularySpecNumber = 5 := rfl
@@ -898,6 +922,38 @@ theorem number_twenty_two_assignment_matches_published_file :
       numberTwentyTwoPublishedFileExists = true :=
   And.intro rfl rfl
 
+/-- The Operator assigned number 0023 to Analytical Engine. -/
+def numberTwentyThreeAssignedToAnalyticalEngine : Bool := true
+
+theorem number_twenty_three_assigned_to_analytical_engine :
+    numberTwentyThreeAssignedToAnalyticalEngine = true :=
+  rfl
+
+/--
+  True because the sibling line encoding names
+  `0023_Analytical_Engine.md` and that encoding's
+  specification number is 23, and because
+  `SpecRegistry.analyticalEngineFileName` names the same file. This
+  is not a constant false while that file is in the tree. A conforming
+  Analytical Engine is not claimed.
+-/
+def numberTwentyThreePublishedFileExists : Bool :=
+  «0023_Analytical_Engine».specFileName ==
+      "0023_Analytical_Engine.md" &&
+    «0023_Analytical_Engine».specNumber == 23 &&
+    SpecRegistry.analyticalEngineFileName ==
+      "0023_Analytical_Engine.md"
+
+theorem number_twenty_three_published_file_exists :
+    numberTwentyThreePublishedFileExists = true :=
+  rfl
+
+/-- Assignment of number 0023 and the published file both hold. -/
+theorem number_twenty_three_assignment_matches_published_file :
+    numberTwentyThreeAssignedToAnalyticalEngine = true ∧
+      numberTwentyThreePublishedFileExists = true :=
+  And.intro rfl rfl
+
 theorem anunnaki_is_not_0015 : anunnakiSpecNumber ≠ 15 := by decide
 
 theorem surmount_is_not_0015 : surmountSpecNumber ≠ 15 := by decide
@@ -1300,6 +1356,7 @@ def stackIntegrates : Bool :=
     SpecRegistry.publishedEntries.any (fun e => e.number == 20) &&
     SpecRegistry.publishedEntries.any (fun e => e.number == 21) &&
     SpecRegistry.publishedEntries.any (fun e => e.number == 22) &&
+    SpecRegistry.publishedEntries.any (fun e => e.number == 23) &&
     memexSpecNumber == SpecRegistry.memexSpecNumber &&
     MemexSpec.specNumber == SpecRegistry.memexSpecNumber &&
     SpecRegistry.anunnakiSpecNumber == 14 &&
@@ -1346,6 +1403,10 @@ def stackIntegrates : Bool :=
     DraconianSpatialSpec.specNumber == SpecRegistry.draconianSpatialSpecNumber &&
     DraconianSpatialSpec.draconianSpatialSpecNumber ==
       SpecRegistry.draconianSpatialSpecNumber &&
+    SpecRegistry.analyticalEngineSpecNumber == 23 &&
+    analyticalEngineSpecNumber == SpecRegistry.analyticalEngineSpecNumber &&
+    «0023_Analytical_Engine».specNumber ==
+      SpecRegistry.analyticalEngineSpecNumber &&
     !VocabularySpec.numberNinePublished &&
     Cate.specNumber == SpecRegistry.cateSpecNumber &&
     Cate.ownsVocabularyCatalog &&
@@ -1531,6 +1592,11 @@ def stackIntegrates : Bool :=
     !SurmountAppSpec.liveContainsProofsOfThoseEncodings &&
     SurmountAppSpec.markedAsSpecEncoding &&
     !SurmountAppSpec.markedAsProof &&
+    «0023_Analytical_Engine».specFileName == "0023_Analytical_Engine.md" &&
+    «0023_Analytical_Engine».siblingEncodingFileName ==
+      "0023_Analytical_Engine.lean" &&
+    !«0023_Analytical_Engine».markedAsProof &&
+    «0023_Analytical_Engine».markedAsSpecEncoding &&
     !Ci.dumpTheoremsIntoNumberedMarkdown &&
     Sssss.leanMachineHasNumberedSpec &&
     Sssss.canonicalIntegration.conformingIntegration &&
@@ -1557,6 +1623,8 @@ def stackIntegrates : Bool :=
     numberTwentyOnePublishedFileExists &&
     numberTwentyTwoAssignedToDraconianSpatial &&
     numberTwentyTwoPublishedFileExists &&
+    numberTwentyThreeAssignedToAnalyticalEngine &&
+    numberTwentyThreePublishedFileExists &&
     !(anunnakiSpecNumber == 15) &&
     !(surmountSpecNumber == 15) &&
     !(anunnakiSpecNumber == 16) &&

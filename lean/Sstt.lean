@@ -157,6 +157,11 @@ def citedPaths (sourceRel : String) (content : String) : List String :=
 def contentsAreMarkdown (path : String) : Bool :=
   path.endsWith ".md"
 
+/-- Markdown files authored by this repository (not upstream vendor docs inside ref/ pins). -/
+def isAuthoredMarkdown (path : String) : Bool :=
+  contentsAreMarkdown path &&
+    (path == "ref/README.md" || classifyPath path != .refPin)
+
 /-- Skill paths, ref/ pins, and SOURCE notes cited from markdown must exist. Remote URLs and other path dests are not this check. -/
 def isRequiredCiteDest (p : String) : Bool :=
   let k := classifyPath p
@@ -167,7 +172,7 @@ def citedRequiredMissing (files : List (String × String)) : List String :=
     let present := files.map (fun f => f.1)
     let mut miss : List String := []
     for (path, content) in files do
-      if contentsAreMarkdown path then
+      if isAuthoredMarkdown path then
         for dest in citedPaths path content do
           if unpublishedBasename (baseName dest) then
             pure ()
@@ -215,7 +220,7 @@ def edgesFromContents (nodes : List Node) (files : List (String × String)) :
               acc := addEdge acc
                 { src := src, dst := dst, kind := .siblingEncoding }
             | none => pure ()
-          if contentsAreMarkdown path then
+          if isAuthoredMarkdown path then
             for destPath in citedPaths path content do
               match idOfPath nodes destPath with
               | none => pure ()
@@ -307,6 +312,32 @@ partial def walkRel (root : System.FilePath) (rel : String) : IO (Array String) 
       out := out.push child
   return out
 
+/-- Seed ref/ pins: record each Form 1 submodule directory (marked by sibling
+    `<name>.SOURCE`) as a single pin node without recursing into upstream files,
+    and walk Form 2 directories normally. -/
+def collectRefSeedPaths (repo : System.FilePath) : IO (Array String) := do
+  let refDir := repo / "ref"
+  if !(← refDir.isDir) then
+    return #[]
+  let ents ← refDir.readDir
+  let mut out : Array String := #[]
+  for e in ents do
+    let name := e.fileName
+    if skipWalkName name then
+      continue
+    let child := "ref/" ++ name
+    let p := repo / child
+    if ← p.isDir then
+      let siblingSource := refDir / (name ++ ".SOURCE")
+      if ← siblingSource.pathExists then
+        out := out.push child
+      else
+        let sub ← walkRel repo child
+        out := out ++ sub
+    else if ← p.pathExists then
+      out := out.push child
+  return out
+
 def collectSeedPaths (repo : System.FilePath) : IO (Array String) := do
   let mut out : Array String := #[]
   if ← repo.pathExists then
@@ -316,7 +347,7 @@ def collectSeedPaths (repo : System.FilePath) : IO (Array String) := do
       if isRootNumberedSpec name || isRootSiblingLean name then
         out := out.push name
   if ← (repo / "ref").isDir then
-    out := out ++ (← walkRel repo "ref")
+    out := out ++ (← collectRefSeedPaths repo)
   if ← (repo / ".agents" / "skills").isDir then
     out := out ++ (← walkRel repo ".agents/skills")
   return out
@@ -334,7 +365,7 @@ def collectCited (repo : System.FilePath) (paths : Array String) :
   while i < out.size do
     let rel := out[i]!
     i := i + 1
-    if contentsAreMarkdown rel then
+    if isAuthoredMarkdown rel then
       let fp := repo / rel
       if ← fp.pathExists then
         let content ← IO.FS.readFile fp
@@ -355,7 +386,7 @@ def loadFiles (repo : System.FilePath) (paths : Array String) :
   for rel in sortPaths paths.toList do
     let fp := repo / rel
     if ← fp.pathExists then
-      if contentsAreMarkdown rel then
+      if isAuthoredMarkdown rel then
         let c ← IO.FS.readFile fp
         out := out ++ [(rel, c)]
       else
